@@ -1,0 +1,683 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vizha — A design of love for every vizha</title>
+<meta name="description" content="Vizha designs for every South Indian function: printed and digital invitations, album design, custom websites and extras, as templates or fully custom.">
+<style>
+@font-face{font-family:"General Sans";src:url(assets/fonts/GeneralSans-Variable.woff2) format("woff2");font-weight:200 700;font-display:swap}
+:root{
+  --red:#7E1420;--red-d:#5E0E18;--cream:#FBF1E4;--paper:#F4E8D6;--ink:#33090F;--ink-2:#7A5A52;--lime:#CFE619;
+  --ease:cubic-bezier(.2,.8,.2,1);--sans:"General Sans",system-ui,-apple-system,sans-serif;
+  --pad:max(5vw,20px);--max:1240px;
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{font:400 16px/1.6 var(--sans);color:var(--cream);background:var(--red);-webkit-font-smoothing:antialiased;overflow-x:clip}
+a{color:inherit;text-decoration:none}
+button,input,select,textarea{font:inherit;color:inherit}
+button{background:none;border:0;cursor:pointer}
+img{display:block;max-width:100%}
+:focus-visible{outline:2px solid var(--lime);outline-offset:3px;border-radius:6px}
+.tex{background:var(--red) url(assets/texture.jpg) center/cover}
+.cream{background:var(--cream);color:var(--ink)}
+.wrap{max-width:var(--max);margin:0 auto}
+.band{padding:clamp(88px,12vw,168px) var(--pad)}
+.label{font-size:14px;font-weight:500;opacity:.72;display:flex;align-items:center;gap:10px}
+.label::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+.cream .label{color:var(--red);opacity:1}
+h2.t{font-size:clamp(34px,4.4vw,64px);font-weight:400;line-height:1.04;letter-spacing:-.025em;text-wrap:balance}
+.lead{font-size:clamp(16px,1.25vw,18px);max-width:46ch;opacity:.78}
+
+/* reveal on scroll */
+.rv{opacity:0;transform:translateY(28px);transition:opacity 1s var(--ease),transform 1.1s var(--ease)}
+.rv.in{opacity:1;transform:none}
+.rv.d1{transition-delay:.08s}.rv.d2{transition-delay:.16s}.rv.d3{transition-delay:.24s}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;gap:12px;height:52px;padding:0 24px;border-radius:999px;font-weight:500;font-size:15px;position:relative;overflow:hidden;isolation:isolate;
+  background:var(--cream);color:var(--red);transition:color .4s var(--ease)}
+.btn::before{content:"";position:absolute;inset:0;background:var(--lime);border-radius:inherit;transform:translateY(101%);transition:transform .5s var(--ease);z-index:-1}
+.btn:hover::before{transform:none}.btn:hover{color:var(--ink)}
+.btn .ar{transition:transform .4s var(--ease)}.btn:hover .ar{transform:translateX(4px)}
+.btn.red{background:var(--red);color:var(--cream)}
+.btn.line{background:transparent;color:inherit;box-shadow:inset 0 0 0 1px currentColor}
+.btn.line:hover{color:var(--ink)}
+
+/* ---------- header ---------- */
+.corner{position:fixed;z-index:40;top:clamp(18px,3.8vh,30px);width:clamp(60px,6.5vw,89px);opacity:0;animation:corner 1.4s var(--ease) forwards;transition:transform .6s var(--ease),opacity .5s}
+.corner.l{left:clamp(18px,2.2vw,30px)}.corner.r{right:clamp(18px,2.2vw,30px);animation-delay:.12s}
+.corner img{width:100%;transition:transform .8s var(--ease)}
+.corner:hover img{transform:rotate(-6deg) scale(1.06)}.corner.r:hover img{transform:rotate(6deg) scale(1.06)}
+body.grid .corner{opacity:.35}
+@media (max-width:700px){body.grid .corner{opacity:0}}
+body.past .corner{opacity:0!important;transform:translateY(-30px) scale(.8);pointer-events:none}
+@keyframes corner{from{opacity:0;transform:scale(.6) rotate(-8deg)}to{opacity:1;transform:none}}
+
+header{position:fixed;z-index:45;left:50%;top:clamp(34px,7.6vh,60px);transform:translateX(-50%);display:flex;align-items:center;gap:6px;
+  height:48px;padding:0 6px 0 22px;border-radius:999px;transition:top .6s var(--ease),background .5s,box-shadow .5s,padding .6s var(--ease),color .4s}
+header .wm{font-size:clamp(16px,1.45vw,21px);letter-spacing:.02em;white-space:nowrap;margin-right:4px;opacity:0;animation:fadeIn 1.2s .2s var(--ease) forwards}
+header nav{display:flex;max-width:0;overflow:hidden;opacity:0;transition:max-width .8s var(--ease),opacity .5s}
+header nav a{font-size:14px;padding:8px 13px;border-radius:999px;white-space:nowrap;transition:background .3s}
+header nav a:hover{background:rgba(127,127,127,.14)}
+header .go{height:36px;padding:0 16px;font-size:14px;max-width:0;opacity:0;padding-inline:0;transition:max-width .8s var(--ease),opacity .5s,padding .6s}
+body.past header{top:16px;background:rgba(94,14,24,.78);backdrop-filter:blur(14px);box-shadow:0 10px 30px -12px rgba(0,0,0,.35)}
+body.past.light header{background:rgba(251,241,228,.82);color:var(--ink)}
+body.past header nav{max-width:640px;opacity:1}
+body.past header .go{max-width:200px;opacity:1;padding:0 16px}
+body.past.light header .go{background:var(--red);color:var(--cream)}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+
+/* ---------- story: hero → split bento ---------- */
+#story{position:relative;height:440vh}
+#stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:var(--red) url(assets/texture.jpg) center/cover no-repeat}
+#cv{position:absolute;inset:0;width:100%;height:100%;z-index:6;pointer-events:none}
+.headline{position:absolute;z-index:5;left:0;right:0;top:46%;transform:translateY(-50%);text-align:center;padding:0 20px;font-weight:400;font-size:clamp(28px,2.95vw,44px);line-height:1.15;letter-spacing:-.01em}
+.headline span{display:inline-block;opacity:0;transform:translateY(14px);filter:blur(6px);animation:word 1s var(--ease) forwards;animation-delay:calc(var(--i)*80ms + .35s)}
+@keyframes word{to{opacity:1;transform:none;filter:none}}
+.cue{position:absolute;z-index:5;right:clamp(18px,2.2vw,30px);bottom:clamp(18px,4vh,34px);font-size:12px;letter-spacing:.12em;opacity:.7;display:flex;align-items:center;gap:10px}
+.cue i{width:1px;height:34px;background:rgba(251,241,228,.25);position:relative;overflow:hidden}
+.cue i::after{content:"";position:absolute;left:0;top:-40%;width:1px;height:40%;background:var(--cream);animation:drop 2s ease-in-out infinite}
+@keyframes drop{to{top:100%}}
+
+.svc{position:absolute;left:0;top:0;z-index:3;overflow:hidden;border-radius:6px;background:var(--red-d);opacity:0;will-change:transform}
+.svc img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease)}
+.svc:hover img{transform:scale(1.05)}
+.svc::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(40,6,10,0) 35%,rgba(40,6,10,.9));pointer-events:none}
+.svc .in{position:absolute;left:0;right:0;bottom:0;z-index:2;padding:clamp(16px,1.8vw,26px);display:flex;justify-content:space-between;align-items:end;gap:16px}
+.svc .in>*{opacity:0;transform:translateY(12px);transition:opacity .6s var(--ease),transform .7s var(--ease)}
+.svc.on .in>*{opacity:1;transform:none}.svc.on .in>:last-child{transition-delay:.08s}
+.svc h3{font-size:clamp(20px,1.7vw,26px);font-weight:500;line-height:1.1;letter-spacing:-.01em}
+.svc p{font-size:14px;opacity:.8;margin-top:6px;max-width:34ch;line-height:1.45}
+.svc .arr{flex:none;width:44px;height:44px;border-radius:50%;background:var(--cream);color:var(--red);display:grid;place-items:center;transition:background .35s,transform .5s var(--ease)}
+.svc:hover .arr{background:var(--lime);transform:rotate(-45deg)}
+.svc .tag{position:absolute;top:10px;left:10px;z-index:2;height:32px;display:flex;align-items:center;justify-content:center;white-space:nowrap;font-size:12px;font-weight:500;color:var(--cream);background:var(--tg) center/100% 100% no-repeat;filter:drop-shadow(0 2px 4px rgba(0,0,0,.25));opacity:0;transition:opacity .6s .2s}
+.svc .tag.s{width:98px;--tg:url(assets/tags/tag-s.svg)}.svc .tag.m{width:131px;--tg:url(assets/tags/tag-m.svg)}.svc .tag.l{width:165px;--tg:url(assets/tags/tag-l.svg)}
+.svc.on .tag{opacity:1}
+.bhead{position:absolute;z-index:5;display:flex;justify-content:space-between;align-items:end;gap:30px;opacity:0}
+.rowctl{position:absolute;z-index:5;display:flex;align-items:center;gap:18px;opacity:0}
+.rowctl .bar{flex:1;height:2px;background:rgba(251,241,228,.2);border-radius:2px;overflow:hidden}
+.rowctl .bar i{display:block;height:100%;width:100%;background:var(--cream);transform-origin:left;transform:scaleX(var(--p,0))}
+.rowctl .ct{font-size:13px;opacity:.7;white-space:nowrap;min-width:44px}
+.rowctl button{width:44px;height:44px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(251,241,228,.4);display:grid;place-items:center;transition:all .35s var(--ease)}
+.rowctl button:hover:not(:disabled){background:var(--cream);color:var(--red)}
+.rowctl button:disabled{opacity:.3;cursor:default}
+.rowctl .prev svg{transform:scaleX(-1)}
+.bhead p{font-size:15px;max-width:340px;opacity:.75}
+
+/* ---------- intro ---------- */
+.intro .stmt{font-size:clamp(28px,3.4vw,52px);line-height:1.18;letter-spacing:-.02em;font-weight:400;max-width:24ch;margin-top:28px}
+.stmt .w{color:rgba(51,9,15,.16);transition:color .4s}
+.stmt .w.on{color:var(--ink)}
+.stmt .w.hl.on{color:var(--red)}
+.ways{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2vw,28px);margin-top:clamp(56px,7vw,96px);border-top:1px solid rgba(51,9,15,.14);padding-top:28px}
+.ways h3{font-size:20px;font-weight:500;letter-spacing:-.01em}
+.ways p{font-size:15px;color:var(--ink-2);margin-top:6px;max-width:32ch}
+.ways .k{font-size:13px;font-weight:500;color:var(--red);margin-bottom:14px;display:block}
+.wide{margin-top:clamp(56px,7vw,96px);height:clamp(260px,38vw,520px);border-radius:8px;overflow:hidden;position:relative;clip-path:inset(12% 8% 12% 8% round 8px);transition:clip-path 1.4s var(--ease)}
+.wide.in{clip-path:inset(0 0 0 0 round 8px)}
+.wide div{position:absolute;inset:-8% 0;background:url(assets/temple-painting.jpg) 70% 60%/cover;will-change:transform}
+
+/* ---------- what we create ---------- */
+.styles .top{display:flex;justify-content:space-between;align-items:end;gap:30px;flex-wrap:wrap}
+.slist{margin-top:clamp(40px,5vw,72px);border-top:1px solid rgba(251,241,228,.2)}
+.srow{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) auto;align-items:center;gap:24px;padding:clamp(18px,2.2vw,30px) 0;border-bottom:1px solid rgba(251,241,228,.2);position:relative;cursor:pointer}
+.srow h3{font-size:clamp(28px,3.8vw,58px);font-weight:400;letter-spacing:-.03em;line-height:1;transition:transform .6s var(--ease),color .4s}
+.srow p{font-size:15px;opacity:.7;max-width:38ch;transition:opacity .4s}
+.stags{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.stags span{font-size:12px;font-weight:500;padding:3px 10px;border-radius:999px;box-shadow:inset 0 0 0 1px rgba(251,241,228,.35)}
+.srow .go{width:48px;height:48px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(251,241,228,.35);display:grid;place-items:center;transition:all .45s var(--ease)}
+.srow:hover h3{transform:translateX(18px);color:var(--lime)}
+.srow:hover .go{background:var(--lime);color:var(--ink);box-shadow:none;transform:rotate(-45deg)}
+.srow .thumb{display:none}
+.slist:hover .srow:not(:hover) p{opacity:.35}
+.peek{position:fixed;left:0;top:0;z-index:30;width:clamp(220px,20vw,300px);aspect-ratio:4/5;border-radius:8px;overflow:hidden;pointer-events:none;opacity:0;transform:translate(-50%,-50%) scale(.6);transition:opacity .35s,transform .5s var(--ease);box-shadow:0 30px 60px -20px rgba(0,0,0,.6)}
+.peek.show{opacity:1;transform:translate(-50%,-50%) scale(1)}
+.peek img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .4s}
+.peek img.on{opacity:1}
+
+/* ---------- templates and recent work ---------- */
+.ktop{display:flex;justify-content:space-between;align-items:end;gap:30px;flex-wrap:wrap}
+.ktop .lead{color:var(--ink-2);opacity:1}
+#ktitle{transition:opacity .3s}
+.ktabs{display:flex;margin-top:clamp(32px,4vw,48px);border-bottom:1px solid rgba(51,9,15,.14);overflow-x:auto;scrollbar-width:none}
+.ktabs::-webkit-scrollbar{display:none}
+.ktabs button{flex:none;height:54px;margin-right:30px;font-size:16px;font-weight:500;color:var(--ink-2);position:relative;white-space:nowrap;transition:color .3s}
+.ktabs button::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;background:var(--red);transform:scaleX(0);transform-origin:left;transition:transform .45s var(--ease)}
+.ktabs button:hover{color:var(--ink)}
+.ktabs button[aria-selected=true]{color:var(--ink)}.ktabs button[aria-selected=true]::after{transform:none}
+.kchips{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px;min-height:40px}
+.chip{height:40px;padding:0 16px;border-radius:999px;font-size:14px;font-weight:500;box-shadow:inset 0 0 0 1px rgba(51,9,15,.2);transition:all .35s var(--ease)}
+.chip:hover{box-shadow:inset 0 0 0 1px var(--ink)}
+.chip[aria-pressed=true]{background:var(--red);color:var(--cream);box-shadow:none}
+.kgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,2vw,28px) clamp(14px,1.6vw,22px);margin-top:clamp(28px,3vw,40px)}
+.kgrid>*{transition:opacity .45s var(--ease),transform .6s var(--ease)}
+.kgrid>*:nth-child(3n+2){transition-delay:.05s}.kgrid>*:nth-child(3n){transition-delay:.1s}
+.kgrid.swap>*{opacity:0;transform:translateY(18px);transition-delay:0s}
+.kgrid.alb{display:block}
+.kc{display:block}
+.kc .im{position:relative;aspect-ratio:4/5;border-radius:8px;overflow:hidden;background:var(--paper)}
+.kc img{width:100%;height:100%;object-fit:cover;transition:transform 1.1s var(--ease)}
+.kc:hover img{transform:scale(1.05)}
+.kc .kd{position:absolute;top:12px;left:12px;font-size:12px;font-weight:500;padding:5px 11px;border-radius:999px;background:rgba(251,241,228,.92);color:var(--red)}
+.kc .kd.cu{background:var(--lime);color:var(--ink)}
+.kc .cta{position:absolute;right:12px;bottom:12px;width:44px;height:44px;border-radius:50%;background:var(--cream);color:var(--red);display:grid;place-items:center;transform:scale(.6);opacity:0;transition:all .45s var(--ease)}
+.kc:hover .cta{transform:none;opacity:1}
+.kc h3{font-size:18px;font-weight:500;margin-top:14px;letter-spacing:-.01em;line-height:1.3}
+.kc p{font-size:14px;color:var(--ink-2)}
+.kc.custom .im{background:var(--red) url(assets/texture.jpg) center/cover;color:var(--cream);display:flex;flex-direction:column;justify-content:space-between;padding:clamp(20px,2.2vw,30px)}
+.kc.custom .im b{font-size:clamp(24px,2.2vw,34px);font-weight:400;line-height:1.12;letter-spacing:-.02em}
+.kc.custom .im i{font-style:normal;width:52px;height:52px;border-radius:50%;background:var(--lime);color:var(--ink);display:grid;place-items:center;transition:transform .5s var(--ease)}
+.kc.custom:hover .im i{transform:rotate(-45deg)}
+.album{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:center}
+.album .ai{border-radius:8px;overflow:hidden;aspect-ratio:3/2}
+.album .ai img{width:100%;height:100%;object-fit:cover;transition:transform 1.1s var(--ease)}
+.album .ai:hover img{transform:scale(1.04)}
+.album h3{font-size:clamp(26px,2.4vw,36px);font-weight:400;letter-spacing:-.02em;line-height:1.1}
+.album p{color:var(--ink-2);margin:12px 0 22px;max-width:40ch}
+.album h4{font-size:13px;font-weight:500;color:var(--red);margin:18px 0 10px}
+.album .chips{display:flex;flex-wrap:wrap;gap:8px}
+.album .chips span{font-size:14px;padding:7px 14px;border-radius:999px;background:var(--paper)}
+.album .btn{margin-top:28px}
+.sample{font-size:13px;color:var(--ink-2);margin-top:28px}
+
+/* ---------- testimonials (placeholder) ---------- */
+.quote{max-width:980px;margin:0 auto;text-align:center}
+.quote svg{width:44px;height:44px;color:var(--lime);margin:0 auto 26px}
+.quote blockquote{font-size:clamp(26px,3vw,44px);line-height:1.22;letter-spacing:-.02em;font-weight:400;text-wrap:balance}
+.quote .who{margin-top:28px;font-size:15px;opacity:.75}
+.ph{display:inline-block;margin-top:22px;font-size:12px;font-weight:500;padding:5px 12px;border-radius:999px;background:rgba(207,230,25,.16);color:var(--lime)}
+
+/* ---------- enquiry ---------- */
+.enq{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(40px,6vw,96px);align-items:start}
+.contact{margin-top:36px;display:grid;gap:12px}
+.contact a{display:flex;justify-content:space-between;align-items:center;padding:16px 0;border-bottom:1px solid rgba(51,9,15,.14);font-size:17px;transition:padding .4s var(--ease),color .3s}
+.contact a:hover{padding-left:10px;color:var(--red)}
+.contact a span{font-size:14px;color:var(--ink-2)}
+form{background:var(--paper);border-radius:12px;padding:clamp(22px,3vw,40px)}
+fieldset{border:0;padding:0;margin:0 0 22px}
+legend,.fl{font-size:14px;font-weight:500;margin-bottom:10px;display:block}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opts label{position:relative}
+.opts input{position:absolute;opacity:0;inset:0}
+.opts span{display:inline-flex;align-items:center;height:42px;padding:0 16px;border-radius:999px;font-size:14px;background:var(--cream);box-shadow:inset 0 0 0 1px rgba(51,9,15,.14);cursor:pointer;transition:all .3s}
+.opts input:checked+span{background:var(--red);color:var(--cream);box-shadow:none}
+.opts input:focus-visible+span{outline:2px solid var(--red);outline-offset:2px}
+.row2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-bottom:22px}
+.f input,.f select,.f textarea{width:100%;height:50px;padding:0 16px;border-radius:10px;border:0;background:var(--cream);box-shadow:inset 0 0 0 1px rgba(51,9,15,.14);font-size:16px;transition:box-shadow .3s}
+.f textarea{height:110px;padding:14px 16px;resize:vertical}
+.f input:focus,.f select:focus,.f textarea:focus{outline:0;box-shadow:inset 0 0 0 2px var(--red)}
+.cond{display:grid;grid-template-rows:0fr;transition:grid-template-rows .6s var(--ease)}
+.cond>div{overflow:hidden}
+.cond.open{grid-template-rows:1fr}
+.drop{display:flex;align-items:center;gap:14px;padding:16px;border-radius:10px;border:1.5px dashed rgba(51,9,15,.25);background:var(--cream);cursor:pointer;font-size:14px;color:var(--ink-2);margin-bottom:24px;transition:border-color .3s}
+.drop:hover{border-color:var(--red)}
+.drop input{position:absolute;opacity:0;width:1px;height:1px}
+.done{display:none;text-align:center;padding:40px 10px}
+form.sent .done{display:block}form.sent .fields{display:none}
+.done h3{font-size:30px;font-weight:400;letter-spacing:-.02em;margin:14px 0 8px}
+
+/* ---------- footer ---------- */
+footer{padding:clamp(72px,9vw,120px) var(--pad) 28px}
+.fgrid{display:grid;grid-template-columns:1.4fr repeat(4,minmax(0,1fr));gap:30px}
+.fgrid h4{font-size:13px;font-weight:500;opacity:.6;margin-bottom:14px}
+.fgrid a{display:block;padding:4px 0;font-size:15px;opacity:.9;transition:opacity .3s,transform .3s var(--ease)}
+.fgrid a:hover{opacity:1;transform:translateX(4px)}
+.fgrid .tl{font-size:clamp(22px,2vw,30px);line-height:1.2;letter-spacing:-.02em;max-width:16ch}
+.big{font-size:clamp(90px,22vw,340px);font-weight:500;letter-spacing:-.06em;line-height:.8;margin-top:clamp(60px,8vw,110px);text-align:center;opacity:.95}
+.big span{display:inline-block;transform:translateY(40%);opacity:0;transition:transform 1.2s var(--ease),opacity 1s}
+.big.in span{transform:none;opacity:1}
+.fbase{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:13px;opacity:.6;margin-top:36px;padding-top:20px;border-top:1px solid rgba(251,241,228,.18)}
+
+@media (max-width:900px){
+  header nav{display:none}
+  .ways{grid-template-columns:1fr}
+  .enq{grid-template-columns:1fr}
+  .kgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .album{grid-template-columns:1fr}
+  .fgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .fgrid>div:first-child{grid-column:1/-1}
+  .srow{grid-template-columns:auto minmax(0,1fr) auto}
+  .srow p{display:none}
+  .srow .thumb{display:block;width:64px;height:64px;border-radius:6px;object-fit:cover}
+  .srow:hover h3{transform:none}
+  .peek{display:none}
+}
+@media (max-width:600px){
+  .bhead p{display:none}
+  .svc p{display:none}.svc .arr{width:36px;height:36px}
+  .cue{display:none}
+  .row2{grid-template-columns:1fr}
+  .kc h3{font-size:15px}.kc p{font-size:13px}
+  .kc .kd{font-size:11px;padding:4px 9px}
+  .kc.custom .im b{font-size:20px}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}.rv{opacity:1;transform:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<span class="corner l" aria-hidden="true"><img src="assets/kolam-right.svg" alt=""></span>
+<span class="corner r" aria-hidden="true"><img src="assets/kolam-left.svg" alt=""></span>
+<header>
+  <a class="wm" href="#top">VIZHA</a>
+  <nav aria-label="Primary"><a href="#featured">Featured</a><a href="#create">What we create</a><a href="#work">Templates</a><a href="#about">About</a></nav>
+  <a class="btn go" href="#start">Start a project</a>
+</header>
+
+<main id="top">
+<!-- 01 hero → 02 what we create -->
+<section id="story" class="tex" aria-label="Vizha">
+  <div id="stage">
+    <h1 class="headline" id="headline" aria-label="A design of love for every vizha"></h1>
+    <div class="bhead" id="featured"><h2 class="t">Featured invitations</h2><p>This season's favourites for weddings, valaikappu, housewarmings and first birthdays.</p></div>
+    <div id="svcs"></div>
+    <canvas id="cv" aria-hidden="true"></canvas>
+    <div class="cue" id="cue"><i></i>SCROLL</div>
+    <div class="rowctl" id="rowctl"><button class="prev" aria-label="Previous invitations"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 8h10M9 4l4 4-4 4"/></svg></button><button class="next" aria-label="Next invitations"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 8h10M9 4l4 4-4 4"/></svg></button><span class="bar"><i></i></span><span class="ct" id="ct">1–4 of 6</span></div>
+  </div>
+</section>
+
+<!-- 03 intro -->
+<section class="band cream intro" id="about">
+  <div class="wrap">
+    <span class="label rv">The studio</span>
+    <p class="stmt" id="stmt">Vizha means celebration. We design for every South Indian function, from weddings and valaikappu to housewarmings and first birthdays. Choose a ready-made template, or let us paint one around your family's story.</p>
+    <div class="ways">
+      <div class="rv"><span class="k">Templates</span><h3>Ready in days</h3><p>Finished designs you personalise with your names, dates and events.</p></div>
+      <div class="rv d1"><span class="k">Custom</span><h3>Yours alone</h3><p>A concept, illustration and finish designed around your function.</p></div>
+      <div class="rv d2"><span class="k">Print and screen</span><h3>One look everywhere</h3><p>Cards, WhatsApp invites, websites and signage that all match.</p></div>
+    </div>
+    <div class="wide rv" id="wide"><div></div></div>
+  </div>
+</section>
+
+<!-- 04 what we create -->
+<section class="band tex styles" id="create">
+  <div class="wrap">
+    <div class="top">
+      <div><span class="label rv">What we create</span><h2 class="t rv d1" style="margin-top:18px">Five ways to design your vizha.</h2></div>
+      <p class="lead rv d2">Templates or fully custom, in print and on screen. Choose one to see templates and recent work.</p>
+    </div>
+    <div class="slist" id="slist"></div>
+  </div>
+  <div class="peek" id="peek" aria-hidden="true"></div>
+</section>
+
+<!-- 05 templates and recent work -->
+<section class="band cream" id="work">
+  <div class="wrap">
+    <div class="ktop">
+      <div><span class="label rv">Templates and recent work</span><h2 class="t rv d1" id="ktitle" style="margin-top:18px">Invitations</h2></div>
+      <p class="lead" id="kdesc"></p>
+    </div>
+    <div class="ktabs" id="ktabs" role="tablist" aria-label="What we create"></div>
+    <div class="kchips" id="kchips"></div>
+    <div class="kgrid" id="kgrid"></div>
+    <p class="sample">Sample artwork for this preview. Replace with real templates and projects.</p>
+  </div>
+</section>
+
+<!-- 08 testimonials (placeholder) -->
+<section class="band tex">
+  <div class="quote rv">
+    <svg viewBox="0 0 44 44" fill="currentColor" aria-hidden="true"><path d="M4 26c0-10 6-18 16-20v6c-5 2-8 6-8 10h8v16H4zm22 0c0-10 6-18 16-20v6c-5 2-8 6-8 10h8v16H26z"/></svg>
+    <blockquote>Your clients' words will live here, in their own voice, with their names and their vizha.</blockquote>
+    <p class="who">Client name · Function, city</p>
+    <span class="ph">Placeholder, add real client feedback</span>
+  </div>
+</section>
+
+<!-- 09 enquiry -->
+<section class="band cream" id="start">
+  <div class="wrap enq">
+    <div>
+      <span class="label rv">Start a project</span>
+      <h2 class="t rv d1" style="margin-top:18px">Tell us about your vizha.</h2>
+      <p class="lead rv d2" style="margin-top:20px;color:var(--ink-2);opacity:1">Share a few details and we'll reply with ideas and a personalised quote.</p>
+      <div class="contact rv d3">
+        <a href="#">WhatsApp <span>+91 00000 00000</span></a>
+        <a href="#">Email <span>hello@vizha.in</span></a>
+        <a href="#">Instagram <span>@vizha</span></a>
+      </div>
+    </div>
+    <form id="form" class="rv d1" novalidate>
+      <div class="fields">
+        <fieldset><legend>What do you need?</legend><div class="opts" id="svcOpts"></div></fieldset>
+        <div class="cond" data-for="invites"><div><div class="row2">
+          <div class="f"><label class="fl" for="occ">Occasion</label><select id="occ"><option>Wedding</option><option>Engagement</option><option>Valaikappu</option><option>Housewarming</option><option>Birthday or naming ceremony</option><option>Something else</option></select></div>
+          <div class="f"><label class="fl" for="qty">Approximate quantity</label><input id="qty" inputmode="numeric" placeholder="e.g. 300"></div>
+        </div></div></div>
+        <div class="cond" data-for="digital"><div><fieldset><legend>Format</legend><div class="opts">
+          <label><input type="checkbox" name="fmt"><span>Image invite</span></label><label><input type="checkbox" name="fmt"><span>Video invite</span></label><label><input type="checkbox" name="fmt"><span>Custom design</span></label></div></fieldset></div></div>
+        <div class="cond" data-for="album"><div><div class="row2">
+          <div class="f"><label class="fl" for="atype">Album type</label><select id="atype"><option>Wedding</option><option>Engagement</option><option>Pre-wedding</option><option>Valaikappu or family function</option></select></div>
+          <div class="f"><label class="fl" for="photos">Photos ready?</label><select id="photos"><option>Yes, edited photos ready</option><option>Shoot not done yet</option></select></div>
+        </div></div></div>
+        <div class="cond" data-for="web"><div><fieldset><legend>Website</legend><div class="opts">
+          <label><input type="radio" name="wt"><span>Start from a template</span></label><label><input type="radio" name="wt"><span>Fully custom</span></label></div></fieldset></div></div>
+        <div class="cond" data-for="extras"><div><fieldset><legend>Extras</legend><div class="opts">
+          <label><input type="checkbox" name="ex"><span>Welcome board</span></label><label><input type="checkbox" name="ex"><span>Thank you cards</span></label><label><input type="checkbox" name="ex"><span>Gift boxes and tags</span></label><label><input type="checkbox" name="ex"><span>Event graphics</span></label></div></fieldset></div></div>
+        <div class="row2">
+          <div class="f"><label class="fl" for="nm">Your name</label><input id="nm" autocomplete="name"></div>
+          <div class="f"><label class="fl" for="wa">WhatsApp number</label><input id="wa" type="tel" autocomplete="tel"></div>
+          <div class="f"><label class="fl" for="dt">Function date</label><input id="dt" type="date"></div>
+          <div class="f"><label class="fl" for="loc">City</label><input id="loc" placeholder="e.g. Coimbatore"></div>
+        </div>
+        <fieldset><legend>Budget range</legend><div class="opts">
+          <label><input type="radio" name="b"><span>Under ₹25k</span></label><label><input type="radio" name="b"><span>₹25k – 75k</span></label><label><input type="radio" name="b"><span>₹75k +</span></label><label><input type="radio" name="b"><span>Not sure</span></label></div></fieldset>
+        <div class="f" style="margin-bottom:16px"><label class="fl" for="nt">Anything else?</label><textarea id="nt" placeholder="Events, colours, family traditions, ideas you love"></textarea></div>
+        <label class="drop"><input type="file" id="ref" multiple accept="image/*"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 16V4M7 9l5-5 5 5M4 20h16"/></svg><span id="refTxt">Add reference images (optional)</span></label>
+        <button class="btn red" type="submit">Send enquiry <span class="ar">→</span></button>
+      </div>
+      <div class="done" role="status"><svg width="48" height="48" viewBox="0 0 48 48" fill="none" stroke="#7E1420" stroke-width="2"><circle cx="24" cy="24" r="22"/><path d="M15 24l6 6 12-12"/></svg>
+        <h3>Thank you, we'll be in touch.</h3><p style="color:var(--ink-2)">This preview doesn't send yet. Connect the form to email or WhatsApp before launch.</p></div>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer class="tex">
+  <div class="wrap">
+    <div class="fgrid">
+      <div><p class="tl">A design studio for every South Indian function.</p></div>
+      <div><h4>What we create</h4><a href="#work" data-k="invites">Invitations</a><a href="#work" data-k="digital">Digital invitations</a><a href="#work" data-k="album">Album design</a><a href="#work" data-k="web">Custom websites</a><a href="#work" data-k="extras">Wedding extras</a></div>
+      <div><h4>Explore</h4><a href="#work">Templates</a><a href="#about">About</a><a href="#start">Contact</a></div>
+      <div><h4>Get in touch</h4><a href="#">WhatsApp</a><a href="#">Email</a><a href="#">Instagram</a></div>
+      <div><h4>Policies</h4><a href="#">Terms and conditions</a><a href="#">Privacy policy</a></div>
+    </div>
+    <div class="big" id="big" aria-hidden="true"></div>
+    <div class="fbase"><span>© 2026 Vizha · விழா</span><span>Made in Tamil Nadu</span></div>
+  </div>
+</footer>
+
+<script>
+{
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)), sm=(a,b,v)=>{const x=clamp((v-a)/(b-a));return x*x*(3-2*x)};
+const eio=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2, lerp=(a,b,t)=>a+(b-a)*t;
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const AR='<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 8h10M9 4l4 4-4 4"/></svg>';
+
+/* ---------- content ---------- */
+const SVC=[ // six 20x15 pieces of the 60x30 pixel block → six landscape cards
+ {t:'Gopuram foil suite',d:'Gold foil temple tower on kumkum red.',img:'printed',tag:'Wedding'},
+ {t:'Bangles and lotus',d:'Blush pink and leaf green for the valaikappu.',img:'valaikappu',tag:'Valaikappu'},
+ {t:'Thinnai doorway',d:'Kolam, mango leaves and the pongal pot.',img:'housewarming',tag:'Housewarming'},
+ {t:'Thottil and peacock',d:'For first birthdays and naming ceremonies.',img:'birthday',tag:'Birthday'},
+ {t:'Malli and marigold',d:'A hand-painted floral engagement card.',img:'floral',tag:'Engagement'},
+ {t:'Velvet box suite',d:'Acrylic, foil and a keepsake box.',img:'luxury',tag:'Wedding · Custom'}].map((c,i)=>({...c,p:{x:(i%3)*20,y:Math.floor(i/3)*15,w:20,h:15}}));
+const CREATE=[
+ {k:'invites',n:'Invitations',d:'Printed invitations for weddings, valaikappu, housewarmings and birthdays.',t:['Templates','Custom'],i:'traditional'},
+ {k:'digital',n:'Digital invitations',d:'WhatsApp-ready image invites and animated video invites.',t:['Image','Video','Custom'],i:'digital'},
+ {k:'album',n:'Album design',d:'Every album designed from scratch around your photographs.',t:['Fully custom'],i:'album'},
+ {k:'web',n:'Custom websites',d:'A website for your function with schedule, maps and RSVP.',t:['Templates','Custom'],i:'website'},
+ {k:'extras',n:'Wedding extras',d:'Welcome boards, thank you cards, gift boxes and event graphics.',t:['Templates','Custom'],i:'extras'}];
+// [image, title, line, kind, tags]
+const CAT={
+ invites:{n:'Invitations',d:'Pick a template for your occasion, or ask for one only your family will have.',f:['All','Wedding','Engagement','Valaikappu','Housewarming','Birthday','Custom'],items:[
+  ['traditional','Kanjivaram border','Wedding','Template',['Wedding']],
+  ['valaikappu','Bangles and lotus','Valaikappu','Template',['Valaikappu']],
+  ['housewarming','Thinnai doorway','Housewarming','Template',['Housewarming']],
+  ['luxury','Velvet box suite','Wedding','Custom',['Wedding','Custom']],
+  ['floral','Malli and marigold','Engagement','Template',['Engagement']],
+  ['birthday','Thottil and peacock','Birthday and naming','Template',['Birthday']],
+  ['illustrated','Procession storybook','Wedding','Custom',['Wedding','Custom']],
+  ['minimal','Lotus line','Engagement','Template',['Engagement']],
+  ['modern','Kolam geometry','Housewarming and birthday','Template',['Housewarming','Birthday']],
+  ['printed','Gopuram foil suite','Wedding','Custom',['Wedding','Custom']]]},
+ digital:{n:'Digital invitations',d:'Image invites for WhatsApp and stories, video invites with music, or a custom design in either.',f:['All','Image','Video','Custom'],items:[
+  ['digital-image','Kuthuvilakku story','Image invite','Template',['Image']],
+  ['digital','Sunset gopuram','Video invite','Template',['Video']],
+  ['illustrated','Procession animation','Video invite','Custom',['Video','Custom']],
+  ['modern','Kolam announcement set','Image invite','Template',['Image']],
+  ['valaikappu','Valaikappu story set','Image invite','Custom',['Image','Custom']]]},
+ album:{n:'Album design',d:'Albums are always fully custom, designed spread by spread around your photographs.',album:1},
+ web:{n:'Custom websites',d:'Start from a template or have a site designed from scratch, with schedule, maps, RSVP and gallery.',f:['All','Template','Custom'],items:[
+  ['website','Kovil sunrise','Wedding website','Template',['Template']],
+  ['temple-painting','Painted valley','Hand-painted home page','Custom',['Custom']]]},
+ extras:{n:'Wedding extras',d:'Templates and custom pieces that match your invitation.',f:['All','Template','Custom'],items:[
+  ['extras','Welcome board set','Signage and stationery','Template',['Template']],
+  ['minimal','Lotus thank you card','Thank you cards','Template',['Template']],
+  ['luxury','Return gift box','Gift boxes and tags','Custom',['Custom']],
+  ['modern','Countdown graphics','Event graphics','Custom',['Custom']]]}};
+const im=n=>`assets/${n}.jpg`;
+
+/* ---------- headline ---------- */
+$('#headline').innerHTML='A design of love for every vizha'.split(' ').map((w,i)=>`<span style="--i:${i}">${w}</span>`).join(' ');
+
+/* ---------- services (bento) ---------- */
+$('#svcs').innerHTML=SVC.map(s=>`<a class="svc" href="#start" aria-label="${s.t}"><img src="${im(s.img)}" alt="" decoding="async">${s.tag?`<span class="tag ${s.tag.length<=10?'s':s.tag.length<=15?'m':'l'}">${s.tag}</span>`:''}
+  <div class="in"><div><h3>${s.t}</h3><p>${s.d}</p></div><span class="arr">${AR}</span></div></a>`).join('');
+const svcEls=$$('.svc');
+
+const COLS=20, ROWS=30, GC=60, HZ=19;
+const BAYER=[[0,8,2,10],[12,4,14,6],[3,11,1,9],[15,7,13,5]];
+const SKY=[[251,227,161],[247,195,95],[242,158,76],[226,108,60]];
+const FROND=[[0,0],[-1,0],[1,0],[0,-1],[-1,-1],[1,-1],[-2,-1],[2,-1],[0,-2],[-1,-2],[1,-2],[-3,0],[3,0],[-4,1],[4,1],[-5,2],[5,2],[-2,1],[2,1],[-3,2],[3,2]];
+const PALMS=[[4,19,10,1],[49,19,11,-2],[55,19,8,1],[16,19,7,-1]];
+const LOTUS=[[6,26],[13,28],[24,27],[35,29],[46,25],[53,28]];
+function gop(x,y,cx,base,s){
+  const r=base-y; if(r<1) return 0;
+  const bodyR=Math.round(3*s), tierR=Math.round(10*s), roofR=Math.max(1,Math.round(2*s)), dx=Math.abs(x-cx);
+  if(r<=bodyR) return dx<=5*s+.01 ? (r<=2*s&&dx<=.6?3:1) : 0;
+  if(r<=bodyR+tierR){const k=r-bodyR-1, hw=(4.6-Math.floor(k/2)*.72)*s; if(dx>hw+.01) return 0; return (k%2===1&&dx<hw-.9&&Math.round(dx*2)%2===1)?2:1;}
+  if(r<=bodyR+tierR+roofR) return dx<=2.1*s?1:0;
+  if(r===bodyR+tierR+roofR+1) return (dx<=1.6*s&&Math.round(dx)%1===0&&(Math.round(x-cx+.5)%2===0))?1:0;
+  return 0;
+}
+function px(x,y,t){
+  // palms (front)
+  for(const [p0,b,h,lean] of PALMS){
+    const cx=p0+lean, cy=b-h;
+    if(y<=b&&y>=cy){const r=(b-y)/h, tx=p0+Math.round(lean*r*r); if(x===tx) return [107,66,38];}
+    const sw=Math.round(Math.sin(t*1.1+p0)*.7);
+    for(const [ox,oy] of FROND){const o=Math.abs(ox)>=3?sw:0; if(x===cx+ox+o&&y===cy+oy) return [46,94,58];}
+    if(y===cy+1&&(x===cx||x===cx-1)) return [90,58,30];
+  }
+  if(y<HZ){
+    let g=gop(x,y,29.5,HZ,1);
+    if(g){ if(g===2){const tw=.6+.4*Math.sin(t*2+x*1.7+y);return [247*tw+122*(1-tw),195*tw+46*(1-tw),95*tw+31*(1-tw)]} return g===3?[58,20,16]:[122,46,31]; }
+    g=gop(x,y,9,HZ,.62); if(g) return g===2?[232,150,80]:[168,73,43];
+    g=gop(x,y,40,HZ,.5); if(g) return [190,95,55];
+    // wall crenellation
+    if(y===HZ-1&&x%3===0) return [184,87,47];
+    // birds
+    const flap=Math.floor(t*4)%2;
+    for(const [ox,oy,sp] of [[0,0,5],[-6,3,4.4]]){
+      const bx=Math.floor((t*sp+ox*7)%80)-10+ox, by=6+oy+Math.round(Math.sin(t*1.3+ox));
+      const B=flap?[[0,0],[-1,-1],[1,-1],[-2,-1],[2,-1]]:[[0,0],[-1,-1],[1,-1],[-2,0],[2,0]];
+      for(const [a,b] of B) if(x===bx+a&&y===by+b) return [91,42,34];
+    }
+    // sun
+    const d=Math.hypot(x-43,y-11), sr=4.6+.35*Math.sin(t*1.6);
+    if(d<sr-1.5) return [255,244,214]; if(d<sr) return [255,214,120];
+    const i=clamp(Math.floor(y/HZ*3.6+BAYER[y%4][x%4]/16-.4),0,3); return SKY[i];
+  }
+  if(y===HZ) return [184,87,47];
+  // water
+  for(const [lx,ly] of LOTUS){ if(y===ly&&x===lx) return [240,139,160]; if(y===ly-1&&x===lx) return [247,184,196]; if(y===ly&&Math.abs(x-lx)===1) return [46,125,79]; }
+  const k=y-HZ;
+  if(Math.abs(x-43)<=2.4-k*.18&&(x+y+Math.floor(t*6))%3===0) return [255,214,120];
+  const wv=Math.round(Math.sin(y*1.3+t*2)*.6), my=2*HZ-y;
+  if(k<9&&gop(x+wv,my,29.5,HZ,1)) return [33,95,90];
+  return ((y+Math.floor(t*2)+(x>>2))%2)?[47,127,122]:[62,149,144];
+}
+let seed=11; const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+const meta=Array.from({length:GC*ROWS},(_,j)=>{const y=Math.floor(j/GC);return {th:.14+.5*rnd()+.3*(y/(ROWS-1)),born:(ROWS-1-y)/(ROWS-1)*.75+rnd()*.45}});
+
+const story=$('#story'),stage=$('#stage'),cv=$('#cv'),ctx=cv.getContext('2d'),bhead=$('.bhead'),hl=$('#headline'),cue=$('#cue');
+const DELAY=[.06,0,.04,.1,.08,.12], ROT=[-.06,.04,-.03,.07,-.05,.06];
+const rowctl=$('#rowctl'),bar=$('#rowctl .bar i'),ct=$('#ct');
+const LAND=.6; // story progress where the cards have landed; after it the row scrolls sideways
+let vw,vh,dpr,block,cells=[],maxT=0,step=1,vis=4,rowY,rowX0;
+function layout(){
+  vw=stage.clientWidth;vh=stage.clientHeight;dpr=Math.min(devicePixelRatio||1,2);
+  cv.width=Math.round(vw*dpr);cv.height=Math.round(vh*dpr);
+  let bw=Math.min(Math.max(vw*.29,240),620,vw*.86); const bm=Math.max(24,vh*.068);
+  let bh=bw/2; if(bh>vh*.34){bh=vh*.34;bw=bh*2}
+  block={x:(vw-bw)/2,y:vh-bm-bh,w:bw,h:bh};
+  const narrow=vw<700, g=narrow?12:Math.max(16,vw*.014), pad=Math.max(vw*.05,20), W=Math.min(1340,vw-2*pad);
+  rowX0=(vw-W)/2;
+  let cw=narrow?vw*.64:(W-4*g)/4.3;                 // four and a bit visible on desktop
+  let ch=cw*4/3;                                    // portrait 3:4
+  const headH=bhead.offsetHeight, ctlH=44, avail=vh-170-headH-22-ctlH-28-Math.max(24,vh*.04);
+  if(ch>avail){ch=avail;cw=ch*.75}
+  rowY=Math.max(150+headH+22,(vh-(headH+22+ch+28+ctlH))/2+headH+22);
+  cells=SVC.map((_,i)=>({x:rowX0+i*(cw+g),y:rowY,w:cw,h:ch}));
+  step=cw+g; maxT=Math.max(0,rowX0+6*cw+5*g-(vw-rowX0)); vis=Math.min(6,Math.round((vw-2*rowX0+g)/step));
+  Object.assign(bhead.style,{left:rowX0+'px',right:rowX0+'px',top:(rowY-headH-22)+'px'});
+  Object.assign(rowctl.style,{left:rowX0+'px',right:rowX0+'px',top:(rowY+ch+28)+'px'});
+}
+let mx=-99,my=-99,P=0;
+stage.addEventListener('pointermove',e=>{const r=stage.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;
+  if(P<.03&&x>block.x&&x<block.x+block.w&&y>block.y&&y<block.y+block.h){mx=(x-block.x)/(block.w/GC);my=(y-block.y)/(block.h/ROWS)}else{mx=my=-99}});
+stage.addEventListener('pointerleave',()=>{mx=my=-99});
+const start=performance.now();let running=true,raf=0,lastCt='';
+function frame(now){
+  raf=requestAnimationFrame(frame);
+  const r=story.getBoundingClientRect(),tp=clamp(-r.top/(story.offsetHeight-vh));
+  P=RM?tp:P+(tp-P)*.1;if(Math.abs(tp-P)<1e-4)P=tp;
+  const t=(now-start)/1000, L=clamp(P/LAND), H=sm(LAND+.04,.97,P), T=H*maxT;
+  hl.style.opacity=1-sm(0,.14,L);hl.style.transform=`translateY(calc(-50% - ${L*160}px))`;cue.style.opacity=1-sm(0,.06,L);
+  ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,vw,vh);
+  const split=eio(sm(.04,.18,L)), fr=1-sm(0,.07,L);
+  if(fr>0){ctx.globalAlpha=fr;const f=Math.max(4,block.w*.012);ctx.fillStyle='#1E0A06';ctx.fillRect(block.x-f,block.y-f,block.w+2*f,block.h+2*f);ctx.globalAlpha=1}
+  SVC.forEach((s,i)=>{
+    const p=s.p,c=cells[i],u=block.w/GC;
+    const cx=(p.x+p.w/2)/GC-.5, cy=(p.y+p.h/2)/ROWS-.5;
+    const sx=block.x+p.x*u+cx*split*30, sy=block.y+p.y*u+cy*split*30;
+    const tr=eio(clamp((L-.16-DELAY[i])/.46));
+    const R={x:lerp(sx,c.x,tr)-T,y:lerp(sy,c.y,tr)-Math.sin(tr*Math.PI)*vh*.06,w:lerp(p.w*u,c.w,tr),h:lerp(p.h*u,c.h,tr)};
+    const rot=Math.sin(tr*Math.PI)*ROT[i]*1.6+split*(1-tr)*ROT[i]*.5;
+    const reveal=clamp((L-.5-DELAY[i]*.6)/.26)*1.15, el=svcEls[i];
+    const off=R.x>vw+40||R.x+R.w<-40;
+    Object.assign(el.style,{left:R.x+'px',top:R.y+'px',width:R.w+'px',height:R.h+'px',transform:`rotate(${rot}rad)`,borderRadius:lerp(0,6,tr)+'px',opacity:sm(.36,.5,L),visibility:off?'hidden':'visible'});
+    el.classList.toggle('on',reveal>=1.1);
+    if(reveal<1.15&&!off)drawPiece(p,R,rot,reveal,t);
+  });
+  const h2=sm(.7,.9,L);bhead.style.opacity=h2;bhead.style.transform=`translateY(${(1-h2)*18}px)`;
+  rowctl.style.opacity=sm(.85,1,L);rowctl.style.pointerEvents=L>.95?'auto':'none';
+  bar.parentElement.style.setProperty('--p',(vis/6+(1-vis/6)*H).toFixed(3));
+  const first=Math.min(6-vis,Math.round(H*(6-vis))), txt=vis===1?`${first+1} of 6`:`${first+1}–${first+vis} of 6`;
+  if(txt!==lastCt){ct.textContent=txt;lastCt=txt;$('#rowctl .prev').disabled=first===0;$('#rowctl .next').disabled=first>=6-vis}
+}
+function goRow(d){
+  const first=Math.min(6-vis,Math.round(H0()*(6-vis))), n=clamp(first+d,0,6-vis), h=(6-vis)?n/(6-vis):0;
+  const top=story.getBoundingClientRect().top+scrollY, span=story.offsetHeight-vh;
+  // invert H=sm(LAND+.04,.97,P): solve smoothstep with bisection
+  let lo=LAND+.04,hi=.97;for(let k=0;k<30;k++){const m=(lo+hi)/2;(sm(LAND+.04,.97,m)<h?lo=m:hi=m)}
+  scrollTo({top:top+span*(h<=0?LAND+.045:(lo+hi)/2),behavior:RM?'auto':'smooth'});
+}
+function H0(){return sm(LAND+.04,.97,P)}
+$('#rowctl .prev').addEventListener('click',()=>goRow(-1));
+$('#rowctl .next').addEventListener('click',()=>goRow(1));
+addEventListener('keydown',e=>{if(!['ArrowLeft','ArrowRight'].includes(e.key)||P<LAND||P>.99)return;e.preventDefault();goRow(e.key==='ArrowRight'?1:-1)});
+function drawPiece(p,R,rot,reveal,t){
+  const cw=R.w/p.w,ch=R.h/p.h,g=Math.max(.4,Math.min(cw,ch)*.08),intro=RM?99:t*1.15,hov=P<.03&&mx>-50;
+  ctx.save();ctx.translate(R.x+R.w/2,R.y+R.h/2);ctx.rotate(rot);
+  for(let yy=0;yy<p.h;yy++)for(let xx=0;xx<p.w;xx++){
+    const x=p.x+xx,y=p.y+yy,m=meta[y*GC+x],b=sm(0,.35,intro-m.born);if(b<=0)continue;
+    const a=1-sm(m.th-.15,m.th,reveal);if(a<=.01)continue;
+    let col=px(x,y,t),lum=1,w=cw-g,h=ch-g;
+    if(hov){const l=Math.max(0,1-Math.hypot(x+.5-mx,y+.5-my)/3.6);lum+=.22*l;w*=1+.45*l;h*=1+.45*l}
+    const dy=-(1-b)*ch*2.5+(1-a)*(1-a)*ch*7;
+    ctx.globalAlpha=a*b;
+    ctx.fillStyle=`rgb(${Math.min(255,col[0]*lum)|0},${Math.min(255,col[1]*lum)|0},${Math.min(255,col[2]*lum)|0})`;
+    ctx.fillRect(-R.w/2+(xx+.5)*cw-w/2,-R.h/2+(yy+.5)*ch-h/2+dy,w,h);
+  }
+  ctx.restore();ctx.globalAlpha=1;
+}
+const storyIO=new IntersectionObserver(([e])=>{
+  if(e.isIntersecting&&!running){running=true;raf=requestAnimationFrame(frame)}
+  else if(!e.isIntersecting&&running){running=false;cancelAnimationFrame(raf)}});
+storyIO.observe(story);
+
+/* ---------- header state ---------- */
+const lightSecs=$$('.cream');
+function hdr(){
+  const y=scrollY, past=y>story.offsetHeight-innerHeight*.6;
+  document.body.classList.toggle('past',past);
+  const mid=60; let light=false;
+  for(const s of lightSecs){const r=s.getBoundingClientRect();if(r.top<=mid&&r.bottom>=mid){light=true;break}}
+  document.body.classList.toggle('light',light);
+}
+
+/* ---------- intro statement ---------- */
+const stmt=$('#stmt'), HL=['celebration.','function,','paint','story.'];
+stmt.innerHTML=stmt.textContent.split(' ').map(w=>`<span class="w${HL.includes(w)?' hl':''}">${w}</span>`).join(' ');
+const sw=$$('#stmt .w');
+function stmtP(){const r=stmt.getBoundingClientRect(),p=clamp((innerHeight*.85-r.top)/(r.height+innerHeight*.35));const n=Math.round(p*sw.length);sw.forEach((w,i)=>w.classList.toggle('on',i<n))}
+const wide=$('#wide div');
+function wideP(){const r=wide.parentElement.getBoundingClientRect();wide.style.transform=`translateY(${(r.top/innerHeight-.5)*-50}px)`}
+
+/* ---------- what we create + cursor peek ---------- */
+$('#slist').innerHTML=CREATE.map((c,i)=>`<a class="srow" href="#work" data-k="${c.k}" data-i="${i}"><img class="thumb" src="${im(c.i)}" alt=""><h3>${c.n}</h3>
+  <div><p>${c.d}</p><div class="stags">${c.t.map(x=>`<span>${x}</span>`).join('')}</div></div><span class="go">${AR}</span></a>`).join('');
+const peek=$('#peek');peek.innerHTML=CREATE.map(c=>`<img src="${im(c.i)}" alt="">`).join('');
+const pimgs=$$('#peek img');let tx=0,ty=0,qx=0,qy=0,pk=false;
+$$('.srow').forEach(r=>{
+  r.addEventListener('pointerenter',()=>{pimgs.forEach((im,j)=>im.classList.toggle('on',j==r.dataset.i));peek.classList.add('show');if(!pk){pk=true;loop()}});
+  r.addEventListener('pointerleave',()=>peek.classList.remove('show'));
+});
+addEventListener('pointermove',e=>{tx=e.clientX+150;ty=e.clientY},{passive:true});
+function loop(){qx+=(tx-qx)*.14;qy+=(ty-qy)*.14;const v=clamp((tx-qx)/40,-1,1)*8;
+  peek.style.left=qx+'px';peek.style.top=qy+'px';peek.style.rotate=v+'deg';requestAnimationFrame(loop)}
+
+/* ---------- templates and recent work ---------- */
+const ktabs=$('#ktabs'),kchips=$('#kchips'),kgrid=$('#kgrid'),ktitle=$('#ktitle'),kdesc=$('#kdesc');
+ktabs.innerHTML=CREATE.map(c=>`<button role="tab" data-k="${c.k}">${c.n}</button>`).join('');
+let cur='invites',curF='All';
+function card([i,t,l,k]){return `<a class="kc" href="#start"><div class="im"><img src="${im(i)}" alt="${t}" loading="lazy"><span class="kd${k==='Custom'?' cu':''}">${k}</span><span class="cta">${AR}</span></div><h3>${t}</h3><p>${l}</p></a>`}
+const CUSTOM=`<a class="kc custom" href="#start"><div class="im"><b>Don't see it here? We'll design it from scratch.</b><i>${AR}</i></div><h3>Custom design</h3><p>Tell us your function and ideas</p></a>`;
+const ALBUM=`<div class="album"><div class="ai"><img src="${im('album')}" alt="Open wedding album spread"></div><div>
+  <h3>Designed spread by spread.</h3><p>Send us your edited photographs and we'll shape them into a story, with layouts made for your album only.</p>
+  <h4>Albums we design</h4><div class="chips"><span>Wedding</span><span>Engagement</span><span>Pre-wedding</span><span>Destination</span><span>Valaikappu and family functions</span></div>
+  <h4>Approaches</h4><div class="chips"><span>Minimal editorial</span><span>Traditional</span><span>Cinematic</span><span>Magazine</span></div>
+  <a class="btn red" href="#start" data-k="album">Plan your album <span class="ar">→</span></a></div></div>`;
+function renderCat(k,f='All'){
+  cur=k;curF=f;const c=CAT[k];
+  ktitle.textContent=c.n;kdesc.textContent=c.d;
+  $$('#ktabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.k===k));
+  if(c.album){kchips.innerHTML='';kgrid.classList.add('alb');kgrid.innerHTML=ALBUM;return}
+  kgrid.classList.remove('alb');
+  kchips.innerHTML=c.f.map(x=>`<button class="chip" data-f="${x}" aria-pressed="${x===f}">${x}</button>`).join('');
+  kgrid.innerHTML=c.items.filter(it=>f==='All'||it[4].includes(f)).map(card).join('')+CUSTOM;
+}
+function switchCat(k,f='All'){
+  if(k===cur&&f===curF)return;
+  kgrid.classList.add('swap');ktitle.style.opacity=k===cur?1:0;
+  setTimeout(()=>{renderCat(k,f);ktitle.style.opacity=1;requestAnimationFrame(()=>requestAnimationFrame(()=>kgrid.classList.remove('swap')))},RM?0:300);
+}
+function openCat(k,f='All'){switchCat(k,f);$('#work').scrollIntoView({behavior:RM?'auto':'smooth'})}
+ktabs.addEventListener('click',e=>{const b=e.target.closest('button');if(b)switchCat(b.dataset.k)});
+kchips.addEventListener('click',e=>{const b=e.target.closest('.chip');if(b)switchCat(cur,b.dataset.f)});
+$$('.srow,.fgrid a[data-k]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();openCat(a.dataset.k)}));
+$$('.svc').forEach((a,i)=>a.addEventListener('click',e=>{e.preventDefault();openCat('invites',SVC[i].tag)}));
+kgrid.addEventListener('click',e=>{if(e.target.closest('.kc,.btn'))pickSvc(cur)});
+
+/* ---------- enquiry form ---------- */
+const OPTS=CREATE.map(c=>[c.k,c.n]);
+$('#svcOpts').innerHTML=OPTS.map(([k,n])=>`<label><input type="radio" name="svc" value="${k}"><span>${n}</span></label>`).join('');
+$$('#svcOpts input').forEach(i=>i.addEventListener('change',()=>$$('.cond').forEach(c=>c.classList.toggle('open',c.dataset.for===i.value))));
+function pickSvc(k){const r=$(`#svcOpts input[value=${k}]`);if(r){r.checked=true;r.dispatchEvent(new Event('change'))}}
+$('#ref').addEventListener('change',e=>{const n=e.target.files.length;$('#refTxt').textContent=n?`${n} image${n>1?'s':''} added`:'Add reference images (optional)'});
+$('#form').addEventListener('submit',e=>{e.preventDefault();e.target.classList.add('sent')});
+
+/* ---------- footer wordmark ---------- */
+$('#big').innerHTML=[...'VIZHA'].map((c,i)=>`<span style="transition-delay:${i*70}ms">${c}</span>`).join('');
+
+/* ---------- reveal ---------- */
+const rio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');rio.unobserve(e.target)}}),{rootMargin:'0px 0px -10% 0px'});
+$$('.rv,#big').forEach(el=>rio.observe(el));
+
+function onScroll(){hdr();stmtP();wideP()}
+addEventListener('scroll',onScroll,{passive:true});
+addEventListener('resize',()=>{layout();onScroll()});
+layout();renderCat('invites');onScroll();
+if(document.fonts)document.fonts.ready.then(layout);
+raf=requestAnimationFrame(frame);
+}
+</script>
+</body>
+</html>
