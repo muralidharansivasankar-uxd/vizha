@@ -219,16 +219,40 @@ form.sent .done{display:block}form.sent .fields{display:none}
 .done h3{font-size:30px;font-weight:400;letter-spacing:-.02em;margin:14px 0 8px}
 
 /* ---------- footer ---------- */
-footer{padding:clamp(72px,9vw,120px) var(--pad) 28px}
-.fgrid{display:grid;grid-template-columns:1.4fr repeat(4,minmax(0,1fr));gap:30px}
-.fgrid h4{font-size:13px;font-weight:500;opacity:.6;margin-bottom:14px}
-.fgrid a{display:block;padding:4px 0;font-size:15px;opacity:.9;transition:opacity .3s,transform .3s var(--ease)}
-.fgrid a:hover{opacity:1;transform:translateX(4px)}
-.fgrid .tl{font-size:clamp(22px,2vw,30px);line-height:1.2;letter-spacing:-.02em;max-width:16ch}
-.big{font-size:clamp(90px,22vw,340px);font-weight:500;letter-spacing:-.06em;line-height:.8;margin-top:clamp(60px,8vw,110px);text-align:center;opacity:.95}
-.big span{display:inline-block;transform:translateY(40%);opacity:0;transition:transform 1.2s var(--ease),opacity 1s}
-.big.in span{transform:none;opacity:1}
-.fbase{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:13px;opacity:.6;margin-top:36px;padding-top:20px;border-top:1px solid rgba(251,241,228,.18)}
+.footer{--fp:var(--cream);--fink:var(--ink);--fbody:var(--ink-2);--fmuted:#a28b82;--mist:#e2e3f1;
+  --u:min(100vw / 1440, 100vh / 672);--u:min(100vw / 1440, 100svh / 672);
+  position:relative;height:100vh;height:100svh;background:var(--fp);color:var(--fink);overflow:hidden;isolation:isolate}
+.footer a{color:inherit;text-decoration:none}:where(.footer) ul{margin:0;padding:0;list-style:none}
+.footer__stage{position:absolute;inset:0;z-index:0}
+.footer__video{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 100%;transform:translateY(9%)}
+.footer__stage::after{content:"";position:absolute;inset:0;background:linear-gradient(to bottom,var(--fp) 0%,rgb(251 241 228 / .96) 26%,rgb(251 241 228 / .72) 44%,rgb(251 241 228 / 0) 70%)}
+.footer__wordmark{position:absolute;left:50%;bottom:calc(-2 * var(--u));transform:translateX(-50%);z-index:1;margin:0;
+  font-size:calc(400 * var(--u));font-weight:600;line-height:.74;letter-spacing:-.045em;white-space:nowrap;pointer-events:none;user-select:none;
+  color:rgb(232 234 250 / .4);background:linear-gradient(to bottom,rgb(255 255 255 / .78),rgb(214 218 246 / .36) 48%,rgb(255 255 255 / .62));
+  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+  filter:drop-shadow(0 calc(-1 * var(--u)) 0 rgb(255 255 255 / .55)) drop-shadow(0 0 calc(18 * var(--u)) rgb(190 200 255 / .45))}
+.footer__fog{position:absolute;inset:auto 0 0;z-index:2;height:17%;pointer-events:none;background:linear-gradient(to top,var(--mist) 0%,rgb(226 227 241 / .6) 30%,rgb(226 227 241 / 0) 100%)}
+.footer__content{position:relative;z-index:3;display:grid;grid-template-columns:calc(440 * var(--u)) calc(240 * var(--u)) calc(240 * var(--u)) 1fr;align-items:start;
+  width:calc(1440 * var(--u));margin:0 auto;padding:calc(86 * var(--u)) calc(100 * var(--u)) 0 calc(160 * var(--u))}
+.brand__logo{display:inline-flex;align-items:center;gap:calc(10 * var(--u));font-size:calc(17 * var(--u));font-weight:500;letter-spacing:-.02em}
+.brand__mark{position:relative;width:calc(30 * var(--u));height:calc(30 * var(--u));border-radius:calc(8 * var(--u));background:linear-gradient(to bottom,#9a1a2a,var(--red-d) 55%);box-shadow:0 calc(1 * var(--u)) calc(2 * var(--u)) rgb(0 0 0 / .25)}
+.brand__mark::after{content:"";position:absolute;left:13%;right:13%;bottom:14%;height:19%;border-radius:999px;background:linear-gradient(90deg,#b57e10,#fff3a6,#b57e10)}
+.brand__title{margin:calc(19 * var(--u)) 0 0;font-size:calc(20 * var(--u));font-weight:600;line-height:1.2;letter-spacing:-.045em}
+.brand__text{max-width:calc(412 * var(--u));margin:calc(18 * var(--u)) 0 0;color:var(--fbody);font-size:calc(13.7 * var(--u));line-height:1.43;letter-spacing:-.012em}
+.brand__cta{display:inline-flex;align-items:center;gap:calc(6 * var(--u));height:calc(32.5 * var(--u));margin-top:calc(20 * var(--u));padding:0 calc(16 * var(--u)) 0 calc(15 * var(--u));border-radius:calc(7 * var(--u));background:var(--red);color:var(--cream);font-size:calc(11.8 * var(--u));font-weight:500;letter-spacing:-.01em;transition:background .2s,transform .2s}
+.brand__cta:hover{background:var(--red-d);transform:translateY(-1px)}
+.brand__cta svg{width:calc(13 * var(--u));height:calc(13 * var(--u))}
+.brand__copy{margin:calc(23 * var(--u)) 0 0;color:var(--fmuted);font-size:calc(12.2 * var(--u));letter-spacing:.01em}
+.brand__by{display:flex;align-items:center;gap:calc(5 * var(--u));margin:calc(21 * var(--u)) 0 0;font-size:calc(11.8 * var(--u));font-weight:500;letter-spacing:-.01em}
+.brand__heart{font-size:.95em}
+.brand__status{display:flex;flex-wrap:wrap;gap:calc(8 * var(--u));margin-top:calc(16 * var(--u))}
+.chip{display:inline-flex;align-items:center;gap:calc(6 * var(--u));height:calc(25 * var(--u));padding:0 calc(10 * var(--u));border:1px solid rgb(51 9 15 / .14);border-radius:999px;background:rgb(255 255 255 / .55);font-size:calc(10.8 * var(--u));font-weight:500;letter-spacing:-.01em;white-space:nowrap}
+.chip svg{width:calc(11 * var(--u));height:calc(11 * var(--u));fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.chip__dot{width:calc(6 * var(--u));height:calc(6 * var(--u));border-radius:50%;background:#2fb36a;box-shadow:0 0 0 calc(2.5 * var(--u)) rgb(47 179 106 / .18)}
+.col__title{margin:0;font-size:calc(16 * var(--u));font-weight:600;line-height:1;letter-spacing:-.045em}
+.col__list{display:grid;gap:calc(20.5 * var(--u));margin-top:calc(24 * var(--u));font-size:calc(13.7 * var(--u));line-height:1.24;letter-spacing:.022em;color:#2a0a0f}
+.col--menu .col__list{gap:calc(15 * var(--u));margin-top:calc(21 * var(--u));font-weight:500;letter-spacing:-.025em;color:var(--fink)}
+.col__list a{transition:opacity .2s}.col__list a:hover{opacity:.55}
 
 @media (max-width:900px){
   header nav{display:none}
@@ -236,8 +260,6 @@ footer{padding:clamp(72px,9vw,120px) var(--pad) 28px}
   .enq{grid-template-columns:1fr}
   .kgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
   .album{grid-template-columns:1fr}
-  .fgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .fgrid>div:first-child{grid-column:1/-1}
   .srow{grid-template-columns:auto minmax(0,1fr) auto}
   .srow p{display:none}
   .srow .thumb{display:block;width:64px;height:64px;border-radius:6px;object-fit:cover}
@@ -253,7 +275,19 @@ footer{padding:clamp(72px,9vw,120px) var(--pad) 28px}
   .kc .kd{font-size:11px;padding:4px 9px}
   .kc.custom .im b{font-size:20px}
 }
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}.rv{opacity:1;transform:none}html{scroll-behavior:auto}}
+@media (min-width:768px) and (max-width:1023px){.footer{--u:min(100vw / 1040, 100svh / 672)}
+  .footer__content{grid-template-columns:calc(400 * var(--u)) calc(190 * var(--u)) calc(210 * var(--u)) 1fr;width:calc(1040 * var(--u));padding:calc(64 * var(--u)) calc(40 * var(--u)) 0}
+  .brand__text{max-width:calc(350 * var(--u))}.footer__wordmark{font-size:calc(286 * var(--u));bottom:calc(10 * var(--u))}}
+@media (max-width:767px){.footer{--u:1px;display:flex;flex-direction:column;height:auto;min-height:100svh}
+  .footer__stage::after{background:linear-gradient(to bottom,var(--fp) 0%,rgb(251 241 228 / .95) 50%,rgb(251 241 228 / .8) 68%,rgb(251 241 228 / 0) 90%)}
+  .footer__content{grid-template-columns:auto auto auto;justify-content:space-between;column-gap:12px;row-gap:36px;width:100%;padding:40px 20px 0;margin-bottom:max(34vw,150px)}
+  .brand{grid-column:1/-1}.brand__title{font-size:21px}.brand__text{max-width:34em;font-size:14px}
+  .brand__cta{height:38px;padding:0 18px 0 16px;border-radius:8px;font-size:13px}.brand__cta svg{width:14px;height:14px}
+  .brand__copy,.brand__by{font-size:12.5px}.chip{height:28px;font-size:12px}
+  .col__title{font-size:15px}.col__list,.col--menu .col__list{gap:14px;margin-top:20px;font-size:13px;letter-spacing:0;white-space:nowrap}
+  .footer__wordmark{bottom:5vw;font-size:27vw}.footer__fog{height:7%}}
+@media (max-width:359px){.footer__content{grid-template-columns:1fr 1fr}}
+@media (prefers-reduced-motion:reduce){.brand__cta,.col__list a{transition:none}*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}.rv{opacity:1;transform:none}html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
@@ -377,17 +411,32 @@ footer{padding:clamp(72px,9vw,120px) var(--pad) 28px}
 </section>
 </main>
 
-<footer class="tex">
-  <div class="wrap">
-    <div class="fgrid">
-      <div><p class="tl">A design studio for every South Indian function.</p></div>
-      <div><h4>What we create</h4><a href="#work" data-k="invites">Invitations</a><a href="#work" data-k="digital">Digital invitations</a><a href="#work" data-k="album">Album design</a><a href="#work" data-k="web">Custom websites</a><a href="#work" data-k="extras">Wedding extras</a></div>
-      <div><h4>Explore</h4><a href="#work">Templates</a><a href="#about">About</a><a href="#start">Contact</a></div>
-      <div><h4>Get in touch</h4><a href="#">WhatsApp</a><a href="#">Email</a><a href="#">Instagram</a></div>
-      <div><h4>Policies</h4><a href="#">Terms and conditions</a><a href="#">Privacy policy</a></div>
+<footer class="footer">
+  <div class="footer__stage" aria-hidden="true">
+    <video class="footer__video" src="https://d2ol7oe51mr4n9.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/4d01c727-d9c5-47c8-a778-35a451ffd39f.mp4" poster="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20261014_121838_c97d0940-f430-4304-8573-4f47ee44f447.png" autoplay muted loop playsinline preload="auto"></video>
+  </div>
+  <p class="footer__wordmark" aria-hidden="true">Vizha</p>
+  <div class="footer__fog" aria-hidden="true"></div>
+  <div class="footer__content">
+    <div class="brand">
+      <a class="brand__logo" href="#" aria-label="Vizha home"><span class="brand__mark"></span>Vizha · விழா</a>
+      <h2 class="brand__title">A design studio for every South Indian function</h2>
+      <p class="brand__text">Wedding invitations, digital cards, albums and custom websites for weddings, valaikappu, housewarmings and birthdays, designed with the warmth of a Tamil celebration.</p>
+      <a class="brand__cta" href="#start"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg>Start your invitation</a>
+      <p class="brand__copy">© 2026 Vizha · விழா</p>
+      <p class="brand__by">Made with <span class="brand__heart" aria-label="love">❤️</span> in Tamil Nadu</p>
+      <ul class="brand__status" aria-label="Vizha details">
+        <li class="chip"><span class="chip__dot" aria-hidden="true"></span>Tamil and English</li>
+        <li class="chip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.7 5.6 6.1.8-4.5 4.2 1.1 6-5.4-2.9-5.4 2.9 1.1-6L3.2 9.4l6.1-.8Z"/></svg>Custom designs</li>
+        <li class="chip">Print and digital</li>
+      </ul>
     </div>
-    <div class="big" id="big" aria-hidden="true"></div>
-    <div class="fbase"><span>© 2026 Vizha · விழா</span><span>Made in Tamil Nadu</span></div>
+    <nav class="col col--menu" aria-label="What we create"><h3 class="col__title">What we create</h3><ul class="col__list">
+      <li><a href="#work" data-k="invites">Invitations</a></li><li><a href="#work" data-k="digital">Digital invitations</a></li><li><a href="#work" data-k="album">Album design</a></li><li><a href="#work" data-k="web">Custom websites</a></li><li><a href="#work" data-k="extras">Wedding extras</a></li></ul></nav>
+    <nav class="col" aria-label="Explore"><h3 class="col__title">Explore</h3><ul class="col__list">
+      <li><a href="#work">Templates</a></li><li><a href="#about">About</a></li><li><a href="#start">Contact</a></li><li><a href="#">Terms and conditions</a></li><li><a href="#">Privacy policy</a></li></ul></nav>
+    <nav class="col" aria-label="Get in touch"><h3 class="col__title">Get in touch</h3><ul class="col__list">
+      <li><a href="#">WhatsApp</a></li><li><a href="#">Email</a></li><li><a href="#">Instagram</a></li></ul></nav>
   </div>
 </footer>
 
@@ -652,7 +701,7 @@ function switchCat(k,f='All'){
 function openCat(k,f='All'){switchCat(k,f);$('#work').scrollIntoView({behavior:RM?'auto':'smooth'})}
 ktabs.addEventListener('click',e=>{const b=e.target.closest('button');if(b)switchCat(b.dataset.k)});
 kchips.addEventListener('click',e=>{const b=e.target.closest('.chip');if(b)switchCat(cur,b.dataset.f)});
-$$('.srow,.fgrid a[data-k]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();openCat(a.dataset.k)}));
+$$('.srow,.footer a[data-k]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();openCat(a.dataset.k)}));
 $$('.svc').forEach((a,i)=>a.addEventListener('click',e=>{e.preventDefault();openCat('invites',SVC[i].tag)}));
 kgrid.addEventListener('click',e=>{if(e.target.closest('.kc,.btn'))pickSvc(cur)});
 
@@ -664,12 +713,9 @@ function pickSvc(k){const r=$(`#svcOpts input[value=${k}]`);if(r){r.checked=true
 $('#ref').addEventListener('change',e=>{const n=e.target.files.length;$('#refTxt').textContent=n?`${n} image${n>1?'s':''} added`:'Add reference images (optional)'});
 $('#form').addEventListener('submit',e=>{e.preventDefault();e.target.classList.add('sent')});
 
-/* ---------- footer wordmark ---------- */
-$('#big').innerHTML=[...'VIZHA'].map((c,i)=>`<span style="transition-delay:${i*70}ms">${c}</span>`).join('');
-
 /* ---------- reveal ---------- */
 const rio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');rio.unobserve(e.target)}}),{rootMargin:'0px 0px -10% 0px'});
-$$('.rv,#big').forEach(el=>rio.observe(el));
+$$('.rv').forEach(el=>rio.observe(el));
 
 function onScroll(){hdr();stmtP();wideP()}
 addEventListener('scroll',onScroll,{passive:true});
