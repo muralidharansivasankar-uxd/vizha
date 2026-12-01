@@ -1,0 +1,101 @@
+/* Vizha sticker buttons — South Indian wedding stationery style.
+   Markup: <a class="stk stk--arch stk--maroon"><span class="s"><i class="o"></i><span class="t">Label</span><i class="o"></i></span></a>
+   Shapes:  --arch  --temple  --scallop  --oval  --organic
+   Colours: --maroon  --mustard  --terracotta  --green  --ivory                              */
+
+.stk{
+  --out:#FBF1E4;            /* die-cut sticker outline */
+  --gold:#C9A24A;           /* ornamental line + motifs */
+  --field:#7E1420;          /* printed colour */
+  --ink:#FBF1E4;            /* label colour */
+  --orn:#E2BE6A;            /* motif colour */
+  --tilt:0deg;
+  --lift:0px;
+  display:inline-block;position:relative;cursor:pointer;text-decoration:none;border:0;background:none;padding:0;
+  font-family:"Fraunces","Cormorant Garamond",Georgia,serif;
+  transform:rotate(var(--tilt)) translateY(var(--lift));
+  filter:drop-shadow(0 0 .6px rgba(70,35,15,.55)) drop-shadow(0 2px 0 rgba(70,35,15,.22)) drop-shadow(0 7px 9px rgba(70,35,15,.2));
+  transition:transform .35s cubic-bezier(.2,.8,.2,1),filter .35s;
+  -webkit-tap-highlight-color:transparent;
+}
+.stk .s{
+  position:relative;display:flex;align-items:center;justify-content:center;gap:12px;
+  min-height:58px;padding:0 38px;box-sizing:border-box;
+  background:var(--out);border-radius:var(--r,16px);
+  -webkit-mask:var(--mask);mask:var(--mask);
+}
+/* printed field with double gold keyline */
+.stk .s::before{
+  content:"";position:absolute;inset:6px;border-radius:var(--ri,11px);background:var(--field);
+  box-shadow:inset 0 0 0 1.5px var(--gold),inset 0 0 0 3.5px var(--field),inset 0 0 0 4.5px color-mix(in srgb,var(--gold) 55%,transparent),inset 0 -6px 10px rgba(0,0,0,.14),inset 0 5px 8px rgba(255,255,255,.1);
+  -webkit-mask:var(--mask-i);mask:var(--mask-i);
+}
+/* paper grain + screen-print halftone */
+.stk .s::after{
+  content:"";position:absolute;inset:0;pointer-events:none;mix-blend-mode:multiply;opacity:.5;border-radius:var(--r,16px);-webkit-mask:var(--mask);mask:var(--mask);
+  background:
+    radial-gradient(rgba(60,30,10,.16) .8px,transparent 1.2px) 0 0/5px 5px,
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .3 0 0 0 0 .2 0 0 0 0 .1 0 0 0 .5 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+.stk .t{position:relative;z-index:1;font-weight:600;font-size:17px;line-height:1.1;letter-spacing:.01em;color:var(--ink);white-space:nowrap;font-variation-settings:"SOFT" 60,"WONK" 1;text-shadow:0 1px 0 rgba(0,0,0,.18)}
+.stk--ivory .t,.stk--mustard .t{text-shadow:0 1px 0 rgba(255,255,255,.35)}
+.stk .o{position:relative;z-index:1;flex:none;width:20px;height:20px;background:var(--orn);transition:transform .4s cubic-bezier(.2,.8,.2,1);
+  -webkit-mask:var(--motif) center/contain no-repeat;mask:var(--motif) center/contain no-repeat}
+.stk .o:last-child{transform:scaleX(-1)}
+
+/* ---------- motifs ---------- */
+.stk{
+  --lotus:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2.5c2.6 3 3.4 6.2 0 11-3.4-4.8-2.6-8 0-11z'/%3E%3Cpath d='M3.5 8c4.2-.2 7.2 2.4 8.5 6.2-4.2 1-7.7-1.2-8.5-6.2z'/%3E%3Cpath d='M20.5 8c-4.2-.2-7.2 2.4-8.5 6.2 4.2 1 7.7-1.2 8.5-6.2z'/%3E%3Cpath d='M4 16.5c4.5 3.3 11.5 3.3 16 0-2.3 4.6-13.7 4.6-16 0z'/%3E%3C/svg%3E");
+  --mango:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill-rule='evenodd' d='M13 2c5.5.5 9 5 8 10.5S15.5 22 10.5 21C6 20 4.5 16 7 13.2c2.2-2.4 5.5-2.6 5.5-5.7C12.5 5.3 11 4 9 3.6 10.2 2.5 11.6 1.9 13 2zM14.2 11a1.9 1.9 0 1 0 .01 0z'/%3E%3C/svg%3E");
+  --bloom:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cg%3E%3Cellipse cx='12' cy='6.2' rx='2.7' ry='4.4'/%3E%3Cellipse cx='12' cy='6.2' rx='2.7' ry='4.4' transform='rotate(72 12 12)'/%3E%3Cellipse cx='12' cy='6.2' rx='2.7' ry='4.4' transform='rotate(144 12 12)'/%3E%3Cellipse cx='12' cy='6.2' rx='2.7' ry='4.4' transform='rotate(216 12 12)'/%3E%3Cellipse cx='12' cy='6.2' rx='2.7' ry='4.4' transform='rotate(288 12 12)'/%3E%3C/g%3E%3C/svg%3E");
+  --motif:var(--lotus);
+}
+
+/* ---------- shapes ---------- */
+.stk--arch .s{--r:50% 50% 14px 14px/62% 62% 14px 14px;--ri:50% 50% 9px 9px/60% 60% 9px 9px;min-height:62px;padding:0 44px;--mask:none;--mask-i:none}
+.stk--arch .s::before{inset:6px}
+
+/* temple corners: concave notches cut from the sticker */
+.stk--temple{--motif:var(--mango)}
+.stk--temple .s{--r:0;--ri:0;
+  --mask:radial-gradient(circle at 0 0,#0000 11px,#000 11.5px) 0 0/51% 51% no-repeat,radial-gradient(circle at 100% 0,#0000 11px,#000 11.5px) 100% 0/51% 51% no-repeat,radial-gradient(circle at 0 100%,#0000 11px,#000 11.5px) 0 100%/51% 51% no-repeat,radial-gradient(circle at 100% 100%,#0000 11px,#000 11.5px) 100% 100%/51% 51% no-repeat;
+  --mask-i:radial-gradient(circle at 0 0,#0000 6px,#000 6.5px) 0 0/51% 51% no-repeat,radial-gradient(circle at 100% 0,#0000 6px,#000 6.5px) 100% 0/51% 51% no-repeat,radial-gradient(circle at 0 100%,#0000 6px,#000 6.5px) 0 100%/51% 51% no-repeat,radial-gradient(circle at 100% 100%,#0000 6px,#000 6.5px) 100% 100%/51% 51% no-repeat}
+
+/* scalloped floral edge */
+.stk--scallop{--motif:var(--bloom)}
+.stk--scallop .s{--r:6px;--ri:8px;padding:0 42px;min-height:62px;
+  --mask:radial-gradient(circle at 9px 7px,#000 6.6px,#0000 7.2px) 0 0/18px 14px repeat-x,radial-gradient(circle at 9px 7px,#000 6.6px,#0000 7.2px) 0 100%/18px 14px repeat-x,radial-gradient(circle at 7px 9px,#000 6.6px,#0000 7.2px) 0 0/14px 18px repeat-y,radial-gradient(circle at 7px 9px,#000 6.6px,#0000 7.2px) 100% 0/14px 18px repeat-y,linear-gradient(#000,#000) center/calc(100% - 14px) calc(100% - 14px) no-repeat;
+  --mask-i:none}
+.stk--scallop .s::before{inset:9px}
+
+/* oval medallion */
+.stk--oval .s{--r:50%/50%;--ri:50%/50%;min-height:70px;padding:0 54px;--mask:none;--mask-i:none}
+.stk--oval .s::before{inset:6px}
+.stk--oval .t{font-size:18px}
+
+/* hand-cut organic silhouette */
+.stk--organic{--tilt:-1deg}
+.stk--organic .s{--r:38px 52px 44px 60px/46px 40px 56px 36px;--ri:30px 44px 36px 52px/38px 32px 46px 28px;--mask:none;--mask-i:none;min-height:62px;padding:0 42px}
+.stk--organic{--motif:var(--mango)}
+
+/* ---------- colourways ---------- */
+.stk--maroon{--field:#7E1420;--ink:#FBF1E4;--gold:#D6B05A;--orn:#E8C772}
+.stk--mustard{--field:#D9A21B;--ink:#4A0F16;--gold:#7E1420;--orn:#7E1420;--out:#FBF1E4}
+.stk--terracotta{--field:#B4532F;--ink:#FFF4E3;--gold:#F0D79A;--orn:#F6DFA6}
+.stk--green{--field:#2F4F32;--ink:#FBF1E4;--gold:#D6B05A;--orn:#E8C772}
+.stk--ivory{--field:#F5E6C4;--ink:#6A0F1B;--gold:#B08A32;--orn:#7E1420;--out:#C9A24A}
+
+/* ---------- states ---------- */
+.stk:hover,.stk.is-hover{--lift:-3px;--tilt:-2deg;
+  filter:drop-shadow(0 0 .6px rgba(70,35,15,.6)) drop-shadow(0 4px 0 rgba(70,35,15,.25)) drop-shadow(0 14px 14px rgba(70,35,15,.28))}
+.stk--organic:hover,.stk--organic.is-hover{--tilt:2deg}
+.stk:hover .o,.stk.is-hover .o{transform:rotate(-12deg) scale(1.2)}
+.stk:hover .o:last-child,.stk.is-hover .o:last-child{transform:scaleX(-1) rotate(-12deg) scale(1.2)}
+.stk:active,.stk.is-active{--lift:2px;--tilt:0deg;transform:rotate(0) translateY(2px) scale(.975);
+  filter:drop-shadow(0 0 .6px rgba(70,35,15,.6)) drop-shadow(0 0 0 rgba(70,35,15,0)) drop-shadow(0 1px 2px rgba(70,35,15,.3))}
+.stk:active .s::before,.stk.is-active .s::before{box-shadow:inset 0 0 0 1.5px var(--gold),inset 0 0 0 3.5px var(--field),inset 0 0 0 4.5px color-mix(in srgb,var(--gold) 55%,transparent),inset 0 5px 10px rgba(0,0,0,.28)}
+.stk:focus-visible{outline:2px solid #CFE619;outline-offset:5px;border-radius:14px}
+.stk[disabled],.stk[aria-disabled=true]{opacity:.5;pointer-events:none}
+
+@media (max-width:520px){.stk .s{padding:0 28px}.stk .t{font-size:16px}}
+@media (prefers-reduced-motion:reduce){.stk,.stk .o{transition:none}}

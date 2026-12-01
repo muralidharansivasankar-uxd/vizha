@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vizha sticker buttons</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT,WONK@9..144,600,100,1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/sticker-buttons.css">
+<style>
+:root{--bg:#EEEBE5;--ink:#2B1A14;--mute:#7C6D63;--line:#DAD4CA}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--ink);font:400 15px/1.5 system-ui,-apple-system,sans-serif;padding:64px max(5vw,20px) 96px}
+.w{max-width:1100px;margin:0 auto}
+h1{font:600 28px/1.2 "Fraunces",Georgia,serif;letter-spacing:-.01em}
+.sub{color:var(--mute);margin-top:6px;max-width:60ch}
+.grid{margin-top:48px;display:grid;grid-template-columns:140px repeat(3,1fr);gap:0;border-top:1px solid var(--line)}
+.grid>*{padding:30px 12px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:center}
+.h{padding:14px 12px;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--mute);border-bottom:1px solid var(--line)}
+.rl{justify-content:flex-start;font-size:13px;color:var(--mute)}
+.rl b{display:block;color:var(--ink);font-weight:600;font-size:14px}
+h2{margin-top:56px;font:600 18px/1.2 "Fraunces",Georgia,serif}
+.pal{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.pal span{padding:26px 14px 8px;border-radius:8px;font-size:12px;color:#fff;min-width:110px}
+.row2{display:flex;flex-wrap:wrap;gap:28px 24px;margin-top:20px}
+@media (max-width:820px){.grid{grid-template-columns:1fr}.h{display:none}.rl{padding-bottom:0;border-bottom:0}.grid>*{padding:18px 0}}
+</style>
+</head>
+<body>
+<div class="w">
+  <h1>Sticker buttons</h1>
+  <p class="sub">Die-cut, screen-printed buttons for Vizha. Five silhouettes, five colourways, three states. Hover or tab to the live ones in the first column.</p>
+
+  <div class="grid">
+    <div class="h"></div><div class="h">Default (live)</div><div class="h">Hover</div><div class="h">Pressed</div>
+
+    <div class="rl"><div><b>Ornamental arch</b>Maroon</div></div>
+    <div><a class="stk stk--arch stk--maroon" href="#"><span class="s"><i class="o"></i><span class="t">Explore Designs</span><i class="o"></i></span></a></div>
+    <div><a class="stk stk--arch stk--maroon is-hover" href="#"><span class="s"><i class="o"></i><span class="t">Explore Designs</span><i class="o"></i></span></a></div>
+    <div><a class="stk stk--arch stk--maroon is-active" href="#"><span class="s"><i class="o"></i><span class="t">Explore Designs</span><i class="o"></i></span></a></div>
+
+    <div class="rl"><div><b>Temple corners</b>Mustard</div></div>
+    <div><a class="stk stk--temple stk--mustard" href="#"><span class="s"><i class="o"></i><span class="t">View Collection</span><i class="o"></i></span></a></div>
+    <div><a class="stk stk--temple stk--mustard is-hover" href="#"><span class="s"><i class="o"></i><span class="t">View Collection</span><i class="o"></i></span></a></div>
+    <div><a class="stk stk--temple stk--mustard is-active" href="#"><span class="s"><i class="o"></i><span class="t">View Collection</span><i class="o"></i></span></a></div>
+
+    <div class="rl"><div><b>Scalloped floral</b>Terracotta</div></div>
+    <div><a class="stk stk--scallop stk--terracotta" href="#"><span class="s"><i class="o"></i><span class="t">Discover More</span><i class="o"></i></span></a></div>
+    <div><a class="stk stk--scallop stk--terracotta is-hover" href="#"><span class="s"><i class="o"></i><span class="t">Discover More</span><i class="o"></i></span></a></div>
+    <div><a class="stk stk--scallop stk--terracotta is-active" href="#"><span class="s"><i class="o"></i><span class="t">Discover More</span><i class="o"></i></span></a></div>
+
+    <div class="rl"><div><b>Oval medallion</b>Forest green</div></div>
+    <div><a class="stk stk--oval stk--green" href="#"><span class="s"><i class="o"></i><span class="t">Let's Begin</span><i class="o"></i></span></a></div>
+    <div><a class="stk stk--oval stk--green is-hover" href="#"><span class="s"><i class="o"></i><span class="t">Let's Begin</span><i class="o"></i></span></a></div>
+    <div><a class="stk stk--oval stk--green is-active" href="#"><span class="s"><i class="o"></i><span class="t">Let's Begin</span><i class="o"></i></span></a></div>
+
+    <div class="rl"><div><b>Hand-cut organic</b>Ivory &amp; gold</div></div>
+    <div><a class="stk stk--organic stk--ivory" href="#"><span class="s"><i class="o"></i><span class="t">Get in Touch</span><i class="o"></i></span></a></div>
+    <div><a class="stk stk--organic stk--ivory is-hover" href="#"><span class="s"><i class="o"></i><span class="t">Get in Touch</span><i class="o"></i></span></a></div>
+    <div><a class="stk stk--organic stk--ivory is-active" href="#"><span class="s"><i class="o"></i><span class="t">Get in Touch</span><i class="o"></i></span></a></div>
+  </div>
+
+  <h2>Colourways on any shape</h2>
+  <div class="row2">
+    <div><a class="stk stk--arch stk--maroon" href="#"><span class="s"><i class="o"></i><span class="t">Maroon</span><i class="o"></i></span></a></div>
+    <div><a class="stk stk--arch stk--mustard" href="#"><span class="s"><i class="o"></i><span class="t">Mustard</span><i class="o"></i></span></a></div>
+    <div><a class="stk stk--arch stk--terracotta" href="#"><span class="s"><i class="o"></i><span class="t">Terracotta</span><i class="o"></i></span></a></div>
+    <div><a class="stk stk--arch stk--green" href="#"><span class="s"><i class="o"></i><span class="t">Forest</span><i class="o"></i></span></a></div>
+    <div><a class="stk stk--arch stk--ivory" href="#"><span class="s"><i class="o"></i><span class="t">Ivory</span><i class="o"></i></span></a></div>
+  </div>
+</div>
+</body>
+</html>
