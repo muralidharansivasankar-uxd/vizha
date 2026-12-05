@@ -29,10 +29,6 @@ img{display:block;max-width:100%}
 .cream{background:var(--cream);color:var(--ink)}
 .wrap{max-width:var(--max);margin:0 auto}
 .band{padding:clamp(88px,12vw,168px) var(--pad)}
-/* scroll-driven page colour: sections are transparent, body colour + texture are blended in JS */
-main>section.tex,main>section.cream,main>#love{background:transparent}
-#bgtex{position:fixed;inset:0;z-index:-1;pointer-events:none;background:url(assets/texture.jpg) center/cover}
-.love canvas,.love .scrim{opacity:var(--lp,1)}
 .label{font-size:14px;font-weight:500;opacity:.72;display:flex;align-items:center;gap:10px}
 .label::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
 .cream .label{color:var(--red);opacity:1}
@@ -352,7 +348,6 @@ form.sent .done{display:block}form.sent .fields{display:none}
 </style>
 </head>
 <body>
-<div id="bgtex" aria-hidden="true"></div>
 <span class="corner l" aria-hidden="true"><img src="assets/kolam-right.svg" alt=""></span>
 <span class="corner r" aria-hidden="true"><img src="assets/kolam-left.svg" alt=""></span>
 <header>
@@ -363,7 +358,7 @@ form.sent .done{display:block}form.sent .fields{display:none}
 
 <main id="top">
 <!-- 01 hero → 02 what we create -->
-<section id="story" class="tex" data-bg="#7E1420" data-tex="1" aria-label="Vizha">
+<section id="story" class="tex" aria-label="Vizha">
   <div id="stage">
     <div id="grid" aria-hidden="true"></div>
     <h1 class="headline" id="headline" aria-label="A design of love for every vizha"></h1>
@@ -376,7 +371,7 @@ form.sent .done{display:block}form.sent .fields{display:none}
 </section>
 
 <!-- 03 intro -->
-<section class="band cream intro" id="about" data-bg="#FBF1E4" data-tex="0">
+<section class="band cream intro" id="about">
   <div class="wrap">
     <span class="label rv">The studio</span>
     <p class="stmt" id="stmt">Vizha means celebration. We design for every South Indian function, from weddings and valaikappu to housewarmings and first birthdays. Choose a ready-made template, or let us paint one around your family's story.</p>
@@ -390,7 +385,7 @@ form.sent .done{display:block}form.sent .fields{display:none}
 </section>
 
 <!-- 04 what we create -->
-<section class="band tex styles" id="create" data-bg="#7E1420" data-tex="1">
+<section class="band tex styles" id="create">
   <div class="wrap">
     <div class="top">
       <div><span class="label rv">What we create</span><h2 class="t rv d1" style="margin-top:18px">Five ways to design your vizha.</h2></div>
@@ -402,7 +397,7 @@ form.sent .done{display:block}form.sent .fields{display:none}
 </section>
 
 <!-- 05 templates and recent work -->
-<section class="band cream" id="work" data-bg="#FBF1E4" data-tex="0">
+<section class="band cream" id="work">
   <div class="wrap">
     <div class="ktop">
       <div><span class="label rv">Templates and recent work</span><h2 class="t rv d1" id="ktitle" style="margin-top:18px">Invitations</h2></div>
@@ -416,7 +411,7 @@ form.sent .done{display:block}form.sent .fields{display:none}
 </section>
 
 <!-- 08 testimonials -->
-<section class="love" id="love" data-bg="#0c0306" data-tex="0" aria-label="Testimonials">
+<section class="love" id="love" aria-label="Testimonials">
   <canvas aria-hidden="true"></canvas>
   <div class="scrim" aria-hidden="true"></div>
   <div class="in-col">
@@ -433,7 +428,7 @@ form.sent .done{display:block}form.sent .fields{display:none}
 </section>
 
 <!-- 09 enquiry -->
-<section class="band cream" id="start" data-bg="#FBF1E4" data-tex="0">
+<section class="band cream" id="start">
   <div class="wrap enq">
     <div>
       <span class="label rv">Start a project</span>
@@ -806,26 +801,7 @@ $('#form').addEventListener('submit',e=>{e.preventDefault();e.target.classList.a
 const rio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');rio.unobserve(e.target)}}),{rootMargin:'0px 0px -10% 0px'});
 $$('.rv').forEach(el=>rio.observe(el));
 
-
-/* ---------- scroll-driven page colour between sections ---------- */
-const flow=$$('main>section[data-bg]'),bgTex=$('#bgtex'),loveEl=$('#love');
-const hex=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
-const flowC=flow.map(el=>hex(el.dataset.bg)),flowT=flow.map(el=>+el.dataset.tex);
-const ease=t=>t*t*(3-2*t);
-function pageColor(){
-  const vh=innerHeight,a=vh*.66,b=vh*.34;
-  let c=flowC[0].slice(),tx=flowT[0],lp=0;
-  for(let i=1;i<flow.length;i++){
-    const t=ease(clamp((a-flow[i].getBoundingClientRect().top)/(a-b)));
-    c=c.map((v,k)=>v+(flowC[i][k]-v)*t);tx+=(flowT[i]-tx)*t;
-    if(flow[i]===loveEl)lp=t;
-    else if(flow[i-1]===loveEl)lp*=1-t;
-  }
-  document.body.style.backgroundColor='rgb('+c.map(Math.round)+')';
-  bgTex.style.opacity=tx.toFixed(3);
-  loveEl.style.setProperty('--lp',lp.toFixed(3));
-}
-function onScroll(){hdr();stmtP();wideP();pageColor()}
+function onScroll(){hdr();stmtP();wideP()}
 addEventListener('scroll',onScroll,{passive:true});
 addEventListener('resize',()=>{layout();onScroll()});
 layout();renderCat('invites');onScroll();
