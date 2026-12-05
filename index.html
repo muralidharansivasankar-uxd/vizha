@@ -127,6 +127,16 @@ body:not(.light) header .ml-optical-button{--og-text:#FBF1E4!important;--og-text
 .stmt .w{color:rgba(51,9,15,.16);transition:color .4s}
 .stmt .w.on{color:var(--ink)}
 .stmt .w.hl.on{color:var(--red)}
+#about{position:relative}
+.scr-cv{position:absolute;inset:0;width:100%;height:100%;z-index:3;pointer-events:none}
+.scr-ui{position:absolute;z-index:4;top:clamp(18px,2.4vw,32px);right:var(--pad);display:flex;gap:8px}
+.scr-ui button{font:500 13px/1 var(--sans);color:var(--red);background:rgba(251,241,228,.85);border:1px solid rgba(126,20,32,.3);border-radius:999px;padding:9px 14px;cursor:pointer;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);transition:background .25s,color .25s,opacity .25s}
+.scr-ui button:hover,.scr-ui button[aria-pressed=true]{background:var(--red);color:var(--cream)}
+.scr-ui .scr-clear{opacity:0;pointer-events:none}.scr-ui .scr-clear.on{opacity:1;pointer-events:auto}
+#about.scr-on{touch-action:none}
+#about.scr-drawing{-webkit-user-select:none;user-select:none}
+#about{cursor:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='18' height='18'><circle cx='9' cy='9' r='5' fill='none' stroke='%237E1420' stroke-width='1.6'/><circle cx='9' cy='9' r='1.4' fill='%237E1420'/></svg>") 9 9,crosshair}
+#about a,#about button{cursor:pointer}
 .ways{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2vw,28px);margin-top:clamp(56px,7vw,96px);border-top:1px solid rgba(51,9,15,.14);padding-top:28px}
 .ways h3{font-size:20px;font-weight:500;letter-spacing:-.01em}
 .ways p{font-size:15px;color:var(--ink-2);margin-top:6px;max-width:32ch}
@@ -948,6 +958,65 @@ raf=requestAnimationFrame(frame);
     if(e.pointerType!=='mouse')return;
     pend=e;if(!busy){busy=true;requestAnimationFrame(check)}
   },{passive:true});
+})();
+</script>
+<script>
+/* Scribble pad: draw on "The studio" section */
+(function(){
+  var sec=document.getElementById('about');if(!sec)return;
+  var cv=document.createElement('canvas');cv.className='scr-cv';cv.setAttribute('aria-hidden','true');
+  var ui=document.createElement('div');ui.className='scr-ui';
+  var coarse=matchMedia('(pointer:coarse)').matches;
+  ui.innerHTML=(coarse?'<button type="button" class="scr-mode" aria-pressed="false">&#9998; Draw</button>':'<span></span>')+'<button type="button" class="scr-clear">Clear</button>';
+  if(!coarse)ui.firstChild.remove();
+  sec.appendChild(cv);sec.appendChild(ui);
+  var ctx=cv.getContext('2d'),dpr=Math.min(devicePixelRatio||1,2),strokes=[],cur=null,last=null,mode=!coarse,id=null;
+  var clear=ui.querySelector('.scr-clear'),modeBtn=ui.querySelector('.scr-mode');
+  function style(){ctx.setTransform(dpr,0,0,dpr,0,0);ctx.lineCap=ctx.lineJoin='round';ctx.lineWidth=3;ctx.strokeStyle='#7E1420';ctx.fillStyle='#7E1420'}
+  function seg(a,b){var m={x:(a.x+b.x)/2,y:(a.y+b.y)/2};return m}
+  function drawAll(){
+    ctx.clearRect(0,0,cv.width,cv.height);style();
+    strokes.forEach(function(st){
+      var p=st;if(p.length===1){ctx.beginPath();ctx.arc(p[0].x,p[0].y,1.8,0,6.3);ctx.fill();return}
+      ctx.beginPath();ctx.moveTo(p[0].x,p[0].y);
+      for(var i=1;i<p.length-1;i++){var m=seg(p[i],p[i+1]);ctx.quadraticCurveTo(p[i].x,p[i].y,m.x,m.y)}
+      ctx.lineTo(p[p.length-1].x,p[p.length-1].y);ctx.stroke();
+    });
+  }
+  function size(){var r=sec.getBoundingClientRect();cv.width=Math.round(r.width*dpr);cv.height=Math.round(r.height*dpr);drawAll()}
+  new ResizeObserver(size).observe(sec);size();
+  function pt(e){var r=sec.getBoundingClientRect();return{x:e.clientX-r.left,y:e.clientY-r.top}}
+  function canDraw(e){return e.pointerType!=='touch'||mode}
+  function start(e,capture){
+    id=e.pointerId;
+    if(capture){try{sec.setPointerCapture(id)}catch(_){}sec.classList.add('scr-drawing')}
+    var p=pt(e);cur=[p];strokes.push(cur);last=p;
+    style();ctx.beginPath();ctx.arc(p.x,p.y,1.8,0,6.3);ctx.fill();
+    clear.classList.add('on');
+  }
+  sec.addEventListener('pointerdown',function(e){
+    if(e.pointerType==='mouse'||e.button>0||!canDraw(e)||e.target.closest('.scr-ui'))return;
+    start(e,true);
+  });
+  sec.addEventListener('pointermove',function(e){
+    if(e.pointerType==='mouse'){
+      if(e.target.closest('.scr-ui')){end(e);return}
+      if(!cur)start(e,false);
+    }
+    if(!cur||e.pointerId!==id)return;
+    var p=pt(e),prev=cur[cur.length-1];
+    if(Math.hypot(p.x-prev.x,p.y-prev.y)<1.5)return;
+    cur.push(p);var m=seg(prev,p);style();ctx.beginPath();ctx.moveTo(last.x,last.y);ctx.quadraticCurveTo(prev.x,prev.y,m.x,m.y);ctx.stroke();last=m;
+  });
+  function end(e){if(!cur||e.pointerId!==id)return;
+    if(cur.length>1){var a=cur[cur.length-1];style();ctx.beginPath();ctx.moveTo(last.x,last.y);ctx.lineTo(a.x,a.y);ctx.stroke()}
+    cur=null;id=null;sec.classList.remove('scr-drawing')}
+  sec.addEventListener('pointerup',end);sec.addEventListener('pointercancel',end);
+  sec.addEventListener('pointerleave',function(e){if(e.pointerType==='mouse')end(e)});
+  addEventListener('scroll',function(){if(cur&&cur.length&&!sec.classList.contains('scr-drawing')){end({pointerId:id})}},{passive:true});
+  clear.addEventListener('click',function(){strokes=[];drawAll();clear.classList.remove('on')});
+  if(modeBtn)modeBtn.addEventListener('click',function(){
+    mode=!mode;modeBtn.setAttribute('aria-pressed',mode);modeBtn.innerHTML=mode?'Done':'&#9998; Draw';sec.classList.toggle('scr-on',mode)});
 })();
 </script>
 <script type="module" src="assets/liquid-glass/mount.js"></script>
