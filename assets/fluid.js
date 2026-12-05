@@ -8,10 +8,10 @@ function fluidSimulation(canvas) {
 
   const config = {
     SIM_RESOLUTION: 200, DYE_RESOLUTION: 512,
-    DENSITY_DISSIPATION: 0.958, VELOCITY_DISSIPATION: 0.96,
+    DENSITY_DISSIPATION: 0.972, VELOCITY_DISSIPATION: 0.985,
     PRESSURE_DISSIPATION: 0.8, PRESSURE_ITERATIONS: 20,
-    CURL: 42, SPLAT_RADIUS: 0.22, SHADING: true, COLORFUL: true,
-    BACK_COLOR: { r: 4, g: 5, b: 12 }
+    CURL: 18, SPLAT_RADIUS: 0.26, SHADING: true, COLORFUL: true,
+    BACK_COLOR: { r: 12, g: 3, b: 6 }
   };
 
   function Pointer() {
@@ -377,7 +377,7 @@ function fluidSimulation(canvas) {
   let virtualSeeded = false, orbitAngle = 0, vPrevX = 0, vPrevY = 0;
   let virtualColor = null, lastVColorTime = 0;
   let engineStart = Date.now();
-  const ORBIT_RADIUS = 300, ORBIT_SPEED = 0.026, ORBIT_START_DELAY = 700;
+  const ORBIT_RADIUS = 300, ORBIT_SPEED = 0.011, ORBIT_START_DELAY = 700;
 
   let rafHandle = 0, destroyed = false, active = true;
   update();
@@ -407,12 +407,14 @@ function fluidSimulation(canvas) {
     const x = cx + Math.cos(orbitAngle) * r;
     const y = cy + Math.sin(orbitAngle) * r;
     if (!virtualSeeded) { virtualSeeded = true; vPrevX = x; vPrevY = y; return; }
-    if (!virtualColor || Date.now() - lastVColorTime > 120) {
-      virtualColor = generateColor();
-      virtualColor.r *= 3.2; virtualColor.g *= 3.2; virtualColor.b *= 3.2;
-      lastVColorTime = Date.now();
+    {
+      // Colour drifts continuously along the brand band instead of jumping.
+      const h = (0.985 + 0.035 * Math.sin(orbitAngle * 0.9)) % 1;
+      const v = 0.8 + 0.2 * Math.sin(orbitAngle * 0.55 + 1.0);
+      virtualColor = HSVtoRGB(h < 0 ? h + 1 : h, 0.92, v);
+      virtualColor.r *= 2.6; virtualColor.g *= 2.6; virtualColor.b *= 2.6;
     }
-    const dx = (x - vPrevX) * 9.0, dy = (y - vPrevY) * 9.0;
+    const dx = (x - vPrevX) * 7.0, dy = (y - vPrevY) * 7.0;
     vPrevX = x; vPrevY = y;
     splat(x, y, dx, dy, virtualColor);
   }
@@ -603,9 +605,9 @@ function fluidSimulation(canvas) {
   });
 
   function generateColor() {
-    // Electric cyan→blue→violet→magenta band.
-    const h = 0.5 + Math.random() * 0.42;
-    const c = HSVtoRGB(h, 0.95, 1.0);
+    // Brand band: deep maroon → crimson → rose (hue wraps through 0).
+    const h = (0.95 + Math.random() * 0.07) % 1;
+    const c = HSVtoRGB(h, 0.9 + Math.random() * 0.1, 0.85 + Math.random() * 0.15);
     c.r *= 0.92; c.g *= 0.92; c.b *= 0.92;
     return c;
   }

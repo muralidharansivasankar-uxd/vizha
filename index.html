@@ -200,12 +200,12 @@ body:not(.light) header .ml-optical-button{--og-text:#FBF1E4!important;--og-text
 
 /* ---------- testimonials: immersive fluid ---------- */
 .love{--fog:#eef0f6;--muted:#b9becf;--glass:rgba(255,255,255,.08);--glass-b:rgba(255,255,255,.16);
-  position:relative;overflow:hidden;background:#04050c;color:var(--fog);font-family:"Onest",var(--sans);
+  position:relative;overflow:hidden;background:#0c0306;color:var(--fog);font-family:"Onest",var(--sans);
   min-height:100lvh;display:flex;flex-direction:column;align-items:center;justify-content:center;
   padding:clamp(88px,10vw,140px) var(--pad);text-align:center}
 .love canvas{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
 .love .scrim{position:absolute;inset:0;z-index:1;pointer-events:none;
-  background:radial-gradient(115% 95% at 50% 46%,rgba(4,5,12,.68) 0%,rgba(4,5,12,.68) 24%,rgba(4,5,12,.46) 52%,rgba(4,5,12,.12) 100%)}
+  background:radial-gradient(115% 95% at 50% 46%,rgba(12,3,6,.68) 0%,rgba(12,3,6,.68) 24%,rgba(12,3,6,.46) 52%,rgba(12,3,6,.12) 100%)}
 .love .in-col{position:relative;z-index:10;width:100%;max-width:1100px;display:flex;flex-direction:column;align-items:center}
 .love .pill{display:inline-flex;align-items:center;border-radius:999px;border:1px solid var(--glass-b);background:var(--glass);
   padding:7px 14px;font-size:13px;font-weight:500;color:var(--muted);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
@@ -281,6 +281,8 @@ form.sent .done{display:block}form.sent .fields{display:none}
   color:rgb(232 234 250 / .4);background:linear-gradient(to bottom,rgb(255 255 255 / .78),rgb(214 218 246 / .36) 48%,rgb(255 255 255 / .62));
   -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
   filter:drop-shadow(0 calc(-1 * var(--u)) 0 rgb(255 255 255 / .55)) drop-shadow(0 0 calc(18 * var(--u)) rgb(190 200 255 / .45))}
+.footer__wordmark.js{visibility:hidden}
+.footer__particles{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}
 .footer__fog{position:absolute;inset:auto 0 0;z-index:2;height:17%;pointer-events:none;background:linear-gradient(to top,var(--mist) 0%,rgb(226 227 241 / .6) 30%,rgb(226 227 241 / 0) 100%)}
 .footer__content{position:relative;z-index:3;display:grid;grid-template-columns:calc(440 * var(--u)) calc(240 * var(--u)) calc(240 * var(--u)) 1fr;align-items:start;
   width:calc(1440 * var(--u));margin:0 auto;padding:calc(86 * var(--u)) calc(100 * var(--u)) 0 calc(160 * var(--u))}
@@ -478,21 +480,15 @@ form.sent .done{display:block}form.sent .fields{display:none}
   <div class="footer__stage" aria-hidden="true">
     <video class="footer__video" src="https://d2ol7oe51mr4n9.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/4d01c727-d9c5-47c8-a778-35a451ffd39f.mp4" poster="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20261014_121838_c97d0940-f430-4304-8573-4f47ee44f447.png" autoplay muted loop playsinline preload="auto"></video>
   </div>
-  <p class="footer__wordmark" aria-hidden="true">Vizha</p>
+  <p class="footer__wordmark" aria-hidden="true">VIZHA</p>
+  <canvas class="footer__particles" aria-hidden="true"></canvas>
   <div class="footer__fog" aria-hidden="true"></div>
   <div class="footer__content">
     <div class="brand">
-      <a class="brand__logo" href="#" aria-label="Vizha home"><span class="brand__mark"></span>Vizha · விழா</a>
-      <h2 class="brand__title">A design studio for every South Indian function</h2>
-      <p class="brand__text">Wedding invitations, digital cards, albums and custom websites for weddings, valaikappu, housewarmings and birthdays, designed with the warmth of a Tamil celebration.</p>
-      <div class="brand__go"><a class="stk stk--organic stk--maroon" href="#start" data-glass><span class="s"><i class="o"></i><span class="t">Start a project</span><i class="o"></i></span></a></div>
+      <a class="brand__logo" href="#" aria-label="Vizha home">Vizha · விழா</a>
+      <h2 class="brand__title">A design studio for every<br>South Indian function</h2>
       <p class="brand__copy">© 2026 Vizha · விழா</p>
       <p class="brand__by">Made with <span class="brand__heart" aria-label="love">❤️</span> in Tamil Nadu</p>
-      <ul class="brand__status" aria-label="Vizha details">
-        <li class="chip"><span class="chip__dot" aria-hidden="true"></span>Tamil and English</li>
-        <li class="chip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.7 5.6 6.1.8-4.5 4.2 1.1 6-5.4-2.9-5.4 2.9 1.1-6L3.2 9.4l6.1-.8Z"/></svg>Custom designs</li>
-        <li class="chip">Print and digital</li>
-      </ul>
     </div>
     <nav class="col col--menu" aria-label="What we create"><h3 class="col__title">What we create</h3><ul class="col__list">
       <li><a href="#work" data-k="invites">Invitations</a></li><li><a href="#work" data-k="digital">Digital invitations</a></li><li><a href="#work" data-k="album">Album design</a></li><li><a href="#work" data-k="web">Custom websites</a></li><li><a href="#work" data-k="extras">Wedding extras</a></li></ul></nav>
@@ -836,6 +832,63 @@ raf=requestAnimationFrame(frame);
     } else if(sim) sim.setActive(false);
   },{threshold:.15});
   io.observe(sec);
+})();
+</script>
+<script>
+/* Footer wordmark: VIZHA as interactive particles */
+(function(){
+  var foot=document.querySelector('.footer'),cv=foot&&foot.querySelector('.footer__particles'),wm=foot&&foot.querySelector('.footer__wordmark');
+  if(!cv||!wm)return;
+  wm.classList.add('js');
+  var ctx=cv.getContext('2d'),dpr=Math.min(window.devicePixelRatio||1,2),W=0,H=0,N=0,hx,hy,x,y,vx,vy,sz,al,
+      mx=-9999,my=-9999,R=110,visible=false,raf=0,still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  function build(){
+    var fr=foot.getBoundingClientRect(),pr=wm.getBoundingClientRect(),cs=getComputedStyle(wm);
+    W=Math.round(fr.width);H=Math.round(fr.height);
+    cv.width=W*dpr;cv.height=H*dpr;
+    var fs=parseFloat(cs.fontSize),fam=cs.fontFamily,wt=cs.fontWeight,off=document.createElement('canvas');
+    off.width=W;off.height=H;var o=off.getContext('2d');
+    function font(f){return wt+' '+f+'px '+fam}
+    o.font=font(fs);o.letterSpacing=(-0.03*fs)+'px';
+    var tw=o.measureText('VIZHA').width;
+    if(tw>W*.94){fs*=W*.94/tw;o.font=font(fs);o.letterSpacing=(-0.03*fs)+'px';tw=o.measureText('VIZHA').width}
+    o.fillStyle='#000';o.textAlign='left';o.textBaseline='alphabetic';
+    var base=pr.bottom-fr.top-0.02*parseFloat(cs.fontSize);
+    o.fillText('VIZHA',(W-tw)/2,base);
+    var d=o.getImageData(0,0,W,H).data,gap=Math.max(3,Math.round(W/430)),pts=[];
+    for(var j=0;j<H;j+=gap)for(var i=0;i<W;i+=gap)if(d[(j*W+i)*4+3]>128)pts.push(i+(Math.random()-.5)*gap*.6,j+(Math.random()-.5)*gap*.6);
+    N=pts.length/2;hx=new Float32Array(N);hy=new Float32Array(N);x=new Float32Array(N);y=new Float32Array(N);vx=new Float32Array(N);vy=new Float32Array(N);sz=new Float32Array(N);al=new Float32Array(N);
+    for(var k=0;k<N;k++){hx[k]=x[k]=pts[2*k];hy[k]=y[k]=pts[2*k+1];sz[k]=gap*(.42+Math.random()*.3);al[k]=.55+Math.random()*.45}
+    R=Math.max(70,W*.08);draw();
+  }
+  function step(){
+    for(var k=0;k<N;k++){
+      var dx=x[k]-mx,dy=y[k]-my,d2=dx*dx+dy*dy;
+      if(d2<R*R){var dd=Math.sqrt(d2)||1,f=(1-dd/R);f*=f*9;vx[k]+=dx/dd*f;vy[k]+=dy/dd*f}
+      vx[k]+=(hx[k]-x[k])*.055;vy[k]+=(hy[k]-y[k])*.055;
+      vx[k]*=.86;vy[k]*=.86;x[k]+=vx[k];y[k]+=vy[k];
+    }
+  }
+  function draw(){
+    ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,W,H);
+    ctx.shadowColor='rgba(190,200,255,.55)';ctx.shadowBlur=0;
+    for(var k=0;k<N;k++){
+      var m=Math.min(1,(Math.abs(x[k]-hx[k])+Math.abs(y[k]-hy[k]))/40);
+      ctx.fillStyle='rgba('+(238-m*40|0)+','+(240-m*30|0)+',255,'+(al[k]*.9)+')';
+      ctx.fillRect(x[k]-sz[k]/2,y[k]-sz[k]/2,sz[k],sz[k]);
+    }
+  }
+  function loop(){step();draw();raf=visible?requestAnimationFrame(loop):0}
+  function pos(e){var r=foot.getBoundingClientRect();mx=e.clientX-r.left;my=e.clientY-r.top}
+  if(!still){
+    foot.addEventListener('pointermove',pos);
+    foot.addEventListener('pointerleave',function(){mx=my=-9999});
+    foot.addEventListener('pointerdown',function(e){pos(e);for(var k=0;k<N;k++){var dx=x[k]-mx,dy=y[k]-my,dd=Math.sqrt(dx*dx+dy*dy)||1;if(dd<R*2.2){var f=(1-dd/(R*2.2))*24;vx[k]+=dx/dd*f;vy[k]+=dy/dd*f}}});
+    new IntersectionObserver(function(en){visible=en[0].isIntersecting;if(visible&&!raf)raf=requestAnimationFrame(loop)}).observe(foot);
+  }
+  var t;function rebuild(){clearTimeout(t);t=setTimeout(build,150)}
+  addEventListener('resize',rebuild);
+  (document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve()).then(build);
 })();
 </script>
 <script type="module" src="assets/liquid-glass/mount.js"></script>
