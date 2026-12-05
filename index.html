@@ -891,6 +891,65 @@ raf=requestAnimationFrame(frame);
   (document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve()).then(build);
 })();
 </script>
+<script>
+/* Hover the word "Vizha" anywhere: 2-3 little flowers appear and drop */
+(function(){
+  if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+  var layer=document.createElement('div');
+  layer.setAttribute('aria-hidden','true');
+  layer.style.cssText='position:fixed;inset:0;z-index:9999;pointer-events:none;overflow:hidden';
+  document.body.appendChild(layer);
+  var PET=['#F6A9BE','#FFF4E2','#F7C948','#F59B3A','#E8708F'],CEN=['#F7C948','#B3202F','#F59B3A','#7E1420'];
+  function flower(c1,c2){
+    var a='';for(var i=0;i<5;i++)a+='<ellipse cx="12" cy="6.2" rx="3.9" ry="5.4" transform="rotate('+(i*72)+' 12 12)"/>';
+    return '<svg viewBox="0 0 24 24" width="100%" height="100%"><g fill="'+c1+'" stroke="rgba(94,14,24,.18)" stroke-width=".5">'+a+'</g><circle cx="12" cy="12" r="2.6" fill="'+c2+'"/></svg>';
+  }
+  function rnd(a,b){return a+Math.random()*(b-a)}
+  function drop(rect){
+    var n=Math.random()<.5?2:3;
+    for(var i=0;i<n;i++){
+      var size=rnd(14,21),el=document.createElement('div');
+      el.style.cssText='position:absolute;left:0;top:0;width:'+size+'px;height:'+size+'px;opacity:0;will-change:transform,opacity;filter:drop-shadow(0 2px 3px rgba(0,0,0,.25))';
+      el.innerHTML=flower(PET[Math.random()*PET.length|0],CEN[Math.random()*CEN.length|0]);
+      layer.appendChild(el);
+      var x=rect.left+rnd(.1,.9)*rect.width-size/2,y=rect.top+rect.height*.35,
+          dx=rnd(-26,26),fall=rnd(130,230),rot=rnd(-240,240),sway=rnd(-14,14);
+      var anim=el.animate([
+        {transform:'translate('+x+'px,'+y+'px) scale(.2) rotate(0deg)',opacity:0,offset:0},
+        {transform:'translate('+(x+dx*.1)+'px,'+(y-rnd(6,16))+'px) scale(1) rotate('+rot*.1+'deg)',opacity:1,offset:.16},
+        {transform:'translate('+(x+dx*.55+sway)+'px,'+(y+fall*.5)+'px) scale(1) rotate('+rot*.55+'deg)',opacity:1,offset:.6},
+        {transform:'translate('+(x+dx)+'px,'+(y+fall)+'px) scale(.9) rotate('+rot+'deg)',opacity:0,offset:1}
+      ],{duration:rnd(1500,2100),delay:i*130,easing:'cubic-bezier(.35,.05,.7,.95)',fill:'both'});
+      anim.onfinish=(function(e){return function(){e.remove()}})(el);
+    }
+  }
+  var lastNode=null,lastStart=-1,lastT=0,pend=null,busy=false;
+  function caret(x,y){
+    if(document.caretPositionFromPoint){var c=document.caretPositionFromPoint(x,y);return c&&{node:c.offsetNode,off:c.offset}}
+    if(document.caretRangeFromPoint){var r=document.caretRangeFromPoint(x,y);return r&&{node:r.startContainer,off:r.startOffset}}
+    return null;
+  }
+  function check(){
+    busy=false;var e=pend;pend=null;if(!e)return;
+    var c=caret(e.clientX,e.clientY);
+    if(!c||!c.node||c.node.nodeType!==3){lastNode=null;return}
+    var t=c.node.nodeValue,re=/vizha/gi,m,hit=null;
+    while((m=re.exec(t))){if(c.off>=m.index&&c.off<=m.index+m[0].length){hit=m;break}}
+    if(!hit){lastNode=null;return}
+    var r=document.createRange();r.setStart(c.node,hit.index);r.setEnd(c.node,hit.index+hit[0].length);
+    var rb=r.getBoundingClientRect();
+    if(e.clientX<rb.left-2||e.clientX>rb.right+2||e.clientY<rb.top-2||e.clientY>rb.bottom+2){lastNode=null;return}
+    if(c.node===lastNode&&hit.index===lastStart)return;
+    lastNode=c.node;lastStart=hit.index;
+    var now=performance.now();if(now-lastT<500)return;lastT=now;
+    drop(rb);
+  }
+  addEventListener('pointermove',function(e){
+    if(e.pointerType!=='mouse')return;
+    pend=e;if(!busy){busy=true;requestAnimationFrame(check)}
+  },{passive:true});
+})();
+</script>
 <script type="module" src="assets/liquid-glass/mount.js"></script>
 </body>
 </html>
