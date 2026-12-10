@@ -82,45 +82,29 @@ html.menu #mbtn .lb span+span{transform:none}
 @media (max-width:560px){header .acts .go{display:none}}
 @keyframes fadeIn{from{opacity:0}to{opacity:1}}
 
-/* ---------- full-screen menu ---------- */
+/* ---------- full-screen menu (minimal) ---------- */
 html.menu{overflow:hidden}
-#menu{position:fixed;inset:0;z-index:55;display:flex;flex-direction:column;padding:clamp(108px,15vh,150px) var(--pad) 0;color:var(--cream);overflow:hidden auto;
-  background:#22050A;clip-path:inset(0 0 100% 0);visibility:hidden;transition:clip-path .75s cubic-bezier(.76,0,.24,1),visibility 0s .75s}
-html.menu #menu{clip-path:inset(0);visibility:visible;transition:clip-path .85s cubic-bezier(.76,0,.24,1)}
+#menu{position:fixed;inset:0;z-index:55;display:flex;flex-direction:column;justify-content:space-between;padding:clamp(110px,17vh,170px) var(--pad) 0;color:var(--cream);overflow:hidden auto;
+  background:#22050A;opacity:0;visibility:hidden;clip-path:inset(0 0 100% 0);
+  transition:clip-path .9s cubic-bezier(.7,0,.2,1) .15s,opacity .4s ease .5s,visibility 0s 1.05s}
+html.menu #menu{opacity:1;visibility:visible;clip-path:inset(0);transition:clip-path 1.05s cubic-bezier(.7,0,.2,1),opacity .2s ease}
 #menu ul{list-style:none;padding:0;margin:0}
-#menu .kol{position:absolute;right:-6vw;bottom:-8vw;width:min(46vw,620px);opacity:.035;pointer-events:none;rotate:-8deg}
-.mgrid{flex:1;display:grid;grid-template-columns:minmax(170px,1fr) minmax(0,2.3fr) minmax(220px,1.15fr);gap:clamp(28px,5vw,80px);align-content:start}
-.mlab{display:block;font:400 11px/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--gold);margin-bottom:20px}
-.mk{display:block;overflow:hidden;padding-bottom:.06em}
-.mi{display:block;transform:translateY(110%);transition:transform .35s cubic-bezier(.5,0,.75,0)}
-html.menu .mi{transform:none;transition:transform 1s var(--ease) calc(.32s + var(--d,0) * 55ms)}
-.msm li a{display:inline-flex;align-items:center;gap:8px;padding:3px 0;font-size:15px;color:rgba(251,241,228,.78);transition:color .3s}
-.msm li a:hover{color:var(--cream)}
-.msm li a::before{content:"";flex:none;width:0;height:5px;margin-right:-8px;border-radius:50%;background:var(--gold);opacity:0;transition:opacity .3s,width .3s,margin .3s}
-.msm li a.cur{color:var(--cream)}.msm li a.cur::before{opacity:1;width:5px;margin-right:0}
-.msm+.mk{margin-top:44px}
-.msm .ext{font:400 11px/1 var(--mono);color:rgba(251,241,228,.45);letter-spacing:.05em}
-.mbig li a{display:flex;align-items:baseline;gap:clamp(12px,1.4vw,22px);padding:.06em 0;font:400 clamp(42px,5vw,80px)/1.04 var(--head);letter-spacing:0;white-space:nowrap;transition:color .35s,transform .6s var(--ease)}
-.mbig li a i{font:400 11px/1 var(--mono);font-style:normal;letter-spacing:.1em;color:var(--gold);translate:0 -1.9em}
-.mbig li a:hover,.mbig li a:focus-visible{color:var(--gold);transform:translateX(10px)}
-.mbigc .hb{margin-top:34px;height:38px;padding:0 20px;background:var(--gold);color:#22050A;box-shadow:none}
-.mprev{position:relative;aspect-ratio:4/5;border-radius:3px;overflow:hidden;background:#3A0911}
-.mprev img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;scale:1.08;transition:opacity .6s,scale 1.2s var(--ease)}
-.mprev img.on{opacity:1;scale:1}
-.mcap{margin-top:14px;font-size:14px;line-height:1.5;color:rgba(251,241,228,.68);min-height:3em}
-.mfoot{display:flex;justify-content:space-between;align-items:center;gap:20px;margin-top:clamp(40px,6vh,72px);padding:18px 0 22px;border-top:1px solid rgba(251,241,228,.12);
+.mk{display:block;overflow:hidden;padding-bottom:.08em}
+.mi{display:block;opacity:0;transform:translateY(60%);transition:opacity .35s ease,transform .5s cubic-bezier(.5,0,.75,0)}
+html.menu .mi{opacity:1;transform:none;transition:opacity .9s ease calc(.45s + var(--d,0) * 70ms),transform 1.2s cubic-bezier(.16,1,.3,1) calc(.4s + var(--d,0) * 70ms)}
+.mlist a{display:inline-block;padding:.04em 0;font:400 clamp(40px,5.2vw,78px)/1.06 var(--head);transition:opacity .5s ease,color .5s ease}
+.mlist:hover a{opacity:.32}
+.mlist a:hover,.mlist a:focus-visible{opacity:1;color:var(--cream)}
+.mlist a.cur{color:var(--gold)}
+.mfoot{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px 28px;margin-top:56px;padding:20px 0 24px;border-top:1px solid rgba(251,241,228,.1);
   font:400 11px/1.4 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:rgba(251,241,228,.5)}
-.mfoot .mk{flex:1}.mfoot .mk:nth-child(2){text-align:center}.mfoot .mk:last-child{text-align:right}
-@media (max-width:900px){
-  .mgrid{grid-template-columns:1fr 1fr;gap:40px 24px}
-  .mgrid .mbigc{grid-column:1/-1;order:-1}
-  .mgrid .mprevc{display:none}
-  .mfoot .mk:nth-child(2){display:none}}
+.mfoot nav{display:flex;gap:26px}
+.mfoot a{color:rgba(251,241,228,.78);transition:color .3s}.mfoot a:hover{color:var(--gold)}
 
 
 /* ---------- page loader: minimal — wordmark + counter, wordmark hands off to header ---------- */
 #loader{display:none}
-html.ld-hold #loader{display:block;position:fixed;inset:0;z-index:200;color:var(--cream);--wm:clamp(54px,9.5vw,136px)}
+html.ld-hold #loader{display:block;position:fixed;inset:0;z-index:200;color:var(--cream);--wm:clamp(34px,4.6vw,60px)}
 html.ld .headline span{animation-play-state:paused}
 html.ld-hold header .wm{animation:none;opacity:0}
 .ld-bg{position:absolute;inset:0;background:#22050A}
@@ -481,15 +465,8 @@ function end(hwm){
   </div>
 </header>
 <div id="menu" aria-hidden="true" inert>
-  <img class="kol" src="assets/kolam-right.svg" alt="" aria-hidden="true">
-  <div class="mgrid">
-    <nav aria-label="Pages"><span class="mk"><span class="mi mlab" style="--d:0">Pages</span></span><ul class="msm"><li><span class="mk"><span class="mi" style="--d:1"><a href="#top">Home</a></span></span></li><li><span class="mk"><span class="mi" style="--d:2"><a href="#create">What we create</a></span></span></li><li><span class="mk"><span class="mi" style="--d:3"><a href="#work">Templates</a></span></span></li><li><span class="mk"><span class="mi" style="--d:4"><a href="#about">About</a></span></span></li><li><span class="mk"><span class="mi" style="--d:5"><a href="#love">Kind words</a></span></span></li><li><span class="mk"><span class="mi" style="--d:6"><a href="#start">Start a project</a></span></span></li></ul>
-      <span class="mk"><span class="mi mlab" style="--d:3">Say hello</span></span><ul class="msm"><li><span class="mk"><span class="mi" style="--d:1"><a href="#">WhatsApp <span class="ext">[ ↗ ]</span></a></span></span></li><li><span class="mk"><span class="mi" style="--d:2"><a href="#">Instagram <span class="ext">[ ↗ ]</span></a></span></span></li><li><span class="mk"><span class="mi" style="--d:3"><a href="#">hello@vizha.in</a></span></span></li></ul></nav>
-    <div class="mbigc"><span class="mk"><span class="mi mlab" style="--d:0">What we create</span></span><ul class="mbig"><li><span class="mk"><span class="mi" style="--d:2"><a href="#work" data-k="invites" data-i="0"><i>01</i>Invitations</a></span></span></li><li><span class="mk"><span class="mi" style="--d:3"><a href="#work" data-k="digital" data-i="1"><i>02</i>Digital invitations</a></span></span></li><li><span class="mk"><span class="mi" style="--d:4"><a href="#work" data-k="album" data-i="2"><i>03</i>Album design</a></span></span></li><li><span class="mk"><span class="mi" style="--d:5"><a href="#work" data-k="web" data-i="3"><i>04</i>Custom websites</a></span></span></li><li><span class="mk"><span class="mi" style="--d:6"><a href="#work" data-k="extras" data-i="4"><i>05</i>Wedding extras</a></span></span></li></ul>
-      <span class="mk"><span class="mi" style="--d:7"><a class="hb" href="#start">Start a project <span class="ar" aria-hidden="true">→</span></a></span></span></div>
-    <div class="mprevc"><span class="mk"><span class="mi mlab" style="--d:1">Preview</span></span><div class="mprev"><img src="assets/traditional.jpg" alt="" loading="lazy" decoding="async" class="on" data-c="Printed invitations for weddings, valaikappu, housewarmings and birthdays."><img src="assets/digital.jpg" alt="" loading="lazy" decoding="async" data-c="WhatsApp-ready image invites and animated video invites."><img src="assets/album.jpg" alt="" loading="lazy" decoding="async" data-c="Every album designed from scratch around your photographs."><img src="assets/website.jpg" alt="" loading="lazy" decoding="async" data-c="A website for your function with schedule, maps and RSVP."><img src="assets/extras.jpg" alt="" loading="lazy" decoding="async" data-c="Welcome boards, thank you cards, gift boxes and event graphics."></div><p class="mcap">Printed invitations for weddings, valaikappu, housewarmings and birthdays.</p></div>
-  </div>
-  <div class="mfoot"><span class="mk"><span class="mi" style="--d:6">© 2026 Vizha</span></span><span class="mk"><span class="mi" style="--d:7">Made in Tamil Nadu</span></span><span class="mk"><span class="mi" style="--d:8">A design of love for every vizha</span></span></div>
+  <nav aria-label="Menu"><ul class="mlist"><li><span class="mk"><span class="mi" style="--d:0"><a href="#top">Home</a></span></span></li><li><span class="mk"><span class="mi" style="--d:1"><a href="#create">What we create</a></span></span></li><li><span class="mk"><span class="mi" style="--d:2"><a href="#work">Templates</a></span></span></li><li><span class="mk"><span class="mi" style="--d:3"><a href="#about">About</a></span></span></li><li><span class="mk"><span class="mi" style="--d:4"><a href="#love">Kind words</a></span></span></li><li><span class="mk"><span class="mi" style="--d:5"><a href="#start">Start a project</a></span></span></li></ul></nav>
+  <div class="mfoot"><span class="mk"><span class="mi" style="--d:6"><nav aria-label="Contact"><a href="#">WhatsApp</a><a href="#">Instagram</a><a href="#">hello@vizha.in</a></nav></span></span><span class="mk"><span class="mi" style="--d:7">A design of love for every vizha</span></span></div>
 </div>
 
 <main id="top">
@@ -1118,16 +1095,16 @@ raf=requestAnimationFrame(frame);
 (function(){
   var H=document.documentElement,btn=document.getElementById('mbtn'),m=document.getElementById('menu');
   if(!btn||!m)return;
-  var RM=matchMedia('(prefers-reduced-motion: reduce)').matches,prevImgs=m.querySelectorAll('.mprev img'),cap=m.querySelector('.mcap');
+  var RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
   var secs=['#top','#create','#work','#about','#love','#start'];
   function mark(){
     var cur='#top';secs.forEach(function(id){var el=document.querySelector(id);if(el&&el.getBoundingClientRect().top<innerHeight*.4)cur=id});
-    m.querySelectorAll('.msm a').forEach(function(a){a.classList.toggle('cur',a.getAttribute('href')===cur)});
+    m.querySelectorAll('.mlist a').forEach(function(a){a.classList.toggle('cur',a.getAttribute('href')===cur)});
   }
   function set(open){
     if(open)mark();
     H.classList.toggle('menu',open);btn.setAttribute('aria-expanded',open);m.setAttribute('aria-hidden',!open);m.inert=!open;
-    if(open)setTimeout(function(){var a=m.querySelector('.mbig a');a&&a.focus({preventScroll:true})},RM?0:600);else btn.focus({preventScroll:true});
+    if(open)setTimeout(function(){var a=m.querySelector('.mlist a');a&&a.focus({preventScroll:true})},RM?0:700);else btn.focus({preventScroll:true});
   }
   btn.addEventListener('click',function(){set(!H.classList.contains('menu'))});
   addEventListener('keydown',function(e){if(e.key==='Escape'&&H.classList.contains('menu'))set(false)});
@@ -1137,11 +1114,7 @@ raf=requestAnimationFrame(frame);
     setTimeout(function(){
       if(a.dataset.k){var t=document.querySelector('#ktabs [data-k="'+a.dataset.k+'"]');t&&t.click()}
       if(href==='#top')scrollTo({top:0,behavior:RM?'auto':'smooth'});else{var el=document.querySelector(href);el&&el.scrollIntoView({behavior:RM?'auto':'smooth'})}
-    },RM?0:480);
-  });
-  m.querySelectorAll('.mbig a').forEach(function(a){
-    function show(){var i=+a.dataset.i;prevImgs.forEach(function(im,j){im.classList.toggle('on',j===i)});cap.textContent=prevImgs[i].dataset.c}
-    a.addEventListener('pointerenter',show);a.addEventListener('focus',show);
+    },RM?0:650);
   });
 })();
 </script>
