@@ -7,14 +7,18 @@
 <meta name="description" content="Vizha designs for every South Indian function: printed and digital invitations, album design, custom websites and extras, as templates or fully custom.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT,WONK@9..144,600,100,1&display=swap" rel="stylesheet">
-<link href="https://fonts.googleapis.com/css2?family=Italiana&display=swap" rel="stylesheet">
+<link rel="preload" href="assets/fonts/kalnia-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<script>document.documentElement.classList.add('ld','ld-hold')</script>
 <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/sticker-buttons.css">
 <style>
+@font-face{font-family:"Kalnia";src:url(assets/fonts/kalnia-latin-300-normal.woff2) format("woff2");font-weight:300;font-display:swap}
+@font-face{font-family:"Kalnia";src:url(assets/fonts/kalnia-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Kalnia";src:url(assets/fonts/kalnia-latin-500-normal.woff2) format("woff2");font-weight:500;font-display:swap}
 @font-face{font-family:"General Sans";src:url(assets/fonts/GeneralSans-Variable.woff2) format("woff2");font-weight:200 700;font-display:swap}
 :root{
   --red:#7E1420;--red-d:#5E0E18;--cream:#FBF1E4;--paper:#F4E8D6;--ink:#33090F;--ink-2:#7A5A52;--lime:#CFE619;
-  --ease:cubic-bezier(.2,.8,.2,1);--sans:"General Sans",system-ui,-apple-system,sans-serif;
+  --ease:cubic-bezier(.2,.8,.2,1);--sans:"General Sans",system-ui,-apple-system,sans-serif;--display:"Kalnia",Georgia,serif;
   --pad:max(5vw,20px);--max:1240px;
 }
 *{box-sizing:border-box;margin:0}
@@ -32,7 +36,7 @@ img{display:block;max-width:100%}
 .label{font-size:14px;font-weight:500;opacity:.72;display:flex;align-items:center;gap:10px}
 .label::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
 .cream .label{color:var(--red);opacity:1}
-h2.t{font-family:"Italiana",Georgia,serif;font-size:clamp(34px,4.4vw,64px);font-weight:400;line-height:1.04;letter-spacing:0;text-wrap:balance}
+h2.t{font-family:var(--display);font-size:clamp(32px,4.1vw,60px);font-weight:300;line-height:1.04;letter-spacing:0;text-wrap:balance}
 .lead{font-size:clamp(16px,1.25vw,18px);max-width:46ch;opacity:.78}
 
 /* reveal on scroll */
@@ -62,7 +66,7 @@ body.past .corner{opacity:0!important;transform:translateY(-30px) scale(.8);poin
 
 header{position:fixed;z-index:45;left:50%;top:clamp(34px,7.6vh,60px);transform:translateX(-50%);display:flex;align-items:center;gap:6px;
   height:60px;padding:6px 6px 6px 24px;box-sizing:border-box;border-radius:999px;transition:top .6s var(--ease),background .5s,box-shadow .5s,padding .6s var(--ease),color .4s}
-header .wm{font-size:clamp(16px,1.45vw,21px);letter-spacing:.02em;white-space:nowrap;margin-right:4px;opacity:0;animation:fadeIn 1.2s .2s var(--ease) forwards}
+header .wm{font-family:var(--display);font-weight:400;font-size:clamp(18px,1.6vw,23px);line-height:1;letter-spacing:.04em;white-space:nowrap;margin-right:4px;opacity:0;animation:fadeIn 1.2s .2s var(--ease) forwards}
 header nav{display:flex;max-width:0;overflow:hidden;opacity:0;transition:max-width .8s var(--ease),opacity .5s}
 header nav a{font-size:14px;padding:8px 13px;border-radius:999px;white-space:nowrap;transition:background .3s}
 header nav a:hover{background:rgba(127,127,127,.14)}
@@ -76,11 +80,35 @@ header .ml-optical-icon svg{width:14px;height:14px}
 body:not(.light) header .ml-optical-button{--og-text:#FBF1E4!important;--og-text-shadow:0 1px 2px #00000045!important}
 @keyframes fadeIn{from{opacity:0}to{opacity:1}}
 
+
+/* ---------- page loader: invitations stack, wordmark hands off to header ---------- */
+#loader{display:none}
+html.ld-hold #loader{display:block;position:fixed;inset:0;z-index:200;color:var(--cream);
+  --cw:clamp(112px,13vw,172px);--wm:clamp(64px,11vw,156px)}
+html.ld .corner,html.ld .headline span{animation-play-state:paused}
+html.ld-hold header .wm{animation:none;opacity:0}
+.ld-bg{position:absolute;inset:0;background:var(--red) url(assets/texture.jpg) center/cover no-repeat}
+.ld-bg::after{content:"";position:absolute;inset:0;background:radial-gradient(60% 55% at 50% 45%,rgba(255,214,150,.10),transparent 70%)}
+.ld-stack{position:absolute;left:50%;top:calc(50% - var(--wm) * .52 - clamp(22px,4vh,40px));width:var(--cw);aspect-ratio:5/7;transform:translate(-50%,-100%);perspective:900px}
+.ld-card{position:absolute;inset:0;padding:5px;transform-origin:50% 135%;border-radius:3px;background:#FBF1E4;opacity:0;will-change:transform;
+  box-shadow:0 22px 34px -16px rgba(20,0,4,.65),0 3px 6px rgba(20,0,4,.25),inset 0 0 0 1px rgba(181,126,16,.25)}
+.ld-card img{width:100%;height:100%;object-fit:cover;border-radius:1px}
+.ld-card::after{content:"";position:absolute;inset:5px;background:linear-gradient(125deg,rgba(255,255,255,.22),transparent 40%);pointer-events:none}
+.ld-wm{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:3;margin:0;font:400 var(--wm)/1 var(--display);letter-spacing:.04em;white-space:nowrap;will-change:transform}
+.ld-wm span{display:inline-block;opacity:0;transform:translateY(.18em);filter:blur(10px);animation:ldl 1.1s var(--ease) forwards;animation-delay:calc(var(--i) * 110ms + .25s)}
+@keyframes ldl{to{opacity:1;transform:none;filter:none}}
+.ld-cap{position:absolute;left:0;right:0;top:calc(50% + var(--wm) * .5 + clamp(16px,3vh,28px));display:flex;flex-direction:column;align-items:center;gap:12px;
+  font-size:11px;font-weight:500;letter-spacing:.26em;text-transform:uppercase;opacity:0;animation:fadeIn .8s .9s var(--ease) forwards}
+.ld-cap span{opacity:.72}
+.ld-bar{width:120px;height:1px;background:rgba(251,241,228,.2);overflow:hidden}
+.ld-bar i{display:block;height:100%;background:var(--cream);transform-origin:left;transform:scaleX(0);transition:transform 2.6s cubic-bezier(.3,.7,.2,1)}
+#loader.go .ld-cap{animation:none;opacity:0;transition:opacity .35s}
+
 /* ---------- story: hero → split bento ---------- */
 #story{position:relative;height:440vh}
 #stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:var(--red) url(assets/texture.jpg) center/cover no-repeat}
 #cv{position:absolute;inset:0;width:100%;height:100%;z-index:6;pointer-events:none}
-.headline{font-family:"Italiana",Georgia,serif;position:absolute;z-index:5;left:0;right:0;top:46%;transform:translateY(-50%);text-align:center;padding:0 20px;font-weight:400;font-size:clamp(32px,3.5vw,54px);line-height:1.15;letter-spacing:.01em}
+.headline{font-family:var(--display);position:absolute;z-index:5;left:0;right:0;top:46%;transform:translateY(-50%);text-align:center;padding:0 20px;font-weight:400;font-size:clamp(30px,3.3vw,50px);line-height:1.18;font-weight:300;letter-spacing:.005em}
 .headline span{display:inline-block;opacity:0;transform:translateY(14px);filter:blur(6px);animation:word 1s var(--ease) forwards;animation-delay:calc(var(--i)*80ms + .35s)}
 @keyframes word{to{opacity:1;transform:none;filter:none}}
 .cue{position:absolute;z-index:5;right:clamp(18px,2.2vw,30px);bottom:clamp(18px,4vh,34px);font-size:12px;letter-spacing:.12em;opacity:.7;display:flex;align-items:center;gap:10px}
@@ -214,7 +242,7 @@ body:not(.light) header .ml-optical-button{--og-text:#FBF1E4!important;--og-text
 .love .in-col{position:relative;z-index:10;width:100%;max-width:1100px;display:flex;flex-direction:column;align-items:center}
 .love .pill{display:inline-flex;align-items:center;border-radius:999px;border:1px solid var(--glass-b);background:var(--glass);
   padding:7px 14px;font-size:13px;font-weight:500;color:var(--muted);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
-.love h2{font-family:"Italiana",Georgia,serif;margin-top:24px;max-width:15ch;font-size:clamp(34px,5vw,72px);font-weight:400;line-height:1.1;letter-spacing:0;color:var(--fog);text-wrap:balance}
+.love h2{font-family:var(--display);margin-top:24px;max-width:15ch;font-size:clamp(32px,4.7vw,68px);font-weight:300;line-height:1.1;letter-spacing:0;color:var(--fog);text-wrap:balance}
 .love .sub{margin-top:18px;max-width:34rem;font-size:clamp(16px,1.3vw,19px);line-height:1.5;color:var(--muted)}
 .love .w{display:inline-block;opacity:0;transform:translateY(var(--wy,26px));
   transition:opacity .72s ease,transform .72s cubic-bezier(.215,.61,.355,1)}
@@ -294,7 +322,7 @@ form.sent .done{display:block}form.sent .fields{display:none}
 .brand__logo{display:inline-flex;align-items:center;gap:calc(10 * var(--u));font-size:calc(17 * var(--u));font-weight:500;letter-spacing:-.02em}
 .brand__mark{position:relative;width:calc(30 * var(--u));height:calc(30 * var(--u));border-radius:calc(8 * var(--u));background:linear-gradient(to bottom,#9a1a2a,var(--red-d) 55%);box-shadow:0 calc(1 * var(--u)) calc(2 * var(--u)) rgb(0 0 0 / .25)}
 .brand__mark::after{content:"";position:absolute;left:13%;right:13%;bottom:14%;height:19%;border-radius:999px;background:linear-gradient(90deg,#b57e10,#fff3a6,#b57e10)}
-.brand__title{font-family:"Italiana",Georgia,serif;margin:calc(19 * var(--u)) 0 0;font-size:calc(22 * var(--u));font-weight:400;line-height:1.2;letter-spacing:0}
+.brand__title{font-family:var(--display);margin:calc(19 * var(--u)) 0 0;font-size:calc(22 * var(--u));font-weight:400;line-height:1.2;letter-spacing:0}
 .brand__text{max-width:calc(412 * var(--u));margin:calc(18 * var(--u)) 0 0;color:var(--fbody);font-size:calc(13.7 * var(--u));line-height:1.43;letter-spacing:-.012em}
 .brand__cta{display:inline-flex;align-items:center;gap:calc(6 * var(--u));height:calc(32.5 * var(--u));margin-top:calc(20 * var(--u));padding:0 calc(16 * var(--u)) 0 calc(15 * var(--u));border-radius:calc(7 * var(--u));background:var(--red);color:var(--cream);font-size:calc(11.8 * var(--u));font-weight:500;letter-spacing:-.01em;transition:background .2s,transform .2s}
 .brand__go{margin-top:calc(20 * var(--u))}
@@ -353,6 +381,85 @@ form.sent .done{display:block}form.sent .fields{display:none}
 </style>
 </head>
 <body>
+<div id="loader" aria-hidden="true">
+  <div class="ld-bg"></div>
+  <div class="ld-stack"><div class="ld-card"><img src="assets/loader/minimal.webp" alt="" decoding="async"></div><div class="ld-card"><img src="assets/loader/modern.webp" alt="" decoding="async"></div><div class="ld-card"><img src="assets/loader/birthday.webp" alt="" decoding="async"></div><div class="ld-card"><img src="assets/loader/illustrated.webp" alt="" decoding="async"></div><div class="ld-card"><img src="assets/loader/traditional.webp" alt="" decoding="async"></div><div class="ld-card"><img src="assets/loader/floral.webp" alt="" decoding="async"></div><div class="ld-card"><img src="assets/loader/printed.webp" alt="" decoding="async"></div></div>
+  <p class="ld-wm"><span style="--i:0">V</span><span style="--i:1">I</span><span style="--i:2">Z</span><span style="--i:3">H</span><span style="--i:4">A</span></p>
+  <div class="ld-cap"><span>Preparing your invitation</span><div class="ld-bar"><i></i></div></div>
+</div>
+<script>
+(function(){
+var H=document.documentElement,L=document.getElementById('loader');
+if(!L){H.classList.remove('ld','ld-hold');return}
+var RM=matchMedia('(prefers-reduced-motion: reduce)').matches,E='cubic-bezier(.2,.8,.2,1)';
+var cards=[].slice.call(L.querySelectorAll('.ld-card')),N=cards.length,wm=L.querySelector('.ld-wm'),bar=L.querySelector('.ld-bar i');
+/* hold the page still while loading (no overflow:hidden, which upsets the sticky hero) */
+var KEYS={' ':1,ArrowUp:1,ArrowDown:1,PageUp:1,PageDown:1,Home:1,End:1};
+function block(e){if(H.classList.contains('ld')&&(e.type!=='keydown'||KEYS[e.key]))e.preventDefault()}
+['wheel','touchmove','keydown'].forEach(function(t){addEventListener(t,block,{passive:false})});
+var R=[-8,6,-4,9,-6,3,-1],stack=cards.slice(),busy=null,ready=false,done=false;
+function rz(){stack.forEach(function(c,i){c.style.zIndex=i+1})}
+function rest(c,r){c.style.transform='rotate('+r+'deg)';c.style.opacity=1;c.dataset.r=r}
+requestAnimationFrame(function(){bar.style.transform='scaleX(.86)'});
+/* 1. deal: invitations drop onto the table one by one */
+var dealt=Promise.all(cards.map(function(c,i){
+  var s=i%2?1:-1,r=R[i];c.style.zIndex=i+1;
+  if(RM){rest(c,r);return Promise.resolve()}
+  var a=c.animate([
+    {transform:'translate('+s*34+'vw,-75vh) rotate('+(s*38)+'deg) rotateX(35deg) scale(1.25)',opacity:0},
+    {opacity:1,offset:.35},
+    {transform:'translateY(5px) rotate('+r+'deg) scale(.985)',offset:.8},
+    {transform:'rotate('+r+'deg)',opacity:1}],{duration:820,delay:200+i*240,easing:E,fill:'both'});
+  return a.finished.then(function(){rest(c,r);a.cancel()});
+}));
+/* 2. while waiting: the top invitation slides out and tucks under the stack */
+function shuffle(){
+  if(ready||RM)return;
+  var c=stack[N-1],r=+c.dataset.r,nr=R[(Math.random()*R.length)|0],s=Math.random()<.5?-1:1;
+  busy=c.animate([{transform:'rotate('+r+'deg)'},{transform:'translate('+s*112+'%,-14%) rotate('+(r+s*16)+'deg)'}],{duration:430,easing:'cubic-bezier(.5,0,.3,1)',fill:'forwards'}).finished
+  .then(function(){stack.unshift(stack.pop());rz();
+    return c.animate([{transform:'translate('+s*112+'%,-14%) rotate('+(r+s*16)+'deg)'},{transform:'rotate('+nr+'deg)'}],{duration:480,easing:E,fill:'forwards'}).finished})
+  .then(function(a){c.getAnimations().forEach(function(x){x.cancel()});rest(c,nr);busy=null;setTimeout(shuffle,520)});
+}
+dealt.then(function(){setTimeout(shuffle,450)});
+/* 3. ready = page loaded + fonts + the deal finished (capped so slow networks never trap the visitor) */
+var loaded=new Promise(function(res){if(document.readyState==='complete')res();else addEventListener('load',res)});
+var fonts=document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve();
+Promise.race([Promise.all([loaded,fonts,dealt]),new Promise(function(res){setTimeout(res,7000)})])
+  .then(function(){ready=true;return busy||0}).then(finish);
+function finish(){
+  if(done)return;done=true;
+  bar.style.transition='transform .35s ease';bar.style.transform='scaleX(1)';
+  var hwm=document.querySelector('header .wm');
+  if(RM||!hwm){end(hwm);return}
+  setTimeout(function(){
+    L.classList.add('go');
+    /* fan the invitations open like a hand of cards, then let them fall away */
+    stack.forEach(function(c,i){
+      var k=i-(N-1)/2,r=+c.dataset.r;
+      c.animate([{transform:'rotate('+r+'deg)',opacity:1},
+        {transform:'translateY(-4%) rotate('+k*11+'deg)',opacity:1,offset:.42},
+        {transform:'translate('+k*26+'%,60vh) rotate('+k*24+'deg)',opacity:0}],{duration:1150,delay:(N-1-i)*28,easing:'cubic-bezier(.6,0,.3,1)',fill:'forwards'});
+    });
+    /* hand the wordmark off to the header */
+    setTimeout(function(){
+      var a=wm.getBoundingClientRect(),b=hwm.getBoundingClientRect(),sc=b.width/a.width,
+          dx=(b.left+b.width/2)-(a.left+a.width/2),dy=(b.top+b.height/2)-(a.top+a.height/2),col=getComputedStyle(hwm).color;
+      H.classList.remove('ld');
+      L.querySelector('.ld-bg').animate([{opacity:1},{opacity:0}],{duration:900,delay:150,easing:'ease',fill:'forwards'});
+      wm.animate([{transform:'translate(-50%,-50%)'},{transform:'translate(calc(-50% + '+dx+'px),calc(-50% + '+dy+'px)) scale('+sc+')',color:col}],
+        {duration:1050,easing:'cubic-bezier(.75,0,.2,1)',fill:'forwards'}).finished.then(function(){end(hwm)});
+    },560);
+  },180);
+}
+function end(hwm){
+  ['wheel','touchmove','keydown'].forEach(function(t){removeEventListener(t,block,{passive:false})});
+  if(hwm){hwm.style.animation='none';hwm.style.opacity=1}
+  H.classList.remove('ld','ld-hold');
+  L.animate([{opacity:1},{opacity:0}],{duration:RM?200:120,fill:'forwards'}).finished.then(function(){L.remove()});
+}
+})();
+</script>
 <span class="corner l" aria-hidden="true"><img src="assets/kolam-right.svg" alt=""></span>
 <span class="corner r" aria-hidden="true"><img src="assets/kolam-left.svg" alt=""></span>
 <header>
