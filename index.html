@@ -1069,23 +1069,42 @@ raf=requestAnimationFrame(frame);
 })();
 </script>
 <script>
-/* Banana leaves in The studio: every leaf sways on its own stem and bends with scroll speed */
+/* Banana leaves in The studio: every leaf sways on its own stem, bends with scroll speed, and reacts when the cursor or a finger brushes it */
 (function(){
   var box=document.querySelector('#about .leaves');if(!box)return;
   if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
   var L=[].slice.call(box.querySelectorAll('.lf')).filter(function(el){return +el.dataset.amp>0}).map(function(el,i){
-    return {el:el,amp:+el.dataset.amp,ph:i*1.9+.4,f1:.55+((i*37)%10)/40,f2:1.6+((i*53)%10)/25,k:.035+((i*29)%10)/250,a:0,v:0};
+    return {el:el,amp:+el.dataset.amp,ph:i*1.9+.4,f1:.55+((i*37)%10)/40,f2:1.6+((i*53)%10)/25,k:.035+((i*29)%10)/250,a:0,v:0,lean:0};
   });
   var sv=0,lastY=scrollY,raf=0,vis=false,t0=performance.now();
+  /* pointer: position, velocity, and a tap impulse */
+  var px=-1e4,py=-1e4,pvx=0,pvy=0,tap=0,lx=null,ly=null;
+  function at(x,y,isTap){if(lx!==null&&!isTap){pvx+=((x-lx)-pvx)*.5;pvy+=((y-ly)-pvy)*.5}lx=x;ly=y;px=x;py=y;if(isTap)tap=1}
+  addEventListener('pointermove',function(e){at(e.clientX,e.clientY)},{passive:true});
+  addEventListener('pointerdown',function(e){at(e.clientX,e.clientY,true)},{passive:true});
+  addEventListener('touchstart',function(e){var t=e.touches[0];if(t)at(t.clientX,t.clientY,true)},{passive:true});
+  addEventListener('touchmove',function(e){var t=e.touches[0];if(t)at(t.clientX,t.clientY)},{passive:true});
+  addEventListener('touchend',function(){lx=ly=null;px=py=-1e4},{passive:true});
+  document.addEventListener('pointerleave',function(){lx=ly=null;px=py=-1e4});
   function frame(now){
     var t=(now-t0)/1000,y=scrollY;sv+=((y-lastY)-sv)*.2;lastY=y;
     var target=Math.max(-2.5,Math.min(2.5,-sv*.12));        // leaves lag behind the scroll
     for(var n=0;n<L.length;n++){
       var q=L[n];
-      q.v+=(target-q.a)*q.k;q.v*=.87;q.a+=q.v;          // each leaf has its own springiness, so they ripple
+      var r=q.el.getBoundingClientRect(),pad=14,inside=px>r.left-pad&&px<r.right+pad&&py>r.top-pad&&py<r.bottom+pad,leanT=0;
+      if(inside){
+        q.v+=(pvx*.022-pvy*.008)/q.amp;                            // brushing pushes the leaf the way the cursor moves
+        var ox=r.left+r.width*parseFloat(q.el.style.transformOrigin)/100;
+        leanT=(px<ox?1:-1)*.9;                                   // resting on a leaf nudges it away from the cursor
+        if(tap){q.v+=(px<ox?1:-1)*.55/q.amp}                    // a tap or touch flicks it
+      }
+      q.lean+=(leanT-q.lean)*.05;
+      q.v+=(target+q.lean-q.a)*q.k;q.v*=.87;q.a+=q.v;          // each leaf has its own springiness, so they ripple
+      if(q.a>6)q.a=6;else if(q.a<-6)q.a=-6;
       var rot=q.amp*(Math.sin(t*q.f1+q.ph)*1+Math.sin(t*q.f2+q.ph*1.7)*.3+q.a);
       q.el.style.transform='rotate('+rot.toFixed(3)+'deg)';
     }
+    pvx*=.82;pvy*=.82;tap=0;
     raf=vis?requestAnimationFrame(frame):0;
   }
   new IntersectionObserver(function(en){
