@@ -262,33 +262,24 @@ html.ld-hold header .wm{animation:none;opacity:0}
 .love.go .w{opacity:1;transform:none}
 .love .fade{opacity:0;transform:translateY(20px);transition:opacity .7s cubic-bezier(.2,0,0,1),transform .7s cubic-bezier(.2,0,0,1)}
 .love.go .fade{opacity:1;transform:none}
-.love .cards{margin-top:clamp(40px,5.5vw,72px);width:100%;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,2.4vw,34px);text-align:left;align-items:start}
-.love .card{--gold:#B57E10;position:relative;display:flex;flex-direction:column;gap:22px;margin:0;padding:clamp(34px,3vw,44px) clamp(28px,2.6vw,38px) clamp(30px,2.6vw,38px);
-  color:var(--ink);border-radius:4px;rotate:var(--r,0deg);translate:0 var(--y,0);
-  background:radial-gradient(120% 90% at 30% 0%,#FFF8EE 0%,#FBF1E4 45%,#F1E2CB 100%);
-  box-shadow:0 30px 50px -24px rgba(0,0,0,.7),0 6px 14px -6px rgba(0,0,0,.45),inset 0 0 0 1px rgba(255,255,255,.6);
-  transition:opacity .7s cubic-bezier(.2,0,0,1),transform .7s cubic-bezier(.2,0,0,1),rotate .6s var(--ease),translate .6s var(--ease),box-shadow .6s var(--ease)}
-.love .card::before,.love .card::after{content:"";position:absolute;pointer-events:none;border-radius:2px}
-.love .card::before{inset:10px;border:1px solid color-mix(in srgb,var(--gold) 65%,transparent)}
-.love .card::after{inset:14px;border:.5px solid color-mix(in srgb,var(--gold) 40%,transparent);
-  background:radial-gradient(circle,var(--gold) 2px,transparent 2.5px) 0 0/100% 100% no-repeat,
-    radial-gradient(circle at 0 0,var(--gold) 0 2.6px,transparent 3px),radial-gradient(circle at 100% 0,var(--gold) 0 2.6px,transparent 3px),
-    radial-gradient(circle at 0 100%,var(--gold) 0 2.6px,transparent 3px),radial-gradient(circle at 100% 100%,var(--gold) 0 2.6px,transparent 3px);background-size:0 0,100% 100%,100% 100%,100% 100%,100% 100%}
-.love .card:hover{rotate:0deg;translate:0 calc(var(--y,0px) - 10px);box-shadow:0 44px 70px -26px rgba(0,0,0,.75),0 10px 20px -8px rgba(0,0,0,.45),inset 0 0 0 1px rgba(255,255,255,.6)}
-.love .card .occ{display:flex;align-items:center;justify-content:center;gap:10px;font:400 11px/1 var(--mono);letter-spacing:.2em;text-transform:uppercase;color:var(--red)}
-.love .card .occ::before,.love .card .occ::after{content:"";width:22px;height:1px;background:color-mix(in srgb,var(--gold) 70%,transparent)}
-.love .card blockquote{position:relative;margin:0;padding-top:22px}
-.love .card blockquote::before{content:"\201C";position:absolute;left:-4px;top:-18px;font:italic 400 84px/1 var(--display);color:var(--gold);opacity:.45}
-.love .card p{position:relative;font:italic 500 clamp(20px,1.65vw,25px)/1.4 var(--display);color:var(--ink);text-wrap:pretty}
-.love .card .who{display:flex;align-items:center;justify-content:space-between;gap:14px;padding-top:18px;border-top:1px solid color-mix(in srgb,var(--gold) 35%,transparent);font-size:13px;color:var(--ink-2)}
-.love .card .who b{display:block;font-weight:600;color:var(--ink);font-size:15px;letter-spacing:-.005em}
-.love .card .seal{flex:none;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;rotate:-12deg;
-  font:italic 600 20px/1 var(--display);color:#F3D27A;text-shadow:0 1px 0 rgba(0,0,0,.35);
-  background:radial-gradient(circle at 35% 30%,#A3283A,#7E1420 55%,#4E0A13);
-  box-shadow:inset 0 0 0 3px rgba(0,0,0,.12),inset 0 0 0 5px rgba(243,210,122,.35),0 3px 6px rgba(0,0,0,.3);
-  clip-path:polygon(50% 0,61% 4%,72% 2%,79% 11%,90% 14%,92% 26%,100% 35%,97% 47%,100% 59%,93% 68%,92% 80%,81% 85%,74% 96%,62% 95%,50% 100%,39% 96%,27% 97%,20% 87%,9% 84%,7% 72%,0 63%,3% 50%,0 38%,7% 28%,9% 16%,20% 12%,28% 3%,39% 5%)}
+.love .cards{margin-top:clamp(44px,6vw,80px);width:100%;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,1.6vw,22px);text-align:left;align-items:stretch}
+.love .card{position:relative;display:flex;flex-direction:column;margin:0;padding:clamp(24px,2.4vw,34px);min-height:clamp(280px,26vw,350px);color:var(--cream);border-radius:2px;
+  background:linear-gradient(180deg,rgba(26,4,9,.62),rgba(26,4,9,.78));border:1px solid rgba(251,241,228,.12);
+  -webkit-backdrop-filter:blur(22px) saturate(1.2);backdrop-filter:blur(22px) saturate(1.2);
+  transition:opacity .7s cubic-bezier(.2,0,0,1),transform .7s cubic-bezier(.2,0,0,1),border-color .5s ease,background .5s ease}
+.love .card::before{content:"";position:absolute;left:-1px;right:-1px;top:-1px;height:1px;background:var(--gold);transform:scaleX(0);transform-origin:left;transition:transform .8s cubic-bezier(.16,1,.3,1)}
+.love .card:hover{border-color:rgba(251,241,228,.24);background:linear-gradient(180deg,rgba(26,4,9,.7),rgba(26,4,9,.86))}
+.love .card:hover::before{transform:scaleX(1)}
+.love .card .top{display:flex;justify-content:space-between;align-items:center;font:400 11px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:rgba(251,241,228,.5)}
+.love .card .top b{font-weight:400;color:var(--gold)}
+.love .card blockquote{margin:auto 0 0;padding-top:clamp(40px,5vw,72px)}
+.love .card p{font:400 clamp(21px,1.75vw,26px)/1.22 var(--head);letter-spacing:.005em;color:var(--cream);text-wrap:pretty}
+.love .card .who{display:flex;align-items:center;gap:12px;margin-top:clamp(28px,3vw,40px);padding-top:18px;border-top:1px solid rgba(251,241,228,.12)}
+.love .card .av{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font:400 15px/1 var(--head);color:var(--gold);box-shadow:inset 0 0 0 1px rgba(217,164,65,.45)}
+.love .card .who b{display:block;font-weight:500;font-size:14px;color:var(--cream)}
+.love .card .who small{display:block;margin-top:3px;font:400 10.5px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:rgba(251,241,228,.48)}
 .love .ph{margin-top:clamp(28px,5vw,66px);font-size:12px;font-weight:500;padding:5px 12px;border-radius:999px;background:rgba(207,230,25,.16);color:var(--lime)}
-@media (max-width:820px){.love .cards{grid-template-columns:1fr;max-width:460px}.love .card{--y:0px!important}.love .card:nth-child(2){--r:1.2deg!important}}
+@media (max-width:820px){.love .cards{grid-template-columns:1fr;max-width:480px}.love .card{min-height:0}}
 @media (prefers-reduced-motion:reduce){.love .w,.love .fade{transition:none}}
 
 /* ---------- enquiry ---------- */
@@ -533,9 +524,9 @@ function end(hwm){
     <h2 data-split="85" data-delay="480" data-y="26">Invitations people keep</h2>
     <p class="sub" data-split="22" data-delay="1150" data-y="14">Kind words from the families we have made vizhas for.</p>
     <div class="cards">
-    <figure class="card fade" style="--r:-2.4deg;--y:0px;transition-delay:1.65s"><span class="occ">Wedding</span><blockquote><p>We sent one link and the whole family knew exactly where to be. Aunties stopped calling to ask for directions.</p></blockquote><figcaption class="who"><span><b>Client name</b>Chennai</span><span class="seal" aria-hidden="true">V</span></figcaption></figure>
-    <figure class="card fade" style="--r:1.8deg;--y:34px;transition-delay:1.8s"><span class="occ">Housewarming</span><blockquote><p>The invitation looked like our family, not a template. People kept the printed card long after the function.</p></blockquote><figcaption class="who"><span><b>Client name</b>Madurai</span><span class="seal" aria-hidden="true">V</span></figcaption></figure>
-    <figure class="card fade" style="--r:-1.2deg;--y:8px;transition-delay:1.95s"><span class="occ">Engagement</span><blockquote><p>Every detail matched, from the card to the WhatsApp invite to the entrance board. Nothing felt stitched together.</p></blockquote><figcaption class="who"><span><b>Client name</b>Coimbatore</span><span class="seal" aria-hidden="true">V</span></figcaption></figure>
+    <figure class="card fade" style="transition-delay:1.65s"><div class="top"><span>[ 01 ]</span><b>Wedding</b></div><blockquote><p>“We sent one link and the whole family knew exactly where to be. Aunties stopped calling to ask for directions.”</p></blockquote><figcaption class="who"><span class="av" aria-hidden="true">C</span><span><b>Client name</b><small>Chennai</small></span></figcaption></figure>
+    <figure class="card fade" style="transition-delay:1.8s"><div class="top"><span>[ 02 ]</span><b>Housewarming</b></div><blockquote><p>“The invitation looked like our family, not a template. People kept the printed card long after the function.”</p></blockquote><figcaption class="who"><span class="av" aria-hidden="true">C</span><span><b>Client name</b><small>Madurai</small></span></figcaption></figure>
+    <figure class="card fade" style="transition-delay:1.95s"><div class="top"><span>[ 03 ]</span><b>Engagement</b></div><blockquote><p>“Every detail matched, from the card to the WhatsApp invite to the entrance board. Nothing felt stitched together.”</p></blockquote><figcaption class="who"><span class="av" aria-hidden="true">C</span><span><b>Client name</b><small>Coimbatore</small></span></figcaption></figure>
     </div>
     <span class="ph fade" style="transition-delay:2.1s">Placeholder, replace with real client feedback</span>
   </div>
