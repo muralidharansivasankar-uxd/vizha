@@ -7,11 +7,13 @@
 <meta name="description" content="Vizha designs for every South Indian function: printed and digital invitations, album design, custom websites and extras, as templates or fully custom.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT,WONK@9..144,600,100,1&display=swap" rel="stylesheet">
+<link rel="preload" href="assets/fonts/VizhaDeepam-Variable.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/Flaviotte.woff2" as="font" type="font/woff2" crossorigin>
 <script>document.documentElement.classList.add('ld','ld-hold')</script>
 <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/sticker-buttons.css">
 <style>
+@font-face{font-family:"Vizha Deepam";src:url(assets/fonts/VizhaDeepam-Variable.woff2) format("woff2");font-weight:300 700;font-style:normal;font-display:swap}
 @font-face{font-family:"Flaviotte";src:url(assets/fonts/Flaviotte.woff2) format("woff2");font-weight:400;font-style:normal;font-display:swap}
 @font-face{font-family:"Cormorant Garamond";src:url(assets/fonts/cormorant-garamond-latin-wght-normal.woff2) format("woff2");font-weight:300 700;font-style:normal;font-display:swap}
 @font-face{font-family:"Cormorant Garamond";src:url(assets/fonts/cormorant-garamond-latin-wght-italic.woff2) format("woff2");font-weight:300 700;font-style:italic;font-display:swap}
@@ -19,7 +21,7 @@
 @font-face{font-family:"General Sans";src:url(assets/fonts/GeneralSans-Variable.woff2) format("woff2");font-weight:200 700;font-display:swap}
 :root{
   --red:#7E1420;--red-d:#5E0E18;--cream:#FBF1E4;--paper:#F4E8D6;--ink:#33090F;--ink-2:#7A5A52;--lime:#CFE619;
-  --ease:cubic-bezier(.2,.8,.2,1);--sans:"General Sans",system-ui,-apple-system,sans-serif;--display:"Cormorant Garamond",Georgia,serif;--head:"Flaviotte","Cormorant Garamond",Georgia,serif;--mono:"Geist Mono",ui-monospace,monospace;--gold:#D9A441;
+  --ease:cubic-bezier(.2,.8,.2,1);--sans:"General Sans",system-ui,-apple-system,sans-serif;--display:"Cormorant Garamond",Georgia,serif;--head:"Vizha Deepam","Cormorant Garamond",Georgia,serif;--logo:"Flaviotte","Cormorant Garamond",Georgia,serif;--mono:"Geist Mono",ui-monospace,monospace;--gold:#D9A441;
   --pad:max(5vw,20px);--max:1240px;
 }
 *{box-sizing:border-box;margin:0}
@@ -67,7 +69,7 @@ body.past.light header{color:var(--ink)}
 body.past.light header::before{background:rgba(251,241,228,.82);border-color:rgba(51,9,15,.08)}
 html.menu header{color:var(--cream)!important;height:76px}
 html.menu header::before{opacity:0!important}
-header .wm{font:400 clamp(22px,1.9vw,27px)/1 var(--head);letter-spacing:.16em;white-space:nowrap;opacity:0;animation:fadeIn 1.2s .2s var(--ease) forwards}
+header .wm{font:400 clamp(22px,1.9vw,27px)/1 var(--logo);letter-spacing:.16em;white-space:nowrap;opacity:0;animation:fadeIn 1.2s .2s var(--ease) forwards}
 header .acts{display:flex;align-items:center;gap:8px}
 .hb{display:inline-flex;align-items:center;gap:8px;height:32px;padding:0 16px;border-radius:999px;font:400 11px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;white-space:nowrap;
   box-shadow:inset 0 0 0 1px color-mix(in srgb,currentColor 36%,transparent);transition:background .4s,color .4s,box-shadow .4s}
@@ -108,7 +110,7 @@ html.ld-hold #loader{display:block;position:fixed;inset:0;z-index:200;color:var(
 html.ld .headline span{animation-play-state:paused}
 html.ld-hold header .wm{animation:none;opacity:0}
 .ld-bg{position:absolute;inset:0;background:#22050A}
-.ld-wm{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:3;margin:0;font:400 var(--wm)/1 var(--head);letter-spacing:.16em;white-space:nowrap;will-change:transform}
+.ld-wm{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:3;margin:0;font:400 var(--wm)/1 var(--logo);letter-spacing:.16em;white-space:nowrap;will-change:transform}
 .ld-wm span{display:inline-block;opacity:0;transform:translateY(.12em);filter:blur(8px);animation:ldl 1.2s var(--ease) forwards;animation-delay:calc(var(--i) * 90ms + .15s)}
 @keyframes ldl{to{opacity:1;transform:none;filter:none}}
 .ld-cap{position:absolute;left:0;right:0;top:calc(50% + var(--wm) * .5 + clamp(18px,3.4vh,30px));display:flex;justify-content:center;gap:14px;
@@ -120,7 +122,7 @@ html.ld-hold header .wm{animation:none;opacity:0}
 #story{position:relative;height:440vh}
 #stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:var(--red) url(assets/texture.jpg) center/cover no-repeat}
 #cv{position:absolute;inset:0;width:100%;height:100%;z-index:6;pointer-events:none}
-.headline{font-family:var(--head);position:absolute;z-index:5;left:0;right:0;top:46%;transform:translateY(-50%);text-align:center;padding:0 20px;font-weight:400;font-size:42px;line-height:1.08;font-weight:400;font-style:normal;letter-spacing:.005em}
+.headline{font-family:var(--head);position:absolute;z-index:5;left:0;right:0;top:46%;transform:translateY(-50%);text-align:center;padding:0 20px;font-size:42px;line-height:1.08;font-weight:500;font-style:normal;letter-spacing:.005em}
 .headline span{display:inline-block;opacity:0;transform:translateY(14px);filter:blur(6px);animation:word 1s var(--ease) forwards;animation-delay:calc(var(--i)*80ms + .35s)}
 @keyframes word{to{opacity:1;transform:none;filter:none}}
 .cue{position:absolute;z-index:5;right:clamp(18px,2.2vw,30px);bottom:clamp(18px,4vh,34px);font-size:12px;letter-spacing:.12em;opacity:.7;display:flex;align-items:center;gap:10px}
@@ -254,7 +256,7 @@ html.ld-hold header .wm{animation:none;opacity:0}
 .love .in-col{position:relative;z-index:10;width:100%;max-width:1100px;display:flex;flex-direction:column;align-items:center}
 .love .pill{display:inline-flex;align-items:center;border-radius:999px;border:1px solid var(--glass-b);background:var(--glass);
   padding:7px 14px;font-size:13px;font-weight:500;color:var(--muted);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
-.love h2{font-family:var(--head);margin-top:24px;max-width:15ch;font-size:clamp(44px,6vw,90px);font-weight:400;line-height:1;letter-spacing:0;color:var(--fog);text-wrap:balance}
+.love h2{font-family:var(--head);margin-top:24px;max-width:15ch;font-size:clamp(44px,6vw,90px);font-weight:500;line-height:1;letter-spacing:0;color:var(--fog);text-wrap:balance}
 .love .sub{margin-top:18px;max-width:34rem;font-size:clamp(16px,1.3vw,19px);line-height:1.5;color:var(--muted)}
 .love .w{display:inline-block;opacity:0;transform:translateY(var(--wy,26px));
   transition:opacity .72s ease,transform .72s cubic-bezier(.215,.61,.355,1)}
@@ -273,7 +275,7 @@ html.ld-hold header .wm{animation:none;opacity:0}
 .love .card .top{display:flex;justify-content:space-between;align-items:center;font:400 11px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:rgba(251,241,228,.5)}
 .love .card .top b{font-weight:400;color:var(--gold)}
 .love .card blockquote{margin:auto 0 0;padding-top:clamp(40px,5vw,72px)}
-.love .card p{font:400 clamp(21px,1.75vw,26px)/1.22 var(--head);letter-spacing:.005em;color:var(--cream);text-wrap:pretty}
+.love .card p{font:500 clamp(19px,1.55vw,23px)/1.28 var(--head);letter-spacing:.005em;color:var(--cream);text-wrap:pretty}
 .love .card .who{display:flex;align-items:center;gap:12px;margin-top:clamp(28px,3vw,40px);padding-top:18px;border-top:1px solid rgba(251,241,228,.12)}
 .love .card .av{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font:400 15px/1 var(--head);color:var(--gold);box-shadow:inset 0 0 0 1px rgba(217,164,65,.45)}
 .love .card .who b{display:block;font-weight:500;font-size:14px;color:var(--cream)}
@@ -342,7 +344,7 @@ form.sent .done{display:block}form.sent .fields{display:none}
 @media (prefers-reduced-motion:reduce){.fx-img,.fx-sun,.fx-rays{animation:none}}
 .footer__stage::after{content:"";position:absolute;inset:0;background:linear-gradient(to bottom,var(--fp) 0%,rgb(251 241 228 / .95) 24%,rgb(251 241 228 / .6) 40%,rgb(251 241 228 / 0) 60%)}
 .footer__wordmark{position:absolute;left:50%;bottom:calc(-2 * var(--u));transform:translateX(-50%);z-index:1;margin:0;
-  font-family:var(--head);font-size:calc(200 * var(--u));font-weight:400;line-height:.74;letter-spacing:.02em;white-space:nowrap;pointer-events:none;user-select:none;
+  font-family:var(--logo);font-size:calc(200 * var(--u));font-weight:400;line-height:.74;letter-spacing:.02em;white-space:nowrap;pointer-events:none;user-select:none;
   color:rgb(232 234 250 / .4);background:linear-gradient(to bottom,rgb(255 255 255 / .78),rgb(214 218 246 / .36) 48%,rgb(255 255 255 / .62));
   -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
   filter:drop-shadow(0 calc(-1 * var(--u)) 0 rgb(255 255 255 / .55)) drop-shadow(0 0 calc(18 * var(--u)) rgb(190 200 255 / .45))}
@@ -354,7 +356,7 @@ form.sent .done{display:block}form.sent .fields{display:none}
 .brand__logo{display:inline-flex;align-items:center;gap:calc(10 * var(--u));font-size:calc(17 * var(--u));font-weight:500;letter-spacing:-.02em}
 .brand__mark{position:relative;width:calc(30 * var(--u));height:calc(30 * var(--u));border-radius:calc(8 * var(--u));background:linear-gradient(to bottom,#9a1a2a,var(--red-d) 55%);box-shadow:0 calc(1 * var(--u)) calc(2 * var(--u)) rgb(0 0 0 / .25)}
 .brand__mark::after{content:"";position:absolute;left:13%;right:13%;bottom:14%;height:19%;border-radius:999px;background:linear-gradient(90deg,#b57e10,#fff3a6,#b57e10)}
-.brand__title{font-family:var(--head);margin:calc(19 * var(--u)) 0 0;font-size:calc(22 * var(--u));font-weight:400;line-height:1.2;letter-spacing:0}
+.brand__title{font-family:var(--head);margin:calc(19 * var(--u)) 0 0;font-size:calc(22 * var(--u));font-weight:500;line-height:1.2;letter-spacing:0}
 .brand__text{max-width:calc(412 * var(--u));margin:calc(18 * var(--u)) 0 0;color:var(--fbody);font-size:calc(13.7 * var(--u));line-height:1.43;letter-spacing:-.012em}
 .brand__cta{display:inline-flex;align-items:center;gap:calc(6 * var(--u));height:calc(32.5 * var(--u));margin-top:calc(20 * var(--u));padding:0 calc(16 * var(--u)) 0 calc(15 * var(--u));border-radius:calc(7 * var(--u));background:var(--red);color:var(--cream);font-size:calc(11.8 * var(--u));font-weight:500;letter-spacing:-.01em;transition:background .2s,transform .2s}
 .brand__go{margin-top:calc(20 * var(--u))}
