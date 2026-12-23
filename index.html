@@ -628,7 +628,7 @@ const AR='<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="cu
 
 /* ---------- content ---------- */
 const SVC=[ // six 20x15 pieces of the 60x30 pixel block → six landscape cards
- {t:'Gopuram foil suite',d:'Gold foil temple tower on kumkum red.',img:'printed',tag:'Wedding'},
+ {t:'Peacock and kolam',d:'Gatefold wedding card with marigold, banana leaf and a kolam flap.',img:'peacock-front',tag:'Wedding'},
  {t:'Bangles and lotus',d:'Blush pink and leaf green for the valaikappu.',img:'valaikappu',tag:'Valaikappu'},
  {t:'Thinnai doorway',d:'Kolam, mango leaves and the pongal pot.',img:'housewarming',tag:'Housewarming'},
  {t:'Thottil and peacock',d:'For first birthdays and naming ceremonies.',img:'birthday',tag:'Birthday'},
@@ -643,6 +643,9 @@ const CREATE=[
 // [image, title, line, kind, tags]
 const CAT={
  invites:{n:'Invitations',d:'Pick a template for your occasion, or ask for one only your family will have.',f:['All','Wedding','Engagement','Valaikappu','Housewarming','Birthday','Custom'],items:[
+  ['peacock-front','Peacock and kolam','Wedding gatefold, front','Custom',['Wedding','Custom']],
+  ['peacock-inside','Peacock and kolam','Wedding gatefold, inside','Custom',['Wedding','Custom']],
+  ['peacock-back','Peacock and kolam','Wedding gatefold, back','Custom',['Wedding','Custom']],
   ['traditional','Kanjivaram border','Wedding','Template',['Wedding']],
   ['valaikappu','Bangles and lotus','Valaikappu','Template',['Valaikappu']],
   ['housewarming','Thinnai doorway','Housewarming','Template',['Housewarming']],
@@ -879,7 +882,7 @@ function loop(){qx+=(tx-qx)*.14;qy+=(ty-qy)*.14;const v=clamp((tx-qx)/40,-1,1)*8
 const ktabs=$('#ktabs'),kchips=$('#kchips'),kgrid=$('#kgrid'),ktitle=$('#ktitle'),kdesc=$('#kdesc');
 ktabs.innerHTML=CREATE.map(c=>`<button role="tab" data-k="${c.k}">${c.n}</button>`).join('');
 let cur='invites',curF='All';
-function card([i,t,l,k]){return `<a class="kc" href="#start"><div class="im"><img src="${im(i)}" alt="${t}" loading="lazy"><span class="kd${k==='Custom'?' cu':''}">${k}</span><span class="cta">${AR}</span></div><h3>${t}</h3><p>${l}</p></a>`}
+function card([i,t,l,k]){return `<a class="kc" href="#start"><div class="im"><img src="${im(i)}" alt="${t}, ${l}" loading="lazy"><span class="kd${k==='Custom'?' cu':''}">${k}</span><span class="cta">${AR}</span></div><h3>${t}</h3><p>${l}</p></a>`}
 const CUSTOM=`<a class="kc custom" href="#start"><div class="im"><b>Don't see it here? We'll design it from scratch.</b><i>${AR}</i></div><h3>Custom design</h3><p>Tell us your function and ideas</p></a>`;
 const ALBUM=`<div class="album"><div class="ai"><img src="${im('album')}" alt="Open wedding album spread"></div><div>
   <h3>Designed spread by spread.</h3><p>Send us your edited photographs and we'll shape them into a story, with layouts made for your album only.</p>
