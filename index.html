@@ -86,13 +86,18 @@ header .acts{display:flex;align-items:center;gap:8px}
 .hnav a:hover::after,.hnav button:hover::after,.hnav a.cur::after,.hnav [aria-expanded=true]::after{transform:none}
 .hnav svg{transition:transform .4s var(--ease)}.hnav [aria-expanded=true] svg{transform:scaleY(-1)}
 #mbtn{display:none}
-#mega{position:fixed;left:0;right:0;top:0;z-index:56;max-height:100vh;max-height:100dvh;overflow:auto;padding:clamp(84px,11vh,116px) var(--pad) clamp(16px,3vh,40px);color:var(--cream);visibility:hidden;clip-path:inset(0 0 100% 0);transition:clip-path .6s cubic-bezier(.7,0,.2,1),visibility 0s .6s;box-shadow:0 40px 80px -40px rgba(0,0,0,.7)}
-html.mega #mega{visibility:visible;clip-path:inset(0);transition:clip-path .75s cubic-bezier(.7,0,.2,1)}
+#mega{position:fixed;inset:0;z-index:56;height:100vh;height:100dvh;overflow:hidden;padding:clamp(76px,10.5vh,112px) var(--pad) clamp(14px,3vh,36px);color:var(--cream);visibility:hidden;clip-path:inset(0 0 100% 0);transition:clip-path .6s cubic-bezier(.7,0,.2,1),visibility 0s .6s}
+html.mega{overflow:hidden}html.mega #mega{visibility:visible;clip-path:inset(0);transition:clip-path .75s cubic-bezier(.7,0,.2,1)}
 html.mega header{color:var(--cream)!important;height:76px}html.mega header::before{opacity:0!important}
-#mega .top{flex-wrap:nowrap}#mega .top .lead{flex:0 1 330px;font-size:15px}
-#mega h2.t{margin-top:10px;font-size:clamp(32px,min(4vw,6.6vh),60px)}
-#mega .slist{margin-top:clamp(18px,3.4vh,40px)}
-#mega .srow{padding:clamp(8px,1.6vh,20px) 0}#mega .srow h3{font-size:clamp(25px,min(3.4vw,5.2vh),52px)}#mega .stags{margin-top:7px}#mega .srow p{line-height:1.45}
+/* always exactly one screen: the five rows share whatever height is left */
+#mega .wrap{height:100%;display:flex;flex-direction:column;min-height:0}
+#mega .top{flex:none;flex-wrap:nowrap}#mega .top .lead{flex:0 1 330px;font-size:15px}
+#mega h2.t{margin-top:clamp(4px,1.2vh,14px);font-size:clamp(28px,min(4.2vw,7vh),62px);text-wrap:nowrap}
+#mega .slist{flex:1;min-height:0;margin-top:clamp(12px,3vh,40px);display:grid;grid-template-rows:repeat(5,minmax(0,1fr))}
+#mega .srow{padding:0;min-height:0}#mega .srow:last-child{border-bottom:0}
+#mega .srow h3{font-size:clamp(24px,min(3.6vw,6vh),60px)}#mega .stags{margin-top:clamp(4px,.9vh,10px)}#mega .srow p{line-height:1.4;font-size:clamp(13px,1.9vh,15px)}
+#mega .srow .go{width:clamp(36px,5.6vh,48px);height:clamp(36px,5.6vh,48px)}
+@media (max-height:640px){#mega .top .lead,#mega .top .label{display:none}#mega .srow p{display:none}#mega .stags{margin-top:0}}
 .scrimm{position:fixed;inset:0;z-index:54;background:rgba(34,5,10,.5);opacity:0;visibility:hidden;transition:opacity .4s,visibility 0s .4s}html.mega .scrimm{opacity:1;visibility:visible;transition:opacity .4s}
 #peek{z-index:70}
 #menu .mfive .slist{margin:0}
