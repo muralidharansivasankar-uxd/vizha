@@ -1,8 +1,8 @@
 /* Website invite, step by step. Live preview on the right, one link at the end. */
 (function () {
   var $ = function (s) { return document.querySelector(s); }, q = new URLSearchParams(location.search), item = VZ.find('web', q.get('t')) || VZ.items.filter(function (i) { return i.k === 'web'; })[0];
-  if (q.has('owner')) VZ.store.set('owner', q.get('owner') !== '0'); var OWNER = VZ.store.get('owner') === true;
-  var STEPS = ['Names', 'Family', 'Events', 'Look', 'Share'], step = 0, W, G = [], opened = false, ready = false;
+  var OWNER = false; // true only in the Vizha team's own browser (team.html)
+  var STEPS = ['Names', 'Family', 'Events', 'Look', 'Order'], step = 0, W, opened = false, ready = false;
   var PALS = [{ n: 'Sandal', paper: '#FBF1DF', ink: '#4A1A14', accent: '#7E1420', gold: '#B9822B' }, { n: 'Rose', paper: '#FBE9E6', ink: '#5A2A33', accent: '#A02C50', gold: '#C28C48' }, { n: 'Leaf', paper: '#EFF2E0', ink: '#23402A', accent: '#2F5E38', gold: '#A98535' }, { n: 'Sky', paper: '#EAF1F5', ink: '#1D3A4A', accent: '#17587E', gold: '#B08A3E' }];
   var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
   function toast(t) { var e = $('#toast'); e.textContent = t; e.classList.add('on'); clearTimeout(toast.t); toast.t = setTimeout(function () { e.classList.remove('on'); }, 2600); }
@@ -21,7 +21,7 @@
   }
   function relang(lang) { var s = fresh(W.kind, lang); Object.keys(W.smp).forEach(function (k) { W[k] = s[k]; }); W.ev.forEach(function (e, i) { if (e.smp && s.ev[i]) W.ev[i] = s.ev[i]; else { [0, 1].forEach(function (j) { if (e.n === evName(W.kind, j)) e.n = evName(W.kind, lang === 'ta' ? 1 : 0); }); } }); W.lang = lang; }
   var sv; function save() { clearTimeout(sv); sv = setTimeout(function () { VZ.store.set('web', W); var f = {}; ['a', 'b', 'ha', 'hb', 'msg'].forEach(function (k) { if (!W.smp[k] && W[k]) f[k] = W[k]; }); var e = W.ev[0]; if (e && !e.smp) { f.date = e.d; f.time = e.t; f.venue = e.v; f.addr = e.ad; f.map = e.m; } if (Object.keys(f).length) VZ.store.set('details', { kind: W.kind, lang: W.lang, f: Object.assign((VZ.store.get('details') || {}).kind === W.kind ? VZ.store.get('details').f : {}, f) }); }, 300); }
-  function push(at, guest) { if (ready) $('#fr').contentWindow.postMessage({ vizha: clean(), open: opened, at: at, guest: guest || '' }, location.origin); }
+  function push(at, guest) { if (ready) $('#fr').contentWindow.postMessage({ vizha: clean(), open: opened, mark: !OWNER, at: at, guest: guest || '' }, location.origin); }
   function clean() { var w = JSON.parse(JSON.stringify(W)); delete w.smp; w.ev.forEach(function (e) { delete e.smp; }); if (!K().two) { w.b = ''; w.hb = ''; } return w; }
   addEventListener('message', function (e) { if (e.origin === location.origin && e.data && e.data.vizhaReady) { ready = true; if (W) push(); } });
   var AT = ['.cov', '.fam', '.evs', null, null];
@@ -34,16 +34,19 @@
     function () { var t = function (k, a, b) { return '<label class="tg"><span><b>' + a + '</b><span class="hint">' + b + '</span></span><input type="checkbox" role="switch" data-on="' + k + '"' + (W.on[k] ? ' checked' : '') + '></label>'; }; return '<h1>How should it look?</h1><p class="hint">Pick a colour and choose what guests see.</p><div class="pals">' + PALS.map(function (p, i) { return '<button class="pal" type="button" data-pal="' + i + '" aria-pressed="' + (p.n === W.pal.n) + '"><span>' + [p.paper, p.accent, p.gold].map(function (c) { return '<i style="background:' + c + '"></i>'; }).join('') + '</span><b>' + p.n + '</b></button>'; }).join('') + '</div>' + t('count', 'Countdown', 'Days, hours and minutes to the main event') + t('fam', 'Family names', 'Parents or hosts under your names') + t('petals', 'Falling petals', 'Soft petals over the page') + t('rsvp', 'RSVP on WhatsApp', 'Guests reply to your number in one tap') + (W.on.rsvp ? '<div class="f" style="margin-top:18px"><label class="fl" for="w-wa">WhatsApp number for replies <small>with country code</small></label><input id="w-wa" data-k="wa" type="tel" inputmode="tel" value="' + esc(W.wa) + '" placeholder="91 98765 43210"></div>' : ''); },
     function () {
       var N = { a: K().a[0], b: K().two ? K().b[0] : '', ha: 'family', hb: '' }, miss = Object.keys(N).filter(function (k) { return N[k] && W.smp[k]; }).map(function (k) { return N[k].toLowerCase(); }); if (W.ev.some(function (e) { return e.smp; })) miss.push('events');
-      return '<h1>Share it</h1><p class="hint">Try the link yourself first. It carries a small “Draft” label until you order.</p>' + (miss.length ? '<p class="chk"><b style="font-weight:500">Still showing sample words:</b> ' + miss.join(', ') + '. <button type="button" data-go="' + (W.smp.a || W.smp.b ? 0 : W.smp.ha ? 1 : 2) + '">Fill these in</button></p>' : '') + (W.on.rsvp && !W.wa ? '<p class="chk">RSVP stays hidden until you add a WhatsApp number. <button type="button" data-go="3">Add it</button></p>' : '') +
-        '<div class="box"><h2>Your website link</h2><div class="lk"><input class="inp" id="lnk" readonly aria-label="Your website link"><button class="hb" type="button" data-x="copy" style="height:50px">Copy</button></div><a class="hb" id="try" target="_blank" rel="noopener" href="#">Open the website</a></div>' +
-        '<div class="box"><h2>Greet each guest by name</h2><p class="hint">Add a name and that guest’s link opens with “Dear …”.</p><form class="lk" id="gf"><input class="inp" id="gn" aria-label="Guest name" placeholder="e.g. Ramesh uncle and family" autocomplete="off"><button class="hb fill" style="height:50px">Add</button></form><ul class="gl" id="gl"></ul></div>' +
-        '<a class="btn wide" id="ord" target="_blank" rel="noopener" href="#">Order on WhatsApp, ' + VZ.rs(VZ.price.web) + '</a><p class="hint" style="margin-top:12px">We check your details, share the payment details, and send the final link without the label.</p>' + (OWNER ? '<p class="hint" style="margin-top:12px"><b style="font-weight:500">Vizha team:</b> links on this page are final, with no draft label.</p>' : '');
+      var warn = (miss.length ? '<p class="chk"><b style="font-weight:500">Still showing sample words:</b> ' + miss.join(', ') + '. <button type="button" data-go="' + (W.smp.a || W.smp.b ? 0 : W.smp.ha ? 1 : 2) + '">Fill these in</button></p>' : '') + (W.on.rsvp && !W.wa ? '<p class="chk">RSVP stays hidden until you add a WhatsApp number. <button type="button" data-go="3">Add it</button></p>' : '');
+      if (OWNER) return '<h1>Final link</h1><p class="hint">You are in the Vizha team view. Send these only after the customer has paid.</p>' + warn +
+        '<div class="box"><h2>Website link</h2><p class="hint">Opens for every guest, with no preview marks.</p><div class="lk"><input class="inp" id="lnk" readonly aria-label="Final website link"><button class="hb" type="button" data-x="copy" style="height:50px">Copy</button></div><a class="hb" id="try" target="_blank" rel="noopener" href="#">Open the website</a></div>' +
+        '<div class="box"><h2>Guest name page</h2><p class="hint">Send this too. The family adds their guests’ names there and gets a “Dear …” link for each one.</p><div class="lk" style="margin:0"><input class="inp" id="glk" readonly aria-label="Guest name page link"><button class="hb" type="button" data-x="copyg" style="height:50px">Copy</button></div></div>';
+      return '<h1>Get your link</h1><p class="hint">Check everything in the preview once more. We send the working link after payment.</p>' + warn +
+        '<div class="box"><h2>' + item.t + ', ' + VZ.rs(VZ.price.web) + '</h2><ol class="ol"><li>Send us your website on WhatsApp.</li><li>We check it with you and share the payment details.</li><li>You get the final link, and a page to greet each guest by name.</li></ol></div>' +
+        '<a class="btn wide" id="ord" target="_blank" rel="noopener" href="#">Order on WhatsApp, ' + VZ.rs(VZ.price.web) + '</a>';
     }];
-  async function link(edit) { var w = clean(); if (!OWNER) w.dr = 1; if (edit) w.smp = W.smp; return new URL(edit ? 'website.html?t=' + item.s + '#' : 'invite.html#', location.href).href + await VZ.pack(w); }
+  async function link(edit) { var w = clean(); if (edit) { w.smp = W.smp; return new URL('website.html?t=' + item.s + '#', location.href).href + await VZ.pack(w); } return new URL('invite.html#', location.href).href + await VZ.sign(await VZ.pack(w)); }
   async function share() {
-    var u = await link(), ed = await link(1); if (step !== 4) return; $('#lnk').value = u; $('#try').href = u; var f = W.ev[0] || {};
-    $('#ord').href = VZ.wa('Hi Vizha! I want to order this website invite.\n\nDesign: ' + item.t + ' (' + VZ.fn[W.kind].n + ')\nPrice: ' + VZ.rs(VZ.price.web) + '\nName: ' + W.a + (K().two ? ' & ' + W.b : '') + '\nMain event: ' + [f.n, VZ.date(f.d), VZ.time(f.t)].filter(Boolean).join(', ') + '\n\nMy website: ' + ed);
-    $('#gl').innerHTML = G.map(function (g, i) { return '<li><span>' + esc(g) + '</span><button class="hb" type="button" data-gc="' + i + '">Copy link</button><button class="hb" type="button" data-gw="' + i + '">WhatsApp</button></li>'; }).join(''); share.u = u;
+    if (OWNER) { var u = await link(); if (step !== 4) return; $('#lnk').value = u; $('#try').href = u; $('#glk').value = u.replace('invite.html', 'guests.html'); return; }
+    var ed = await link(1); if (step !== 4) return; var f = W.ev[0] || {};
+    $('#ord').href = VZ.wa('Hi Vizha! I want to order this website invite.\n\nDesign: ' + item.t + ' (' + VZ.fn[W.kind].n + ')\nPrice: ' + VZ.rs(VZ.price.web) + '\nName: ' + W.a + (K().two ? ' & ' + W.b : '') + '\nMain event: ' + [f.n, VZ.date(f.d), VZ.time(f.t)].filter(Boolean).join(', ') + '\n\nFor the Vizha team: ' + ed);
   }
   function show(focus) {
     $('#steps').innerHTML = STEPS.map(function (s, i) { return '<li class="' + (i < step ? 'd' : i === step ? 'c' : '') + '"><button type="button" data-go="' + i + '"' + (i === step ? ' aria-current="step"' : '') + '>' + s + '</button></li>'; }).join('');
@@ -57,13 +60,20 @@
     if (d.pal) { W.pal = PALS[+d.pal]; show(); push(); return save(); }
     if (d.rm) { W.ev.splice(+d.rm, 1); show(); push('.evs'); return save(); }
     if ('addev' in d) { var l = W.ev[W.ev.length - 1] || {}; W.ev.push({ n: '', d: l.d || '', t: '', v: l.smp ? '' : l.v || '', ad: l.smp ? '' : l.ad || '', m: l.smp ? '' : l.m || '' }); show(); push(); var x = $('#e' + (W.ev.length - 1) + 'n'); x && x.focus(); return save(); }
-    if (d.x === 'copy') return copy(share.u);
-    if (d.gc) return copy(share.u + '&g=' + encodeURIComponent(G[d.gc]));
-    if (d.gw) return void window.open(VZ.wa((I() ? 'அன்புள்ள ' + G[d.gw] + ', எங்கள் விழாவிற்கு அன்புடன் அழைக்கிறோம்.' : 'Dear ' + G[d.gw] + ', you are invited to our ' + VZ.fn[W.kind].n.toLowerCase() + '.') + '\n' + share.u + '&g=' + encodeURIComponent(G[d.gw]), ''), '_blank', 'noopener');
-    if (b.id === 'pvb') { $('#ph').classList.add('on'); opened = true; push(AT[step]); } if (b.id === 'pvx') $('#ph').classList.remove('on');
+    if (d.x === 'copy') return copy($('#lnk').value); if (d.x === 'copyg') return copy($('#glk').value);
+    if (d.dv) { device(d.dv); return void setTimeout(function () { push(AT[step]); }, 550); }
+    if (b.id === 'pvb') { $('#ph').classList.add('on'); opened = true; fitDev(); push(AT[step]); } if (b.id === 'pvx') $('#ph').classList.remove('on');
   });
   async function copy(t) { try { await navigator.clipboard.writeText(t); toast('Link copied'); } catch (e) { prompt('Copy this link', t); } }
-  document.addEventListener('submit', function (e) { if (e.target.id !== 'gf') return; e.preventDefault(); var v = $('#gn').value.trim(); if (!v) return; G.push(v); VZ.store.set('guests', G); $('#gn').value = ''; share(); push('.cov', v); });
+  /* the same page at real phone, tablet and laptop widths, scaled to fit */
+  var dv = 'phone', DV = { phone: [390, 780, 358], tablet: [820, 1100, 560], laptop: [1280, 800, 720] };
+  function device(k) { dv = k; document.querySelector('.wz').dataset.dv = k; [].forEach.call(document.querySelectorAll('[data-dv]'), function (b) { if (b.tagName === 'BUTTON') b.setAttribute('aria-pressed', b.dataset.dv === k); }); fitDev(); }
+  function fitDev() {
+    var D = DV[dv], box = $('#dev'), fr = $('#fr'), small = innerWidth <= 960, maxW = small ? innerWidth - 32 : $('#ph').clientWidth, maxH = innerHeight - (small ? 150 : 205), pad = dv === 'phone' ? 22 : 20, z = Math.min((Math.min(maxW, D[2] + pad) - pad) / D[0], (maxH - pad) / (dv === 'phone' ? 560 : D[1])), h = Math.min(D[1], (maxH - pad) / z);
+    box.style.width = D[0] * z + pad + 'px'; box.style.height = h * z + pad + 'px'; box.className = 'dev ' + dv; fr.style.width = D[0] + 'px'; fr.style.height = h + 'px'; fr.style.transform = 'scale(' + z + ')';
+  }
+  addEventListener('resize', fitDev);
+  new ResizeObserver(function () { if (innerWidth > 960) fitDev(); }).observe($('#ph'));
   document.addEventListener('input', function (ev) {
     var t = ev.target, d = t.dataset; if (d.k) { W[d.k] = t.value; delete W.smp[d.k]; } else if (d.e) { var e = W.ev[+d.e]; if (e.smp) { delete e.smp; if (d.p !== 'v') { e.v = ''; } if (d.p !== 'ad') e.ad = ''; } e[d.p] = t.value; } else return; push(); save();
   });
@@ -71,7 +81,7 @@
   (async function () {
     var h = location.hash.slice(1); if (h) { try { W = await VZ.unpack(h); W.smp = W.smp || {}; delete W.dr; history.replaceState(null, '', location.pathname + location.search); } catch (e) { toast('That link looks incomplete, so this is a fresh start'); } }
     if (!W) { W = VZ.store.get('web'); var fn = q.get('fn'); if (!W || !W.ev || (fn && W.kind !== fn && VZ.fn[fn])) { var my = VZ.store.get('details') || {}; W = start(VZ.fn[fn] ? fn : 'wedding', my.lang || 'en'); } }
-    G = VZ.store.get('guests') || []; show(); push();
+    OWNER = await VZ.isTeam(); VZ.guard($('#ph')); if (OWNER && h) step = 4; show(); push(); device(dv);
   })();
   addEventListener('hashchange', function () { if (location.hash.length > 1) location.reload(); });
   window.VZW = { link: link };

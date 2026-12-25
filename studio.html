@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Edit your invite | Vizha</title>
-<meta name="description" content="Change the names, words, colours and artwork of a Vizha digital invite, then share it on WhatsApp.">
+<meta name="description" content="Change the names, words, colours and artwork of a Vizha digital invite, then order it on WhatsApp.">
 <link rel="stylesheet" href="assets/shop/base.css">
 <link rel="stylesheet" href="assets/shop/studio.css">
 </head>
@@ -12,7 +12,7 @@
 <header class="top">
   <a class="wm" href="index.html#work" aria-label="Vizha, back to designs">VIZHA</a>
   <span class="nm" id="nm"></span>
-  <div class="acts"><button class="hb fill" id="finish" type="button">Finish and share</button></div>
+  <div class="acts"><button class="hb fill" id="finish" type="button">Finish and order</button></div>
 </header>
 <main class="work">
   <section class="panel" aria-label="Edit">
@@ -20,13 +20,15 @@
     <div class="pane" id="pane" role="tabpanel" tabindex="-1"></div>
   </section>
   <section class="stage" aria-label="Your invite">
+    <div class="sizes" id="sizes" role="group" aria-label="Invite size"></div>
     <div class="view" id="view"><div id="pg"><canvas id="cv"></canvas><div id="sel" hidden><button class="dl" type="button" aria-label="Delete this piece"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 4l8 8M12 4l-8 8"/></svg></button><button class="rs" type="button" aria-label="Drag to resize"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 4l8 8M12 7v5H7M4 9V4h5"/></svg></button></div></div></div>
     <div class="bar" id="bar"></div>
   </section>
 </main>
-<dialog id="fin" aria-label="Finish and share"></dialog>
+<dialog id="fin" aria-label="Finish and order"></dialog>
 <div class="toast" id="toast" role="status"></div>
 <script src="assets/shop/catalog.js"></script>
+<script src="assets/shop/guard.js"></script>
 <script src="assets/shop/qrcode.js"></script>
 <script src="assets/shop/draw.js"></script>
 <script src="assets/shop/templates.js"></script>

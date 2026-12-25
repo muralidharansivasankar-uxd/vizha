@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Vizha team</title>
+<link rel="stylesheet" href="assets/shop/base.css">
+<link rel="stylesheet" href="assets/shop/website.css">
+</head>
+<body>
+<header class="top"><a class="wm" href="index.html" aria-label="Vizha home">VIZHA</a></header>
+<main class="wz one"><section><div id="form"></div></section></main>
+<div class="toast" id="toast" role="status"></div>
+<script src="assets/shop/catalog.js"></script>
+<script src="assets/shop/guard.js"></script>
+<script>
+/* Team key: made in this browser, kept in this browser. Only the public code goes on the site. */
+(function () {
+  var $ = function (s) { return document.querySelector(s); };
+  function toast(t) { var e = $('#toast'); e.textContent = t; e.classList.add('on'); clearTimeout(toast.t); toast.t = setTimeout(function () { e.classList.remove('on'); }, 2600); }
+  async function draw() {
+    var k = VZ.store.get('teamkey'), ok = await VZ.isTeam(), code = k ? VZ.codeOf(k) : '';
+    $('#form').innerHTML = '<h1>' + (ok ? 'This browser is ready' : k ? 'One step left' : 'Set up your team key') + '</h1>' +
+      (ok ? '<p class="hint">Open a customer’s link from WhatsApp in this browser. Digital invites get clean PNG and PDF downloads, and website invites get the final link.</p>' : k ? '<p class="hint">Add this team code to the site (teamKey in assets/shop/catalog.js). Final links and clean downloads start working after that.</p>' : '<p class="hint">The key lets only you make final website links and clean downloads. Customers can never do this, even if they copy the address.</p><button class="btn" type="button" data-x="make">Create my key</button>') +
+      (k ? '<div class="box" style="margin-top:20px"><h2>Team code</h2><p class="hint">This part is safe to share.</p><div class="lk" style="margin:0"><input class="inp" readonly id="code" aria-label="Team code"><button class="hb" type="button" data-x="copy" style="height:50px">Copy</button></div></div><div class="box"><h2>Key file</h2><p class="hint">Keep a copy somewhere private. You need it for another phone or computer, or if this browser is cleared. Anyone with this file can make final links.</p><button class="hb" type="button" data-x="save">Download key file</button></div>' : '') +
+      (ok ? '' : '<div class="box" style="margin-top:20px"><h2>Already have a key file?</h2><p class="hint">Open it here to use this browser too.</p><label class="hb" style="cursor:pointer">Choose key file<input type="file" id="kf" accept=".json" class="vh"></label></div>');
+    if (k) $('#code').value = code;
+  }
+  document.addEventListener('click', async function (e) {
+    var b = e.target.closest('[data-x]'); if (!b) return; var x = b.dataset.x, k = VZ.store.get('teamkey');
+    if (x === 'make') { var n = await VZ.makeKey(); if (!VZ.store.set('teamkey', n.key)) return toast('This browser is not letting the site save. Turn off private browsing and try again.'); draw(); }
+    if (x === 'copy') { try { await navigator.clipboard.writeText(VZ.codeOf(k)); toast('Team code copied'); } catch (_) { $('#code').select(); } }
+    if (x === 'save') { var a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(k)], { type: 'application/json' })); a.download = 'vizha-team-key.json'; a.click(); }
+  });
+  document.addEventListener('change', async function (e) { if (e.target.id !== 'kf' || !e.target.files[0]) return; try { var k = JSON.parse(await e.target.files[0].text()); if (!k.d || !VZ.codeOf(k)) throw 0; VZ.store.set('teamkey', k); draw(); toast('Key added'); } catch (_) { toast('That is not a Vizha key file'); } });
+  draw();
+})();
+</script>
+</body>
+</html>

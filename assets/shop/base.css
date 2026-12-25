@@ -48,3 +48,5 @@ h1,h2.t{font-family:var(--head);font-weight:400;line-height:1.04;text-wrap:balan
 .hint{font-size:14px;color:var(--ink-2);line-height:1.5}
 .toast{position:fixed;left:50%;bottom:28px;z-index:99;transform:translate(-50%,30px);background:var(--ink);color:var(--cream);padding:12px 20px;border-radius:999px;font-size:14px;opacity:0;pointer-events:none;transition:all .35s var(--ease);max-width:88vw;text-align:center}.toast.on{opacity:1;transform:translate(-50%,0)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+.f select{-webkit-appearance:none;appearance:none;padding-right:42px;background:#FFFBF4 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%2333090F' stroke-width='1.5'%3E%3Cpath d='M1 1.500l5 5 5-5'/%3E%3C/svg%3E") no-repeat right 16px center}
+.f input[type=date],.f input[type=time]{-webkit-appearance:none;appearance:none}

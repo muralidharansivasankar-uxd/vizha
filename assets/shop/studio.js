@@ -3,14 +3,14 @@
   var $ = function (s, r) { return (r || document).querySelector(s); }, $$ = function (s, r) { return [].slice.call((r || document).querySelectorAll(s)); };
   var q = new URLSearchParams(location.search), D = VZD, slug = q.get('t'), item = VZ.find('digital', slug) || VZ.items.filter(function (i) { return i.k === 'digital'; })[0];
   slug = item.s;
-  if (q.has('owner')) VZ.store.set('owner', q.get('owner') !== '0');
-  var OWNER = VZ.store.get('owner') === true;
+  var OWNER = false; // becomes true only in the Vizha team's own browser (team.html)
   var doc, page = 0, sel = null, tab = 'details', artMode = 'swap', boxes = {}, undo = [], redo = [], scale = .3, dpr = Math.min(window.devicePixelRatio || 1, 2);
   var cv = $('#cv'), ctx = cv.getContext('2d'), pg = $('#pg'), view = $('#view'), selB = $('#sel'), pane = $('#pane');
   var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
   var copy = function (o) { if (Array.isArray(o)) return o.map(copy); if (o && typeof o === 'object') { var r = {}; for (var k in o) r[k] = copy(o[k]); return r; } return o; };
   function toast(t) { var e = $('#toast'); e.textContent = t; e.classList.add('on'); clearTimeout(toast.t); toast.t = setTimeout(function () { e.classList.remove('on'); }, 2600); }
   var ta = function () { return doc.lang === 'ta'; }, K = function () { return VZT.kind[doc.kind]; }, L = function (p) { return p[ta() ? 1 : 0]; };
+  var geo = function (e) { return D.geo(doc, page, e); }, own = function (e) { return D.own(doc, page, e); }, Z = function () { return D.dim(doc); };
   var els = function () { return doc.pages[page].els; }, cur = function () { return els().filter(function (e) { return e.id === sel; })[0]; };
   var nid = function () { return 'u' + Date.now().toString(36) + Math.floor(Math.random() * 36).toString(36); };
 
@@ -22,13 +22,13 @@
   }
   function fresh2(d, lang) { d.lang = lang; var s = VZT.sample(d.kind, lang); Object.keys(d.smp).forEach(function (k) { d.f[k] = s[k]; }); return d; }
   function slim(d) { // only what differs from the template, so the link stays short
-    var b = VZT.make(d.t, d.kind, d.lang), o = { t: d.t, kind: d.kind, lang: d.lang, f: d.f, smp: d.smp, pal: d.pal, p: [] };
+    var b = VZT.make(d.t, d.kind, d.lang), o = { t: d.t, kind: d.kind, lang: d.lang, f: d.f, smp: d.smp, pal: d.pal, size: d.size, alt: d.alt, p: [] };
     d.pages.forEach(function (P, i) { var m = {}; b.pages[i].els.forEach(function (e) { m[e.id] = JSON.stringify(e); });
       o.p.push({ bg: P.bg, e: P.els.filter(function (e) { return e.k !== 'photo'; }).map(function (e) { return m[e.id] === JSON.stringify(e) ? e.id : e; }) }); });
     return o;
   }
   function fat(o) {
-    var b = VZT.make(o.t, o.kind, o.lang); b.f = o.f; b.pal = o.pal; b.smp = o.smp || {};
+    var b = VZT.make(o.t, o.kind, o.lang); b.f = o.f; b.pal = o.pal; b.smp = o.smp || {}; if (o.size) b.size = o.size; if (o.alt) b.alt = o.alt;
     b.pages = o.p.map(function (P, i) { var m = {}; b.pages[i].els.forEach(function (e) { m[e.id] = e; }); return { bg: P.bg, els: P.e.map(function (e) { return typeof e === 'string' ? m[e] : e; }).filter(Boolean) }; });
     return b;
   }
@@ -36,8 +36,10 @@
     var h = location.hash.slice(1);
     if (h.indexOf('d=') === 0) { try { doc = fat(await VZ.unpack(h.slice(2))); slug = doc.t; item = VZ.find('digital', slug); history.replaceState(null, '', location.pathname + '?t=' + slug); } catch (e) { toast('That link looks incomplete, so here is the original design'); } }
     if (!doc) { var dr = VZ.store.get('draft:' + slug); if (dr && dr.v === 1) doc = dr; }
+    OWNER = await VZ.isTeam();
     if (!doc) doc = fresh(slug, q.get('fn') && item.fn.indexOf(q.get('fn')) >= 0 ? q.get('fn') : null, q.get('lang'));
-    $('#nm').textContent = item.t; tabsUI(); barUI(); layout(); paneUI(); draw();
+    if (D.sizes[q.get('size')]) doc.size = q.get('size');
+    $('#nm').textContent = item.t; tabsUI(); barUI(); sizeUI(); layout(); paneUI(); draw(); VZ.guard(view);
     await D.loadFonts(); draw(); doc.pages.forEach(function (p) { D.need(p).then(draw); });
   }
   /* ---------- history + saving ---------- */
@@ -45,7 +47,7 @@
   function mark() { if (!before) before = copy(doc); }
   function done() { if (before) { undo.push(before); if (undo.length > 60) undo.shift(); redo = []; before = null; } save(); barUI(); }
   function act(fn) { mark(); fn(); done(); draw(); }
-  function step(a, b) { if (!a.length) return; b.push(copy(doc)); doc = a.pop(); if (page >= doc.pages.length) page = 0; if (!cur()) sel = null; save(); barUI(); paneUI(); draw(); }
+  function step(a, b) { if (!a.length) return; b.push(copy(doc)); doc = a.pop(); if (page >= doc.pages.length) page = 0; if (!cur()) sel = null; save(); barUI(); sizeUI(); layout(); paneUI(); draw(); }
   var st; function save() { clearTimeout(st); st = setTimeout(flush, 350); }
   function flush() {
     clearTimeout(st);
@@ -57,15 +59,16 @@
   /* ---------- canvas ---------- */
   function layout() {
     var cs = getComputedStyle(view), w = view.clientWidth - parseFloat(cs.paddingLeft) * 2, h = view.clientHeight - parseFloat(cs.paddingTop) * 2;
-    scale = Math.max(.08, Math.min(w / D.W, h / D.H)); var W = Math.round(D.W * scale), H = Math.round(D.H * scale);
-    pg.style.width = W + 'px'; pg.style.height = H + 'px'; cv.width = W * dpr; cv.height = H * dpr;
+    var z = Z(); scale = Math.max(.08, Math.min(w / z.W, h / z.H)); var W = Math.round(z.W * scale), H = Math.round(z.H * scale);
+    pg.style.width = W + 'px'; pg.style.height = H + 'px'; cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
   }
   var raf; function draw() { cancelAnimationFrame(raf); raf = requestAnimationFrame(paint); }
   function paint() {
-    ctx.setTransform(cv.width / D.W, 0, 0, cv.width / D.W, 0, 0); ctx.imageSmoothingQuality = 'high';
-    boxes = D.paint(ctx, doc, page); var e = cur(), b = e && boxes[e.id]; selB.hidden = !b;
-    if (b) { var w = e.k === 'text' ? Math.max(b.tw + 40, 90) : b.w, h = e.k === 'text' ? Math.max(b.th + 20, 50) : b.h; selB.style.width = w * scale + 'px'; selB.style.height = h * scale + 'px'; selB.style.left = (e.x - w / 2) * scale + 'px'; selB.style.top = (e.y - h / 2) * scale + 'px'; selB.style.transform = e.r ? 'rotate(' + e.r + 'deg)' : ''; }
+    ctx.setTransform(cv.width / Z().W, 0, 0, cv.width / Z().W, 0, 0); ctx.imageSmoothingQuality = 'high';
+    boxes = D.paint(ctx, doc, page, { mark: !OWNER }); var e = cur(), b = e && boxes[e.id]; selB.hidden = !b;
+    if (b) { var w = e.k === 'text' ? Math.max(b.tw + 40, 90) : b.w, h = e.k === 'text' ? Math.max(b.th + 20, 50) : b.h, x = tcx(e, b); selB.style.width = w * scale + 'px'; selB.style.height = h * scale + 'px'; selB.style.left = (x - w / 2) * scale + 'px'; selB.style.top = (b.y - h / 2) * scale + 'px'; selB.style.transform = b.r ? 'rotate(' + b.r + 'deg)' : ''; }
   }
+  function tcx(e, b) { return e.k !== 'text' || b.al === 'center' ? b.x : b.al === 'left' ? b.x - b.w / 2 + b.tw / 2 : b.x + b.w / 2 - b.tw / 2; } // middle of the words themselves
   new ResizeObserver(function () { if (doc) { layout(); draw(); } }).observe(view);
 
   /* what is under the finger: transparent parts of artwork don't count */
@@ -81,28 +84,35 @@
     var A = els(), best = null;
     for (var pass = 0; pass < 2 && !best; pass++) for (var i = A.length - 1; i >= 0; i--) { // words first, then artwork
       var e = A[i], b = boxes[e.id]; if (!b || (pass === 0) !== (e.k === 'text')) continue;
-      var r = -(e.r || 0) * Math.PI / 180, dx = x - e.x, dy = y - e.y, lx = dx * Math.cos(r) - dy * Math.sin(r), ly = dx * Math.sin(r) + dy * Math.cos(r), w = e.k === 'text' ? b.tw + 50 : b.w, h = e.k === 'text' ? b.th + 24 : b.h;
+      var r = -b.r * Math.PI / 180, dx = x - tcx(e, b), dy = y - b.y, lx = dx * Math.cos(r) - dy * Math.sin(r), ly = dx * Math.sin(r) + dy * Math.cos(r), w = e.k === 'text' ? b.tw + 50 : b.w, h = e.k === 'text' ? b.th + 24 : b.h;
       if (Math.abs(lx) < w / 2 && Math.abs(ly) < h / 2 && solid(e, lx, ly, b)) { best = e; break; }
     }
     return best;
   }
   function pt(ev) { var r = cv.getBoundingClientRect(); return [(ev.clientX - r.left) / scale, (ev.clientY - r.top) / scale]; }
-  var drag = null;
+  var drag = null, touchCanvas = false;
+  document.addEventListener('pointerdown', function (ev) { touchCanvas = !!ev.target.closest('#view'); }, true);
   view.addEventListener('pointerdown', function (ev) {
-    if (ev.target.closest('.dl')) return; var p = pt(ev), rs = ev.target.closest('.rs'), e = rs ? cur() : hit(p[0], p[1]);
-    if (!rs) { var was = sel; sel = e ? e.id : null; if (sel !== was) { if (e) { tab = e.k === 'text' ? 'words' : e.k === 'photo' ? 'photo' : 'art'; artMode = 'swap'; } tabsUI(); paneUI(); draw(); } }
-    if (!e) return; ev.preventDefault(); drag = { m: rs ? 'size' : 'move', p: p, x: e.x, y: e.y, w: e.w, h: e.h, s: e.s, d: Math.hypot(p[0] - e.x, p[1] - e.y), go: false }; view.setPointerCapture(ev.pointerId);
+    if (ev.button || ev.target.closest('.dl')) return; var p = pt(ev), rs = ev.target.closest('.rs'), e = rs ? cur() : hit(p[0], p[1]), was = sel;
+    if (!rs) { sel = e ? e.id : null; if (sel !== was) { if (e) { tab = e.k === 'text' ? 'words' : e.k === 'photo' ? 'photo' : 'art'; artMode = 'swap'; } tabsUI(); paneUI(); draw(); } }
+    if (!e) return; ev.preventDefault(); if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
+    var g = geo(e); drag = { id: e.id, m: rs ? 'size' : 'move', p: p, x: g.x, y: g.y, w: g.w, h: g.h, s: g.s, d: Math.hypot(p[0] - g.x, p[1] - g.y), need: rs ? 3 : was === sel ? 6 : 14, go: false }; view.setPointerCapture(ev.pointerId);
   });
   view.addEventListener('pointermove', function (ev) {
+    if (drag && ev.pointerType === 'mouse' && !ev.buttons) return up(); // the button was let go somewhere else
     if (!drag) { view.style.cursor = ev.target.closest('.rs') ? '' : hit.apply(0, pt(ev)) ? 'move' : ''; return; }
-    var p = pt(ev), e = cur(); if (!e) return; var dx = p[0] - drag.p[0], dy = p[1] - drag.p[1];
-    if (!drag.go) { if (Math.hypot(dx, dy) * scale < 4) return; drag.go = true; mark(); }
-    if (drag.m === 'move') { var x = drag.x + dx, y = drag.y + dy, sx = Math.abs(x - 540) < 14; e.x = Math.round(Math.max(-60, Math.min(1140, sx ? 540 : x))); e.y = Math.round(Math.max(-60, Math.min(1980, y))); guide(sx); }
-    else { var k = Math.max(.15, Math.min(6, Math.hypot(p[0] - drag.x, p[1] - drag.y) / Math.max(20, drag.d))); if (e.k === 'text') { e.s = Math.round(Math.max(18, Math.min(420, drag.s * k))); e.h = Math.max(drag.h, drag.h * k); e.w = Math.min(1040, Math.max(drag.w, drag.w * Math.min(k, 1.6))); } else { e.w = Math.round(Math.max(50, Math.min(1500, drag.w * k))); if (e.h) e.h = Math.round(drag.h * k); } }
+    var p = pt(ev), e = cur(); if (!e || e.id !== drag.id) { drag = null; return; } var dx = p[0] - drag.p[0], dy = p[1] - drag.p[1];
+    if (!drag.go) { if (Math.hypot(dx, dy) * scale < drag.need) return; drag.go = true; mark(); }
+    var g = own(e), z = Z();
+    if (drag.m === 'move') { var x = drag.x + dx, y = drag.y + dy, mid = Math.abs(x - z.W / 2) < 26, same = !mid && Math.abs(x - drag.x) < 14; keep(e, g, mid ? z.W / 2 : same ? drag.x : x, y); guide(mid); }
+    else { var k = Math.max(.15, Math.min(6, Math.hypot(p[0] - drag.x, p[1] - drag.y) / Math.max(20, drag.d))); if (e.k === 'text') resizeText(e, g, drag, k); else { g.w = Math.round(Math.max(50, Math.min(z.W * 1.4, drag.w * k))); if (g.h) g.h = Math.round(drag.h * k); } }
     draw();
   });
+  /* words always stay on the page; artwork may hang off the edge a little */
+  function keep(e, g, x, y) { var z = Z(), b = boxes[e.id] || { tw: 0, th: 0, w: 0, h: 0 }, hw = e.k === 'text' ? Math.min(b.tw / 2 + 10, z.W / 2) : -60, hh = e.k === 'text' ? Math.min(b.th / 2 + 6, z.H / 2) : -60; g.x = Math.round(Math.max(hw, Math.min(z.W - hw, x))); g.y = Math.round(Math.max(hh, Math.min(z.H - hh, y))); }
+  function resizeText(e, g, o, k) { var z = Z(); g.s = Math.round(Math.max(14, Math.min(420, o.s * k))); g.h = Math.min(z.H * .8, o.h * k); g.w = Math.min(z.W * .96, Math.max(o.w, o.w * k)); }
   function up() { if (!drag) return; guide(false); var g = drag.go; drag = null; if (g) { done(); if (tab === 'words' || tab === 'art') paneUI(true); } }
-  view.addEventListener('pointerup', up); view.addEventListener('pointercancel', up);
+  view.addEventListener('pointerup', up); view.addEventListener('pointercancel', up); view.addEventListener('lostpointercapture', up);
   function guide(on) { var g = $('.gl', pg); if (on && !g) { g = document.createElement('div'); g.className = 'gl v'; pg.appendChild(g); } else if (!on && g) g.remove(); }
   $('.dl', selB).addEventListener('click', del);
   view.addEventListener('dblclick', function () { var t = $('#txt'); if (t) { t.focus(); t.select(); } });
@@ -110,10 +120,10 @@
   addEventListener('keydown', function (ev) {
     var typing = /INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName), z = (ev.ctrlKey || ev.metaKey) && ev.key.toLowerCase() === 'z';
     if (z && !typing) { ev.preventDefault(); ev.shiftKey ? step(redo, undo) : step(undo, redo); return; }
-    var e = cur(); if (!e || typing || $('#fin').open) return;
+    var e = cur(); if (!e || typing || !touchCanvas || $('#fin').open) return;
     if (ev.key === 'Delete' || ev.key === 'Backspace') { ev.preventDefault(); del(); }
     if (ev.key === 'Escape') { sel = null; paneUI(); draw(); }
-    var m = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[ev.key]; if (m) { ev.preventDefault(); var n = ev.shiftKey ? 20 : 4; act(function () { e.x += m[0] * n; e.y += m[1] * n; }); }
+    var m = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[ev.key]; if (m) { ev.preventDefault(); var n = ev.shiftKey ? 20 : 4; act(function () { var g = own(e); keep(e, g, g.x + m[0] * n, g.y + m[1] * n); }); }
   });
 
   /* ---------- bars ---------- */
@@ -126,6 +136,10 @@
       doc.pages.map(function (p, i) { return '<button class="hb' + (i === page ? ' on' : '') + '" type="button" data-b="p' + i + '">' + ['Cover', 'Details'][i] + '</button>'; }).join('');
   }
   $('#bar').addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b) return; var a = b.dataset.b; if (a === 'undo') step(undo, redo); else if (a === 'redo') step(redo, undo); else { page = +a.slice(1); sel = null; barUI(); paneUI(); draw(); } });
+
+  var ICON = { story: [9, 15], post: [11, 14], square: [13, 13], wide: [17, 10] };
+  function sizeUI() { $('#sizes').innerHTML = Object.keys(D.sizes).map(function (k) { var z = D.sizes[k], c = ICON[k], on = (doc.size || 'story') === k; return '<button type="button" data-z="' + k + '" aria-pressed="' + on + '" title="' + z.d + '"><svg width="20" height="18" viewBox="0 0 20 18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="' + (20 - c[0]) / 2 + '" y="' + (18 - c[1]) / 2 + '" width="' + c[0] + '" height="' + c[1] + '" rx="1.5"/></svg>' + z.n + '</button>'; }).join(''); }
+  $('#sizes').addEventListener('click', function (ev) { var b = ev.target.closest('[data-z]'); if (!b || b.dataset.z === (doc.size || 'story')) return; act(function () { doc.size = b.dataset.z; }); sel = null; sizeUI(); layout(); paneUI(); draw(); });
 
   /* ---------- panels ---------- */
   function fld(k, label, type, extra) {
@@ -142,7 +156,8 @@
         fld('a', k.a[0]) + fld('ha', k.two ? k.a[0] + '’s family' : 'Hosts', 'area') + (k.two ? fld('b', k.b[0]) + fld('hb', k.b[0] + '’s family', 'area') : '') +
         '<div class="two">' + fld('date', 'Date', 'date') + fld('time', 'Time', 'time') + '</div>' + fld('venue', 'Venue') + fld('addr', 'Area and city') +
         fld('map', 'Google Maps link <small>adds a QR code</small>', 'url', 'Paste the link from Google Maps') + fld('msg', 'Invitation message', 'area') +
-        (others.length ? '<h3>Same details, another design</h3><div class="others">' + others.map(function (i) { return '<a href="#" data-sw="' + i.s + '"><img src="' + thumb(i.s) + '" alt="" loading="lazy"><b>' + i.t + '</b></a>'; }).join('') + '</div>' : '');
+        (others.length ? '<h3>Same details, another design</h3><div class="others">' + others.map(function (i) { return '<a href="#" data-sw="' + i.s + '"><img src="' + thumb(i.s) + '" alt="" loading="lazy"><b>' + i.t + '</b></a>'; }).join('') + '</div>' : '') +
+        '<h3>Made a mess?</h3><div class="acts4" style="margin-top:0"><button class="hb" type="button" data-reset>Reset the design</button></div><p class="hint" style="margin-top:10px">Your details stay. Artwork, places and colours go back to the original.</p>';
     },
     words: function () {
       var e = cur(); if (!e || e.k !== 'text') return '<h2>Words</h2><p class="hint">Tap any words on the invite to change the text, letter style, size or colour. Drag to move them.</p>' +
@@ -151,8 +166,8 @@
       if (isTa && !D.font(e.f).ta) av = e.f === 'sans' ? 'catamaran' : 'arima';
       return '<h2>Change these words</h2><p class="hint">' + (fk ? 'This comes from your details, so it changes everywhere it appears.' : 'Only this line changes.') + '</p><div class="f"><label class="vh" for="txt">Words</label>' + (fk === 'date' || fk === 'time' ? '<input id="txt" type="' + fk + '" value="' + doc.f[fk] + '">' : '<textarea id="txt" rows="2">' + esc(fk ? doc.f[fk] : s) + '</textarea>') + '</div>' +
         '<h3>Letter style</h3><div class="fonts">' + F.map(function (f) { return '<button type="button" data-font="' + f.id + '" aria-pressed="' + (f.id === av) + '" style=\'font-family:' + f.css + '\'>' + (isTa ? f.n : (s.split(/\s/)[0] || f.n).slice(0, 10)) + '</button>'; }).join('') + '</div>' +
-        '<h3><label for="size">Size</label></h3><input id="size" type="range" min="22" max="260" value="' + e.s + '">' + colourRow(e.c) +
-        '<div class="acts4"><button class="hb' + (e.b ? ' on' : '') + '" type="button" data-a="bold">Bold</button><button class="hb" type="button" data-a="dup">Copy line</button><button class="hb" type="button" data-a="centre">Centre</button><button class="hb" type="button" data-a="del">Delete</button></div>';
+        '<h3><label for="size">Size</label></h3><input id="size" type="range" min="16" max="260" value="' + Math.round(geo(e).s) + '"><h3>Place</h3><div class="seg al" role="group" aria-label="Place on the page">' + [['left', 'Left', 'M2 3h12M2 7h7M2 11h10'], ['center', 'Centre', 'M2 3h12M4.500 7h7M3 11h10'], ['right', 'Right', 'M2 3h12M7 7h7M4 11h10']].map(function (a) { return '<button type="button" data-al="' + a[0] + '" aria-pressed="' + (where(e) === a[0]) + '"><svg width="16" height="14" viewBox="0 0 16 14" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="' + a[2] + '"/></svg>' + a[1] + '</button>'; }).join('') + '</div>' + colourRow(e.c) +
+        '<div class="acts4"><button class="hb" type="button" data-a="back0">Put back</button><button class="hb' + (e.b ? ' on' : '') + '" type="button" data-a="bold">Bold</button><button class="hb" type="button" data-a="dup">Copy line</button><button class="hb" type="button" data-a="del">Delete</button></div>';
     },
     colours: function () {
       return '<h2>Colours</h2><p class="hint">One tap changes the whole invite.</p><div class="pals">' + VZT.list[doc.t].pals.map(function (p, i) { return '<button class="pal" type="button" data-pal="' + i + '" aria-pressed="' + (p.n === doc.pal.n) + '"><span>' + [p.paper, p.accent, p.gold, p.ink].map(function (c) { return '<i style="background:' + c + '"></i>'; }).join('') + '</span><b>' + p.n + '</b></button>'; }).join('') + '</div>' +
@@ -160,17 +175,17 @@
     },
     art: function () {
       var e = cur(), on = e && (e.k === 'art' || e.k === 'vec'), qr = e && e.k === 'qr', h;
-      if (on) h = '<h2>' + ((D.art[e.a] || D.vec[e.a] || {}).n || 'Artwork') + '</h2><p class="hint">Drag it on the invite, or change it here.</p><h3 style="margin-top:0"><label for="aw">Size</label></h3><input id="aw" type="range" min="60" max="1300" value="' + e.w + '"><h3><label for="ar">Turn</label></h3><input id="ar" type="range" min="-180" max="180" value="' + (e.r || 0) + '">' + (e.k === 'vec' ? colourRow(e.c) : '') +
-        '<div class="acts4"><button class="hb" type="button" data-a="flip">Flip</button><button class="hb" type="button" data-a="dup">Copy</button><button class="hb" type="button" data-a="front">Bring to front</button><button class="hb" type="button" data-a="back">Send behind</button><button class="hb" type="button" data-a="del">Delete</button></div>' +
+      if (on) h = '<h2>' + ((D.art[e.a] || D.vec[e.a] || {}).n || 'Artwork') + '</h2><p class="hint">Drag it on the invite, or change it here.</p><h3 style="margin-top:0"><label for="aw">Size</label></h3><input id="aw" type="range" min="60" max="1300" value="' + Math.round(geo(e).w) + '"><h3><label for="ar">Turn</label></h3><input id="ar" type="range" min="-180" max="180" value="' + (geo(e).r || 0) + '">' + (e.k === 'vec' ? colourRow(e.c) : '') +
+        '<div class="acts4"><button class="hb" type="button" data-a="back0">Put back</button><button class="hb" type="button" data-a="flip">Flip</button><button class="hb" type="button" data-a="dup">Copy</button><button class="hb" type="button" data-a="front">Bring to front</button><button class="hb" type="button" data-a="back">Send behind</button><button class="hb" type="button" data-a="del">Delete</button></div>' +
         '<div class="seg" role="group" aria-label="Artwork" style="margin:24px 0 0"><button type="button" data-m="swap" aria-pressed="' + (artMode === 'swap') + '">Swap it</button><button type="button" data-m="add" aria-pressed="' + (artMode === 'add') + '">Add another</button></div>';
-      else if (qr) h = '<h2>Map QR code</h2><p class="hint">Guests scan this to open the venue in Google Maps. Change the link in Details.</p><input id="aw" aria-label="Size" type="range" min="110" max="420" value="' + e.w + '"><div class="acts4"><button class="hb" type="button" data-a="del">Delete</button></div>';
+      else if (qr) h = '<h2>Map QR code</h2><p class="hint">Guests scan this to open the venue in Google Maps. Change the link in Details.</p><input id="aw" aria-label="Size" type="range" min="110" max="420" value="' + Math.round(geo(e).w) + '"><div class="acts4"><button class="hb" type="button" data-a="del">Delete</button></div>';
       else h = '<h2>Artwork</h2><p class="hint">Tap a lamp, flower or garland on the invite to move, swap or remove it. Or add a new piece from here.</p>';
       return h + D.artGroups.map(function (g) { return '<h3>' + g[0] + '</h3><div class="lib">' + g[1].map(function (a) { var v = a.slice(0, 2) === 'v:', n = v ? a.slice(2) : a, t = (v ? D.vec : D.art)[n].n; return '<button type="button" data-art="' + a + '" title="' + t + '" aria-label="' + t + '">' + (v ? '<canvas data-v="' + n + '" width="140" height="140"></canvas>' : '<img src="' + D.src(n) + '" alt="" loading="lazy">') + '</button>'; }).join('') + '</div>'; }).join('');
     },
     photo: function () {
       var e = cur(), on = e && e.k === 'photo';
       return '<h2>Photo</h2><p class="hint">Add a photo of the couple, the child or the family.</p><label class="up"><input type="file" id="ph" accept="image/*" class="vh"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 16V4M7 9l5-5 5 5M4 20h16"/></svg>' + (on ? 'Choose a different photo' : 'Choose a photo') + '</label>' +
-        (on ? '<h3>Shape</h3><div class="opts">' + [['arch', 'Arch'], ['circle', 'Circle'], ['square', 'Frame']].map(function (s) { return '<button class="opt" type="button" data-sh="' + s[0] + '" aria-pressed="' + (e.sh === s[0]) + '">' + s[1] + '</button>'; }).join('') + '</div><h3><label for="aw">Size</label></h3><input id="aw" type="range" min="140" max="1000" value="' + e.w + '"><h3><label for="zm">Zoom</label></h3><input id="zm" type="range" min="100" max="260" value="' + (e.zm || 1) * 100 + '"><div class="acts4"><button class="hb" type="button" data-a="front">Bring to front</button><button class="hb" type="button" data-a="back">Send behind</button><button class="hb" type="button" data-a="del">Delete</button></div>' : '<p class="hint" style="margin-top:14px">Photos stay on this phone or computer. When you order, send the same photo in the WhatsApp chat.</p>');
+        (on ? '<h3>Shape</h3><div class="opts">' + [['arch', 'Arch'], ['circle', 'Circle'], ['square', 'Frame']].map(function (s) { return '<button class="opt" type="button" data-sh="' + s[0] + '" aria-pressed="' + (e.sh === s[0]) + '">' + s[1] + '</button>'; }).join('') + '</div><h3><label for="aw">Size</label></h3><input id="aw" type="range" min="140" max="1000" value="' + Math.round(geo(e).w) + '"><h3><label for="zm">Zoom</label></h3><input id="zm" type="range" min="100" max="260" value="' + (e.zm || 1) * 100 + '"><div class="acts4"><button class="hb" type="button" data-a="front">Bring to front</button><button class="hb" type="button" data-a="back">Send behind</button><button class="hb" type="button" data-a="del">Delete</button></div>' : '<p class="hint" style="margin-top:14px">Photos stay on this phone or computer. When you order, send the same photo in the WhatsApp chat.</p>');
     }
   };
   function thumb(s) { return 'assets/thumbs/full-' + s + '.jpg'; }
@@ -182,6 +197,12 @@
     return ta() ? ['சுப முகூர்த்தம்', 'பெரியோர்களின் நல்லாசியுடன்', 'வரவேற்பு: மாலை 6.30 மணி', 'விருந்து உபசரிப்பு உண்டு', 'தங்கள் வருகையை எதிர்நோக்கும்', 'அனைவரும் வருக'] :
       ['Your own words', 'With the blessings of our elders', 'Reception from 6.30 pm', 'Lunch follows', 'Your blessings are the best gift', 'We look forward to seeing you'];
   }
+  function where(e) { var g = geo(e), al = e.al || 'center', m = Z().W; if (al === 'center') return Math.abs(g.x - home(e)) < 4 || Math.abs(g.x - m / 2) < 4 ? 'center' : ''; return al; }
+  function home(e) { var o = original(e); return o ? D.geo(pristine(), page, o).x : Z().W / 2; }
+  var pr = {}; function pristine() { var k = doc.t + doc.kind + doc.lang + (doc.size || ''); if (!pr[k]) { pr = {}; pr[k] = VZT.make(doc.t, doc.kind, doc.lang); pr[k].size = doc.size; } pr[k].f = doc.f; return pr[k]; }
+  function original(e) { return pristine().pages[page].els.filter(function (o) { return o.id === e.id && o.k === e.k; })[0]; }
+  function putBack(e) { var o = original(e), z = Z(); if (doc.alt && doc.alt[doc.size]) delete doc.alt[doc.size][e.id]; if (o) { if (!doc.size || doc.size === 'story') ['x', 'y', 'w', 'h', 's', 'r', 'al'].forEach(function (k) { if (o[k] === undefined) delete e[k]; else e[k] = o[k]; }); else delete e.al; } else { var g = own(e); g.x = z.W / 2; g.y = z.H / 2; g.r = 0; delete e.al; } }
+  function align(e, a) { var g = own(e), z = Z(), mg = Math.round(z.W * .075); e.al = a; g.w = Math.min(g.w, z.W - 2 * mg); if (a === 'center') { delete e.al; g.x = z.W / 2; } else g.x = a === 'left' ? mg + g.w / 2 : z.W - mg - g.w / 2; }
   function bound(e) { var m = e.t && /^\{(\w+)\}$/.exec(e.t); return m && m[1] === 'dnum' || m && m[1] === 'day' ? 'date' : m ? m[1] : null; }
   function paneUI(keep) {
     var y = pane.scrollTop; pane.innerHTML = PANES[tab](); pane.scrollTop = keep ? y : 0;
@@ -195,9 +216,9 @@
     if (t.dataset.col) return typed(function () { doc.pal = Object.assign({}, doc.pal, { n: 'own' }); doc.pal[t.dataset.col] = t.value; });
     if (!e) return;
     if (t.id === 'txt') typed(function () { var k = bound(e); if (k) { doc.f[k] = t.value; delete doc.smp[k]; } else { e.t = t.value; delete e.tx; } });
-    if (t.id === 'size') typed(function () { var r = +t.value / e.s; e.s = +t.value; if (r > 1) { e.h = Math.max(e.h, e.s * 1.3); } });
-    if (t.id === 'aw') typed(function () { var r = +t.value / e.w; e.w = +t.value; if (e.h) e.h *= r; });
-    if (t.id === 'ar') typed(function () { var v = +t.value; e.r = Math.abs(v) < 5 ? 0 : v; });
+    if (t.id === 'size') typed(function () { var g = own(e); resizeText(e, g, { s: g.s, w: g.w, h: g.h }, +t.value / g.s); });
+    if (t.id === 'aw') typed(function () { var g = own(e), r = +t.value / g.w; g.w = +t.value; if (g.h) g.h *= r; });
+    if (t.id === 'ar') typed(function () { var v = +t.value; own(e).r = Math.abs(v) < 5 ? 0 : v; });
     if (t.id === 'zm') typed(function () { e.zm = +t.value / 100; });
     if (t.id === 'anyc') typed(function () { e.c = t.value; });
   });
@@ -206,17 +227,19 @@
     if (ev.target.id === 'ph' && ev.target.files[0]) addPhoto(ev.target.files[0]);
   });
   function ensureQR() { if (doc.pages[1].els.some(function (e) { return e.k === 'qr'; })) return; doc.pages[1].els.push({ id: nid(), k: 'qr', x: 540, y: 1560, w: 190 }); }
-  function switchTo(s, kind) { var f = doc.f, sm = doc.smp, lang = doc.lang, d = VZT.make(s, kind, lang); d.smp = {}; Object.keys(d.f).forEach(function (k) { if (sm[k] || (k === 'b' || k === 'hb') && !f[k]) d.smp[k] = 1; else d.f[k] = f[k]; }); doc = d; sel = null; doc.pages.forEach(function (p) { D.need(p).then(draw); }); }
+  function switchTo(s, kind) { var f = doc.f, sm = doc.smp, lang = doc.lang, d = VZT.make(s, kind, lang); if (doc.size) d.size = doc.size; d.smp = {}; Object.keys(d.f).forEach(function (k) { if (sm[k] || (k === 'b' || k === 'hb') && !f[k]) d.smp[k] = 1; else d.f[k] = f[k]; }); doc = d; sel = null; doc.pages.forEach(function (p) { D.need(p).then(draw); }); }
   pane.addEventListener('click', function (ev) {
     var b = ev.target.closest('button,a'); if (!b) return; var d = b.dataset, e = cur();
     if (d.sw) { ev.preventDefault(); flush(); act(function () { switchTo(d.sw, doc.kind); }); slug = d.sw; item = VZ.find('digital', slug); undo = []; redo = []; history.replaceState(null, '', location.pathname + '?t=' + slug); $('#nm').textContent = item.t; barUI(); paneUI(); flush(); return; }
+    if ('reset' in d) { act(function () { switchTo(slug, doc.kind); }); paneUI(true); toast('Back to the original design. Undo brings yours back.'); return; }
+    if (d.al && e) { act(function () { align(e, d.al); }); paneUI(true); return; }
     if (d.lang) { act(function () { fresh2(doc, d.lang); }); paneUI(true); return; }
     if (d.pal) { act(function () { doc.pal = Object.assign({}, VZT.list[doc.t].pals[+d.pal]); }); paneUI(true); return; }
-    if (d.add) { var t = lines()[+d.add]; act(function () { var n = { id: nid(), k: 'text', t: t, x: 540, y: 960, w: 800, h: 90, s: 52, f: ta() ? 'arima' : 'cormorant', c: 'ink' }; els().push(n); sel = n.id; }); paneUI(); var x = $('#txt'); x && matchMedia('(min-width:901px)').matches && x.select(); return; }
+    if (d.add) { var t = lines()[+d.add]; act(function () { var n = { id: nid(), k: 'text', t: t, x: 540, y: 960, w: 800, h: 90, s: 52, f: ta() ? 'arima' : 'cormorant', c: 'ink' }; els().push(n); sel = n.id; if (doc.size && doc.size !== 'story') { var g = own(n); g.x = Z().W / 2; g.y = Z().H / 2; } }); paneUI(); var x = $('#txt'); x && matchMedia('(min-width:901px)').matches && x.select(); return; }
     if (d.m) { artMode = d.m; paneUI(true); return; }
     if (d.art) { var v = d.art.slice(0, 2) === 'v:', n = v ? d.art.slice(2) : d.art, a = e && (e.k === 'art' || e.k === 'vec');
       act(function () { var w = { lamp: 420, marigold: 1040, thoranam: 1060, 'floral-frame': 1040, 'arch-garland': 1040, 'temple-tank': 1080, 'gopuram-street': 1080, valley: 1080, thinnai: 1000, procession: 1080, valaikappu: 960, cradle: 760, frame: 1000, suzhi: 90, divider: 460 }[n] || 380;
-        if (a && artMode === 'swap') { var sz = D.size(doc, e), r = v ? D.vec[n].r : D.art[n].r, k = Math.sqrt(sz.w * sz.h / r); e.k = v ? 'vec' : 'art'; e.a = n; e.w = Math.round(Math.min(k, 1080)); delete e.h; if (v) { e.c = e.c || 'gold'; if (n === 'frame') { e.w = 1000; e.h = 1840; e.x = 540; e.y = 960; } } }
+        if (a && artMode === 'swap') { var sz = D.size(doc, e), r = v ? D.vec[n].r : D.art[n].r, k = Math.sqrt(sz.w * sz.h / r); if (doc.alt) Object.keys(doc.alt).forEach(function (z) { delete doc.alt[z][e.id]; }); e.k = v ? 'vec' : 'art'; e.a = n; e.w = Math.round(Math.min(k, 1080)); delete e.h; if (v) { e.c = e.c || 'gold'; if (n === 'frame') { e.w = 1000; e.h = 1840; e.x = 540; e.y = 960; } } }
         else { var full = !v && w === 1080, o = { id: nid(), k: v ? 'vec' : 'art', a: n, x: 540, y: n === 'marigold' ? 224 : n === 'thoranam' ? 455 : full ? 1920 - w * D.art[n].r / 2 : 960, w: w }; if (v) { o.c = 'gold'; if (n === 'frame') o.h = 1840; } if (full || n === 'frame' || n === 'floral-frame' || n === 'arch-garland') els().unshift(o); else els().push(o); sel = o.id; artMode = 'swap'; } });
       D.need(doc.pages[page]).then(draw); paneUI(true); return; }
     if (d.font && e) { act(function () { e.f = d.font; }); paneUI(true); return; }
@@ -224,41 +247,39 @@
     if (d.sh && e) { act(function () { e.sh = d.sh; }); paneUI(true); return; }
     if (d.a && e) {
       if (d.a === 'del') return del();
-      act(function () { var A = els(), i = A.indexOf(e); if (d.a === 'flip') e.fl = e.fl ? 0 : 1; if (d.a === 'bold') e.b = e.b ? 0 : 1; if (d.a === 'centre') e.x = 540; if (d.a === 'front') { A.splice(i, 1); A.push(e); } if (d.a === 'back') { A.splice(i, 1); A.unshift(e); } if (d.a === 'dup') { var n = copy(e); n.id = nid(); n.x = Math.min(1000, n.x + 40); n.y = Math.min(1860, n.y + 60); if (n.k === 'text') { n.t = D.text(doc, e); delete n.tx; } A.push(n); sel = n.id; } }); paneUI(true);
+      act(function () { var A = els(), i = A.indexOf(e); if (d.a === 'back0') putBack(e); if (d.a === 'flip') e.fl = e.fl ? 0 : 1; if (d.a === 'bold') e.b = e.b ? 0 : 1; if (d.a === 'front') { A.splice(i, 1); A.push(e); } if (d.a === 'back') { A.splice(i, 1); A.unshift(e); } if (d.a === 'dup') { var n = copy(e); n.id = nid(); n.x = Math.min(1000, n.x + 40); n.y = Math.min(1860, n.y + 60); if (doc.size && doc.size !== 'story') { doc.alt = doc.alt || {}; doc.alt[doc.size] = doc.alt[doc.size] || {}; var g0 = geo(e), c0 = {}; ['x', 'y', 'w', 'h', 's', 'r'].forEach(function (k) { if (g0[k] !== undefined) c0[k] = g0[k]; }); c0.x += 40; c0.y += 40; doc.alt[doc.size][n.id] = c0; } if (n.k === 'text') { n.t = D.text(doc, e); delete n.tx; } A.push(n); sel = n.id; } }); paneUI(true);
     }
   });
   function addPhoto(file) {
     var r = new FileReader(); r.onload = function () {
       var im = new Image(); im.onerror = function () { toast('This photo could not be opened. Try a JPG or PNG.'); };
       im.onload = function () { var s = Math.min(1, 1200 / Math.max(im.width, im.height)), c = document.createElement('canvas'); c.width = im.width * s; c.height = im.height * s; c.getContext('2d').drawImage(im, 0, 0, c.width, c.height); var u = c.toDataURL('image/jpeg', .85), e = cur();
-        act(function () { if (e && e.k === 'photo') e.src = u; else { var n = { id: nid(), k: 'photo', src: u, sh: 'arch', x: 540, y: 960, w: 420 }; els().push(n); sel = n.id; } }); D.need(doc.pages[page]).then(draw); paneUI(); };
+        act(function () { if (e && e.k === 'photo') e.src = u; else { var n = { id: nid(), k: 'photo', src: u, sh: 'arch', x: 540, y: 960, w: 420 }; els().push(n); sel = n.id; if (doc.size && doc.size !== 'story') { var g = own(n); g.x = Z().W / 2; g.y = Z().H / 2; g.w = Z().H * .34; } } }); D.need(doc.pages[page]).then(draw); paneUI(); };
       im.src = r.result; }; r.readAsDataURL(file);
   }
 
   /* ---------- finish ---------- */
   var NAMES = function () { var k = K(); return { a: k.a[0], b: k.two ? k.b[0] : '', ha: k.two ? k.a[0] + '’s family' : 'Hosts', hb: k.two ? k.b[0] + '’s family' : '', date: 'Date', time: 'Time', venue: 'Venue', addr: 'Area and city' }; };
   async function link() { return location.origin + location.pathname + '?t=' + slug + '#d=' + await VZ.pack(slim(doc)); }
-  function fileName(i, ext) { return 'vizha-' + (doc.f.a || 'invite').replace(/[\\/:*?"<>|\s]+/g, '-').toLowerCase() + '-' + (i + 1) + '.' + ext; }
+  function fileName(i, ext) { return 'vizha-' + (doc.size && doc.size !== 'story' ? doc.size + '-' : '') + (doc.f.a || 'invite').replace(/[\\/:*?"<>|\s]+/g, '-').toLowerCase() + '-' + (i + 1) + '.' + ext; }
   function dl(blob, name) { var a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(function () { URL.revokeObjectURL(a.href); }, 5000); }
   var fin = $('#fin');
   $('#finish').addEventListener('click', async function () {
     flush(); var N = NAMES(), miss = Object.keys(N).filter(function (k) { return N[k] && doc.smp[k]; }), photo = doc.pages.some(function (p) { return p.els.some(function (e) { return e.k === 'photo'; }); });
     var past = doc.f.date && !doc.smp.date && new Date(doc.f.date + 'T23:59') < new Date();
-    fin.innerHTML = '<button class="ic x" type="button" data-x="close" aria-label="Close"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 4l8 8M12 4l-8 8"/></svg></button><div class="fin"><div class="pv"></div><div class="bd"><h2>Your invite is nearly ready</h2><p class="hint">' + item.t + ', ' + VZ.rs(VZ.price.digital) + ' for both pages.</p>' +
+    fin.innerHTML = '<button class="ic x" type="button" data-x="close" aria-label="Close"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 4l8 8M12 4l-8 8"/></svg></button><div class="fin"><div class="pv"></div><div class="bd"><h2>Your invite is nearly ready</h2><p class="hint">' + item.t + ', ' + Z().n.toLowerCase() + ' size, ' + VZ.rs(VZ.price.digital) + ' for both pages.</p>' +
       (miss.length ? '<div class="chk"><b>Still showing sample words:</b> ' + miss.map(function (k) { return N[k].toLowerCase(); }).join(', ') + '. <button type="button" data-x="fix">Fill these in</button></div>' : past ? '<div class="chk"><b>Please check the date.</b> ' + VZ.date(doc.f.date) + ' has already passed. <button type="button" data-x="fix">Change it</button></div>' : '<div class="chk">Read the names, date and time once more before you send it.</div>') +
       '<ol><li>Send us the design on WhatsApp.' + (photo ? ' Attach your photo in the same chat.' : '') + '</li><li>We check it with you and share the payment details.</li><li>You get the clean picture and PDF to share.</li></ol>' +
-      '<a class="btn wide" id="ord" target="_blank" rel="noopener" href="#">Order on WhatsApp, ' + VZ.rs(VZ.price.digital) + '</a><div class="more"><button class="hb" type="button" data-x="sample">Download sample</button><button class="hb" type="button" data-x="copy">Copy design link</button></div>' +
+      '<a class="btn wide" id="ord" target="_blank" rel="noopener" href="#">Order on WhatsApp, ' + VZ.rs(VZ.price.digital) + '</a><p class="hint" style="margin-top:12px;text-align:center">The “VIZHA” marks are only on this preview. Your final files are clean.</p>' +
       (OWNER ? '<div class="own"><p class="fl">Vizha team: final files</p><div class="more" style="margin:0"><button class="hb" type="button" data-x="png0">Cover PNG</button><button class="hb" type="button" data-x="png1">Details PNG</button><button class="hb" type="button" data-x="pdf">PDF</button></div></div>' : '') + '</div></div>';
     fin.showModal(); var u = await link(), f = doc.f, who = f.b && K().two ? f.a + ' & ' + f.b : f.a;
-    $('#ord').href = VZ.wa('Hi Vizha! I want to order this digital invite.\n\nDesign: ' + item.t + ' (' + VZ.fn[doc.kind].n + ')\nPrice: ' + VZ.rs(VZ.price.digital) + '\nName: ' + who + '\nDate: ' + VZ.date(f.date) + ', ' + VZ.time(f.time) + '\nVenue: ' + [f.venue, f.addr].filter(Boolean).join(', ') + '\n\nMy design: ' + u);
-    fin._u = u; var pv = $('.pv', fin); for (var i = 0; i < doc.pages.length; i++) { var c = await D.export(doc, i, true, .4); pv.appendChild(c); }
+    $('#ord').href = VZ.wa('Hi Vizha! I want to order this digital invite.\n\nDesign: ' + item.t + ' (' + VZ.fn[doc.kind].n + ')\nSize: ' + Z().n + '\nPrice: ' + VZ.rs(VZ.price.digital) + '\nName: ' + who + '\nDate: ' + VZ.date(f.date) + ', ' + VZ.time(f.time) + '\nVenue: ' + [f.venue, f.addr].filter(Boolean).join(', ') + '\n\nFor the Vizha team: ' + u);
+    var pv = $('.pv', fin); for (var i = 0; i < doc.pages.length; i++) { var c = await D.export(doc, i, !OWNER, .4); pv.appendChild(c); } pv.classList.toggle('stack', Z().W >= Z().H); VZ.guard(pv);
   });
   fin.addEventListener('click', async function (ev) {
     if (ev.target === fin) return fin.close(); var b = ev.target.closest('[data-x]'); if (!b) return; var x = b.dataset.x;
     if (x === 'close') fin.close();
     if (x === 'fix') { fin.close(); tab = 'details'; sel = null; tabsUI(); paneUI(); draw(); var k = Object.keys(NAMES()).filter(function (k) { return doc.smp[k]; })[0] || 'date', i = $('#f-' + k); i && i.focus(); }
-    if (x === 'copy') { try { await navigator.clipboard.writeText(fin._u); toast('Link copied. Anyone who opens it can continue this design.'); } catch (e) { prompt('Copy this link', fin._u); } }
-    if (x === 'sample') for (var i = 0; i < doc.pages.length; i++) { var c = await D.export(doc, i, true, .75); await new Promise(function (r) { c.toBlob(function (bl) { dl(bl, 'sample-' + fileName(i, 'jpg')); r(); }, 'image/jpeg', .88); }); }
     if (x.indexOf('png') === 0 && OWNER) { var n = +x[3], p = await D.export(doc, n, false, 1.5); p.toBlob(function (bl) { dl(bl, fileName(n, 'png')); }, 'image/png'); }
     if (x === 'pdf' && OWNER) { var cs = []; for (var j = 0; j < doc.pages.length; j++) cs.push(await D.export(doc, j, false, 1.5)); dl(await D.pdf(cs), fileName(0, 'pdf').replace('-1.', '.')); }
   });

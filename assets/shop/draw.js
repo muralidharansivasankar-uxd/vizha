@@ -2,6 +2,64 @@
 (function () {
   var D = (window.VZD = { W: 1080, H: 1920 });
 
+  /* ---------- sizes: every design is laid out for the phone page and re-flowed for the others ---------- */
+  D.sizes = { story: { n: 'Phone', W: 1080, H: 1920, d: 'WhatsApp and status' }, post: { n: 'Portrait', W: 1080, H: 1350, d: 'Instagram post' }, square: { n: 'Square', W: 1080, H: 1080, d: 'Groups and posts' }, wide: { n: 'Wide', W: 1920, H: 1080, d: 'Laptop, TV and hall screen' } };
+  D.dim = function (doc) { return D.sizes[doc.size] || D.sizes.story; };
+  D.geo = function (doc, pi, e) { // where this piece sits in the current size
+    if (!doc.size || doc.size === 'story') return e;
+    var a = doc.alt && doc.alt[doc.size] && doc.alt[doc.size][e.id]; return Object.assign({}, e, a || flow(doc, pi, e));
+  };
+  D.own = function (doc, pi, e) { // the same, but ready to be changed by the person editing
+    if (!doc.size || doc.size === 'story') return e; doc.alt = doc.alt || {}; var A = doc.alt[doc.size] = doc.alt[doc.size] || {};
+    return A[e.id] || (A[e.id] = flow(doc, pi, e));
+  };
+  var SCENE = { 'temple-tank': 1, 'gopuram-street': 1, valley: 1 }, TOP = { marigold: 1, thoranam: 1, 'arch-garland': 1 }, AROUND = { 'floral-frame': 1, 'arch-garland': 1 };
+  function inText(e) { return e.k === 'text' || e.k === 'qr' || e.k === 'vec' && e.a !== 'frame' && e.a !== 'kolam'; }
+  function flow(doc, pi, e) {
+    var Z = D.dim(doc), W = Z.W, H = Z.H, k = H / 1920, P = doc.pages[pi], els = P.els.filter(function (x) { return !x.hide; }), g = { x: e.x, y: e.y, w: e.w }, wide = doc.size === 'wide', X = function (m) { return W / 2 + (e.x - 540) * m; };
+    ['h', 's', 'r'].forEach(function (p) { if (e[p] !== undefined) g[p] = e[p]; });
+    function sc(m, tm) { g.w = e.w * m; if (e.h) g.h = e.h * m; if (e.s) g.s = e.s * (tm || m); }
+    if (e.k === 'vec' && e.a === 'frame') { g.x = W / 2; g.y = H / 2; g.w = W - 70; g.h = H - 70; return g; }
+    var r = e.k === 'art' ? D.art[e.a].r : 1, div = els.filter(function (x) { return x.k === 'vec' && x.a === 'divider'; })[0], T = els.filter(inText);
+    var y0 = Math.min.apply(0, T.map(function (x) { return x.y - (x.h || x.w * (x.k === 'vec' ? D.vec[x.a].r : 1)) / 2; })), y1 = Math.max.apply(0, T.map(function (x) { return x.y + (x.h || x.w * (x.k === 'vec' ? D.vec[x.a].r : 1)) / 2; }));
+    var around = els.some(function (x) { return x.k === 'art' && AROUND[x.a]; });
+    /* details page: two columns, names on one side, date and place on the other */
+    if (pi === 1 && doc.size !== 'post' && div) {
+      if (inText(e)) {
+        var m = wide ? .98 : .7, right = e.y > div.y, cx = right ? W * .73 : W * .27, col = wide ? 700 : 430, A = T.filter(function (x) { return x !== div && (x.y > div.y) === right && !(x.k === 'qr' && !(x.u || doc.f.map)); }), a0 = Math.min.apply(0, A.map(function (x) { return x.y - (x.h || x.w) / 2; })), a1 = Math.max.apply(0, A.map(function (x) { return x.y + (x.h || x.w) / 2; }));
+        m = Math.min(m, H * (wide ? .8 : .7) / (a1 - a0));
+        if (e === div) { g.x = W / 2; g.y = H / 2 + (wide ? 20 : 40); g.w = H * .44; g.r = 90; return g; }
+        sc(m); if (e.k === 'text') g.w = Math.min(e.w * m, col); g.x = cx + (e.x - 540) * m; g.y = H / 2 + (wide ? 20 : 40) + (e.y - (a0 + a1) / 2) * m; return g;
+      }
+      if (e.a === 'thoranam' || e.a === 'arch-garland') { g.w = W * (wide ? .19 : .32); g.x = W / 2; g.y = g.w * r * (wide ? .3 : .36); return g; }
+      if (e.a === 'marigold') { g.w = W * (wide ? .985 : 1); g.x = W / 2; g.y = g.w * r / 2 - g.w * r * .42; return g; }
+      if (e.k === 'art' && e.y < 500 && !TOP[e.a]) { sc(.62); g.x = X(1); g.y = Math.max(g.w * r / 2 + 14, e.y * .5); return g; }
+      edge(.62); return g;
+    }
+    function edge(m) { // corner pieces keep to their own corner
+      sc(m); g.x = e.x < 300 ? e.x * m : e.x > 780 ? W - (1080 - e.x) * m : X(m); g.y = e.y > 960 ? H - (1920 - e.y) * m : e.y * m;
+    }
+    /* cover, wide: words on the left, artwork on the right */
+    if (pi === 0 && wide && !around && !P.bg.img) {
+      var hang = els.some(function (x) { return x.a === 'thoranam'; }), tm = Math.min(1.12, H * (hang ? .56 : .66) / (y1 - y0)), tx = els.some(function (x) { return !inText(x) && !TOP[x.a] && x.a !== 'frame'; }) ? W * .29 : W / 2;
+      if (inText(e)) { sc(tm); if (e.k === 'text') g.w = Math.min(e.w * tm, W * .5); g.x = tx + (e.x - 540) * tm; g.y = H * (hang ? .58 : .54) + (e.y - (y0 + y1) / 2) * tm; return g; }
+      if (e.a === 'marigold') { g.w = W * .56; g.x = tx; g.y = g.w * r * .12; return g; }
+      if (e.a === 'thoranam') { g.w = W * .52; g.x = tx; g.y = g.w * r / 2; return g; }
+      if (SCENE[e.a]) { g.w = W * .66; g.x = W - g.w / 2; g.y = Math.max(H - g.w * r / 2, H * .5) + (g.w * r > H ? g.w * r / 2 - H / 2 : 0) * 0; g.fe = 1; return g; }
+      var M = els.filter(function (x) { return x.k === 'art' && !TOP[x.a] && !SCENE[x.a] || x.k === 'vec' && x.a === 'kolam' || x.k === 'photo'; }), b = [1e9, 1e9, -1e9, -1e9];
+      M.forEach(function (x) { var z = D.size(doc, x); b = [Math.min(b[0], x.x - z.w / 2), Math.min(b[1], x.y - z.h / 2), Math.max(b[2], x.x + z.w / 2), Math.max(b[3], x.y + z.h / 2)]; });
+      var am = Math.min(W * .46 / (b[2] - b[0]), H * .94 / (b[3] - b[1])); sc(am); g.x = W * .75 + (e.x - (b[0] + b[2]) / 2) * am; g.y = H - 8 + (e.y - b[3]) * am; if (e.a === 'valaikappu') g.x = W - g.w / 2; return g;
+    }
+    /* everything else: the phone page, gently squeezed */
+    if (inText(e)) { sc(k, k * 1.08); if (e.k === 'text') g.w = Math.min(W * (wide ? .5 : .88), e.w * Math.max(k, around || els.some(function (x) { return x.a === 'thoranam'; }) ? k : .86)); g.x = X(k); g.y = e.y * k; return g; }
+    if (e.a === 'marigold') { g.w = W; g.x = W / 2; g.y = W * r / 2 - W * r * (1 - k) * .62; return g; }
+    if (e.a === 'thoranam') { g.w = Math.min(W, 1080 * Math.max(k, .74)); g.x = W / 2; g.y = g.w * r / 2 + (e.y - e.w * r / 2) * k; return g; }
+    if (SCENE[e.a]) { g.w = W; g.x = W / 2; g.y = Math.max(H - W * r / 2, (e.y - e.w * r / 2) * k + W * r / 2); return g; }
+    if (e.a === 'valaikappu') { sc(k * 1.08); g.x = W - g.w / 2; g.y = H - g.w * r / 2; return g; }
+    if (e.k === 'art' && (e.x < 300 || e.x > 780)) { edge(Math.min(1, k * 1.15)); return g; }
+    sc(k); g.x = X(k); g.y = e.y * k; return g;
+  }
+
   D.fonts = [
     { id: 'deepam', n: 'Vizha Deepam', css: '"Vizha Deepam"', w: [400, 600] },
     { id: 'cormorant', n: 'Cormorant', css: '"Cormorant Garamond"', w: [500, 700] },
@@ -129,29 +187,31 @@
 
   /* e.x, e.y = centre of the element on a 1080 x 1920 page */
   D.paint = function (ctx, doc, pi, o) {
-    o = o || {}; var P = doc.pages[pi], boxes = {}, W = D.W, H = D.H;
+    o = o || {}; var P = doc.pages[pi], boxes = {}, Z = D.dim(doc), W = Z.W, H = Z.H;
     ctx.save(); ctx.fillStyle = D.color(doc, P.bg.c || 'paper'); ctx.fillRect(0, 0, W, H);
-    if (P.bg.img) { var b = D.img(P.bg.img); if (b.ok) { ctx.globalAlpha = P.bg.o || 1; ctx.drawImage(b.im, 0, 0, W, H); ctx.globalAlpha = 1; } }
-    else { var g = ctx.createRadialGradient(W / 2, H * .42, 100, W / 2, H * .45, H * .72); g.addColorStop(0, 'rgba(255,255,255,.28)'); g.addColorStop(.55, 'rgba(255,255,255,0)'); g.addColorStop(1, 'rgba(70,30,10,.10)'); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H); }
+    if (P.bg.img) { var b = D.img(P.bg.img); if (b.ok) cover(ctx, b.im, W, H); }
+    else { var g = ctx.createRadialGradient(W / 2, H * .42, 100, W / 2, H * .45, Math.max(H * .72, W * .62)); g.addColorStop(0, 'rgba(255,255,255,.28)'); g.addColorStop(.55, 'rgba(255,255,255,0)'); g.addColorStop(1, 'rgba(70,30,10,.10)'); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H); }
     if (P.bg.shade) { var q = ctx.createLinearGradient(0, 0, 0, H * .5); q.addColorStop(0, P.bg.shade); q.addColorStop(1, 'rgba(0,0,0,0)'); ctx.fillStyle = q; ctx.fillRect(0, 0, W, H * .5); }
-    P.els.forEach(function (e) {
-      if (e.hide) return; if (e.k === 'qr' && !(e.u || doc.f.map)) return;
-      var z = D.size(doc, e); boxes[e.id] = { w: z.w, h: z.h };
+    P.els.forEach(function (e0) {
+      var e = D.geo(doc, pi, e0); if (e.hide) return; if (e.k === 'qr' && !(e.u || doc.f.map)) return;
+      var z = D.size(doc, e); boxes[e.id] = { x: e.x, y: e.y, r: e.r || 0, w: z.w, h: z.h };
       ctx.save(); ctx.translate(e.x, e.y); if (e.r) ctx.rotate(e.r * Math.PI / 180); if (e.fl) ctx.scale(-1, 1);
       if (e.o !== undefined) ctx.globalAlpha = e.o;
       if (e.k === 'text') {
-        var F = D.fit(ctx, doc, e); ctx.fillStyle = D.color(doc, e.c); ctx.textBaseline = 'alphabetic'; var al = e.al || 'center'; ctx.textAlign = al;
+        var F = D.fit(ctx, doc, e); ctx.fillStyle = D.color(doc, e.c); ctx.textBaseline = 'alphabetic'; var al = e.al || 'center';
         if (e.sh) { ctx.shadowColor = e.sh; ctx.shadowBlur = 24; }
-        var x = al === 'center' ? 0 : al === 'left' ? -e.w / 2 : e.w / 2, y = -F.h / 2 + F.lh * .5 + F.size * .32;
-        F.lines.forEach(function (l, i) { ctx.fillText(l, x, y + i * F.lh); });
+        /* place each line by the ink itself, so Tamil and English both sit exactly where they should */
+        ctx.textAlign = 'left'; var y = -F.h / 2 + F.lh * .5 + F.size * .32;
+        F.lines.forEach(function (l, i) { var m = ctx.measureText(l), L = -m.actualBoundingBoxLeft, R = m.actualBoundingBoxRight; if (!isFinite(L) || !isFinite(R) || R <= L) { L = 0; R = m.width; } ctx.fillText(l, al === 'center' ? -(L + R) / 2 : al === 'left' ? -e.w / 2 - L : e.w / 2 - R, y + i * F.lh); });
+        boxes[e.id].al = al;
         boxes[e.id].th = F.h; boxes[e.id].tw = F.w; if ('letterSpacing' in ctx) ctx.letterSpacing = '0px';
-      } else if (e.k === 'art') { var im = D.img(e.a); if (im.ok) ctx.drawImage(im.im, -z.w / 2, -z.h / 2, z.w, z.h); }
+      } else if (e.k === 'art') { var im = D.img(e.a); if (im.ok) e.fe ? feather(ctx, im.im, z.w, z.h) : ctx.drawImage(im.im, -z.w / 2, -z.h / 2, z.w, z.h); }
       else if (e.k === 'vec') D.vector(ctx, e.a, z.w, z.h, D.color(doc, e.c || 'gold'));
       else if (e.k === 'photo') photo(ctx, doc, e, z);
       else if (e.k === 'qr') qr(ctx, doc, e, z);
       ctx.restore();
     });
-    if (o.mark) mark(ctx);
+    if (o.mark) mark(ctx, W, H);
     ctx.restore(); return boxes;
   };
   function shape(c, sh, w, h) { c.beginPath(); if (sh === 'circle') c.arc(0, 0, w / 2, 0, 7); else if (sh === 'arch') { c.moveTo(-w / 2, h / 2); c.lineTo(-w / 2, -h / 2 + w / 2); c.arc(0, -h / 2 + w / 2, w / 2, Math.PI, 0); c.lineTo(w / 2, h / 2); c.closePath(); } else c.rect(-w / 2, -h / 2, w, h); }
@@ -166,10 +226,21 @@
     var n = q.getModuleCount(), p = z.w / (n + 4), i, j; c.fillStyle = '#fff'; c.fillRect(-z.w / 2, -z.w / 2, z.w, z.w); c.fillStyle = '#2A060B';
     for (i = 0; i < n; i++) for (j = 0; j < n; j++) if (q.isDark(i, j)) c.fillRect(-z.w / 2 + (j + 2) * p, -z.w / 2 + (i + 2) * p, p + .4, p + .4);
   }
-  function mark(c) { c.save(); c.globalAlpha = .13; c.fillStyle = '#5E0E18'; c.font = '400 54px "Flaviotte"'; c.textAlign = 'center'; c.translate(540, 960); c.rotate(-.5); for (var y = -1300; y < 1300; y += 250) for (var x = -1000; x < 1100; x += 480) c.fillText('VIZHA', x + (y / 250 % 2 ? 240 : 0), y); c.restore(); }
+  function mark(c, W, H) { // copy protection: runs across every name, on light and dark paper alike
+    c.save(); c.textAlign = 'center'; c.textBaseline = 'middle'; c.translate(W / 2, H / 2); c.rotate(-.46); var R = Math.hypot(W, H) / 2, n = 0;
+    for (var y = -R; y < R; y += 150) { n++; for (var x = -R - (n % 2) * 210; x < R + 210; x += 420) { c.font = '400 46px "Flaviotte",serif'; c.lineWidth = 2.5; c.strokeStyle = 'rgba(255,255,255,.4)'; c.strokeText('VIZHA', x, y); c.fillStyle = 'rgba(94,14,24,.27)'; c.fillText('VIZHA', x, y); c.font = '500 17px "General Sans",sans-serif'; c.strokeText('© preview, not for sharing', x, y + 40); c.fillText('© preview, not for sharing', x, y + 40); } }
+    c.restore();
+  }
+  function cover(c, im, W, H) { // full-page pictures: fill the page, mirrored at the sides when the page is wide
+    var s = Math.max(H / im.height, Math.min(W, 1080) / im.width), w = im.width * s, h = im.height * s, y = (H - h) * .62; if (W <= w + 2) return c.drawImage(im, (W - w) / 2, y, w, h);
+    for (var x = (W - w) / 2, i = 0; i < 2; i++) { c.save(); c.translate(i ? x + 2 * w : x, y); c.scale(-1, 1); c.drawImage(im, 0, 0, w, h); c.restore(); } c.drawImage(im, x, y, w, h);
+  }
+  function feather(c, im, w, h) { // soften the left side of a scene that no longer spans the page
+    var t = document.createElement('canvas'); t.width = 960; t.height = Math.round(960 * h / w); var x = t.getContext('2d'); x.drawImage(im, 0, 0, t.width, t.height); x.globalCompositeOperation = 'destination-in'; var g = x.createLinearGradient(0, 0, t.width * .42, 0); g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(1, '#000'); x.fillStyle = g; x.fillRect(0, 0, t.width, t.height); c.drawImage(t, -w / 2, -h / 2, w, h);
+  }
 
   D.export = async function (doc, pi, mk, scale) {
-    await D.need(doc.pages[pi]); var c = document.createElement('canvas'), s = scale || 1; c.width = D.W * s; c.height = D.H * s; var x = c.getContext('2d'); x.scale(s, s); x.imageSmoothingQuality = 'high'; D.paint(x, doc, pi, { mark: mk }); return c;
+    await D.need(doc.pages[pi]); var c = document.createElement('canvas'), s = scale || 1, Z = D.dim(doc); c.width = Math.round(Z.W * s); c.height = Math.round(Z.H * s); var x = c.getContext('2d'); x.scale(s, s); x.imageSmoothingQuality = 'high'; D.paint(x, doc, pi, { mark: mk }); return c;
   };
   /* small PDF writer: one full-page picture per page */
   D.pdf = async function (canvases) {
@@ -180,8 +251,8 @@
     for (var i = 0; i < N; i++) kids.push(3 + i * 3 + ' 0 R');
     obj(1, function () { put('<</Type/Catalog/Pages 2 0 R>>'); }); obj(2, function () { put('<</Type/Pages/Count ' + N + '/Kids[' + kids.join(' ') + ']>>'); });
     for (i = 0; i < N; i++) {
-      var cv = canvases[i], bl = await new Promise(function (r) { cv.toBlob(r, 'image/jpeg', .92); }), jp = new Uint8Array(await bl.arrayBuffer()), k = 3 + i * 3, st = 'q 405 0 0 720 0 0 cm /I Do Q';
-      obj(k, function () { put('<</Type/Page/Parent 2 0 R/MediaBox[0 0 405 720]/Contents ' + (k + 1) + ' 0 R/Resources<</XObject<</I ' + (k + 2) + ' 0 R>>>>>>'); });
+      var cv = canvases[i], bl = await new Promise(function (r) { cv.toBlob(r, 'image/jpeg', .92); }), jp = new Uint8Array(await bl.arrayBuffer()), k = 3 + i * 3, pw = 720 * cv.width / Math.max(cv.width, cv.height), ph = 720 * cv.height / Math.max(cv.width, cv.height), st = 'q ' + pw + ' 0 0 ' + ph + ' 0 0 cm /I Do Q';
+      obj(k, function () { put('<</Type/Page/Parent 2 0 R/MediaBox[0 0 ' + pw + ' ' + ph + ']/Contents ' + (k + 1) + ' 0 R/Resources<</XObject<</I ' + (k + 2) + ' 0 R>>>>>>'); });
       obj(k + 1, function () { put('<</Length ' + st.length + '>>stream\n' + st + '\nendstream'); });
       obj(k + 2, function () { put('<</Type/XObject/Subtype/Image/Width ' + cv.width + '/Height ' + cv.height + '/ColorSpace/DeviceRGB/BitsPerComponent 8/Filter/DCTDecode/Length ' + jp.length + '>>stream\n'); put(jp); put('\nendstream'); });
     }

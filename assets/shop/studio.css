@@ -53,3 +53,8 @@ dialog{border:0;padding:0;margin:auto;color:var(--ink);background:var(--cream);b
   #sel button{width:28px;height:28px}#sel .rs{right:-22px;bottom:-22px}#sel .dl{right:-22px;top:-22px}.fin{grid-template-columns:1fr}.fin .pv{padding:22px}.fin .pv canvas{width:110px}.fin .bd{padding:22px 20px 24px}
 }
 .st .toast{bottom:auto;top:76px;transform:translate(-50%,-20px)}.st .toast.on{transform:translate(-50%,0)}
+.sizes{flex:none;display:flex;justify-content:center;gap:6px;padding:14px 16px 0;overflow-x:auto;scrollbar-width:none}.sizes::-webkit-scrollbar{display:none}
+.sizes button{display:inline-flex;align-items:center;gap:7px;height:36px;padding:0 14px 0 10px;border-radius:999px;font-size:14px;font-weight:500;color:var(--ink-2);transition:background .25s,color .25s;white-space:nowrap}.sizes button:hover{color:var(--ink)}.sizes button[aria-pressed=true]{background:var(--cream);color:var(--red);box-shadow:inset 0 0 0 1px rgba(51,9,15,.14)}
+.seg.al{margin-bottom:0}.seg.al button{display:flex;align-items:center;justify-content:center;gap:8px;font-size:14px}
+.fin .pv.stack{flex-direction:column}.fin .pv.stack canvas{width:min(100%,300px)}
+@media (max-width:900px){.sizes{padding:10px 10px 0;justify-content:safe center}.sizes button{height:34px;padding:0 11px 0 7px;font-size:13px}}

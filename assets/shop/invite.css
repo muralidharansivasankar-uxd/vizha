@@ -37,3 +37,6 @@
 .up1{opacity:0;transform:translateY(24px);transition:opacity .9s var(--ease),transform 1s var(--ease)}.up1.in{opacity:1;transform:none}
 .pvw .up1{opacity:1;transform:none;transition:none}
 .none{min-height:100dvh;display:grid;place-items:center;text-align:center;padding:30px}
+/* preview marks */
+.mk::after{content:"";position:fixed;inset:-40%;z-index:40;pointer-events:none;transform:rotate(-26deg);background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='250' height='104'%3E%3Cg text-anchor='middle' font-family='Georgia,serif' stroke='%23fff' stroke-opacity='.4' stroke-width='1.4' paint-order='stroke' fill='%235E0E18' fill-opacity='.24'%3E%3Ctext x='125' y='44' font-size='27' letter-spacing='4'%3EVIZHA%3C/text%3E%3Ctext x='125' y='66' font-size='11' stroke-width='.8'%3E© preview, not for sharing%3C/text%3E%3C/g%3E%3C/svg%3E")}
+@media (min-width:700px) and (max-width:1000px){.cov .sc{height:66%}.cov .sc img{width:100%;height:112%;object-fit:cover;object-position:50% 40%}}

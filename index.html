@@ -79,6 +79,25 @@ header .acts{display:flex;align-items:center;gap:8px}
 #mbtn .lb{display:grid;overflow:hidden;height:1.2em;line-height:1.2em}
 #mbtn .lb span{grid-area:1/1;transition:transform .55s var(--ease)}
 #mbtn .lb span+span{transform:translateY(110%)}
+/* header links + mega menu */
+.hnav{display:flex;align-items:center;gap:clamp(18px,2.2vw,34px);margin:0 auto}
+.hnav a,.hnav button{display:inline-flex;align-items:center;gap:8px;height:40px;font-size:15px;font-weight:500;white-space:nowrap;position:relative}
+.hnav a::after,.hnav button::after{content:"";position:absolute;left:0;right:0;bottom:7px;height:1px;background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform .45s var(--ease)}
+.hnav a:hover::after,.hnav button:hover::after,.hnav a.cur::after,.hnav [aria-expanded=true]::after{transform:none}
+.hnav svg{transition:transform .4s var(--ease)}.hnav [aria-expanded=true] svg{transform:scaleY(-1)}
+#mbtn{display:none}
+#mega{position:fixed;left:0;right:0;top:0;z-index:56;max-height:100vh;max-height:100dvh;overflow:auto;padding:clamp(84px,11vh,116px) var(--pad) clamp(16px,3vh,40px);color:var(--cream);visibility:hidden;clip-path:inset(0 0 100% 0);transition:clip-path .6s cubic-bezier(.7,0,.2,1),visibility 0s .6s;box-shadow:0 40px 80px -40px rgba(0,0,0,.7)}
+html.mega #mega{visibility:visible;clip-path:inset(0);transition:clip-path .75s cubic-bezier(.7,0,.2,1)}
+html.mega header{color:var(--cream)!important;height:76px}html.mega header::before{opacity:0!important}
+#mega .top{flex-wrap:nowrap}#mega .top .lead{flex:0 1 330px;font-size:15px}
+#mega h2.t{margin-top:10px;font-size:clamp(32px,min(4vw,6.6vh),60px)}
+#mega .slist{margin-top:clamp(18px,3.4vh,40px)}
+#mega .srow{padding:clamp(8px,1.6vh,20px) 0}#mega .srow h3{font-size:clamp(25px,min(3.4vw,5.2vh),52px)}#mega .stags{margin-top:7px}#mega .srow p{line-height:1.45}
+.scrimm{position:fixed;inset:0;z-index:54;background:rgba(34,5,10,.5);opacity:0;visibility:hidden;transition:opacity .4s,visibility 0s .4s}html.mega .scrimm{opacity:1;visibility:visible;transition:opacity .4s}
+#peek{z-index:70}
+#menu .mfive .slist{margin:0}
+#menu .mlist{margin-top:26px!important}
+@media (max-width:1040px){.hnav{display:none}#mbtn{display:inline-flex}#mega,.scrimm{display:none}}
 html.menu #mbtn{background:var(--cream);color:var(--red);box-shadow:none}
 html.menu #mbtn .lb span:first-child{transform:translateY(-110%)}
 html.menu #mbtn .lb span+span{transform:none}
@@ -87,7 +106,7 @@ html.menu #mbtn .lb span+span{transform:none}
 
 /* ---------- full-screen menu (minimal) ---------- */
 html.menu{overflow:hidden}
-#menu{position:fixed;inset:0;z-index:55;display:flex;flex-direction:column;justify-content:space-between;padding:clamp(110px,17vh,170px) var(--pad) 0;color:var(--cream);overflow:hidden auto;
+#menu{position:fixed;inset:0;z-index:55;display:flex;flex-direction:column;justify-content:space-between;padding:84px var(--pad) 0;color:var(--cream);overflow:hidden auto;
   background:#22050A;opacity:0;visibility:hidden;clip-path:inset(0 0 100% 0);
   transition:clip-path .9s cubic-bezier(.7,0,.2,1) .15s,opacity .4s ease .5s,visibility 0s 1.05s}
 html.menu #menu{opacity:1;visibility:visible;clip-path:inset(0);transition:clip-path 1.05s cubic-bezier(.7,0,.2,1),opacity .2s ease}
@@ -95,11 +114,11 @@ html.menu #menu{opacity:1;visibility:visible;clip-path:inset(0);transition:clip-
 .mk{display:block;overflow:hidden;padding-bottom:.08em}
 .mi{display:block;opacity:0;transform:translateY(60%);transition:opacity .35s ease,transform .5s cubic-bezier(.5,0,.75,0)}
 html.menu .mi{opacity:1;transform:none;transition:opacity .9s ease calc(.45s + var(--d,0) * 70ms),transform 1.2s cubic-bezier(.16,1,.3,1) calc(.4s + var(--d,0) * 70ms)}
-.mlist a{display:inline-block;padding:.04em 0;font:400 clamp(40px,5.2vw,78px)/1.06 var(--head);transition:opacity .5s ease,color .5s ease}
+.mlist a{display:inline-block;padding:.12em 0;font:400 clamp(26px,3.4vw,40px)/1.15 var(--head);transition:opacity .5s ease,color .5s ease}
 .mlist:hover a{opacity:.32}
 .mlist a:hover,.mlist a:focus-visible{opacity:1;color:var(--cream)}
 .mlist a.cur{color:var(--gold)}
-.mfoot{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px 28px;margin-top:56px;padding:20px 0 24px;border-top:1px solid rgba(251,241,228,.1);
+.mfoot{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px 28px;margin-top:30px;padding:20px 0 24px;border-top:1px solid rgba(251,241,228,.1);
   font:400 11px/1.4 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:rgba(251,241,228,.5)}
 .mfoot nav{display:flex;gap:26px}
 .mfoot a{color:rgba(251,241,228,.78);transition:color .3s}.mfoot a:hover{color:var(--gold)}
@@ -170,7 +189,7 @@ html.ld-hold header .wm{animation:none;opacity:0}
 .stmt .w{color:rgba(51,9,15,.16);transition:color .4s}
 .stmt .w.on{color:var(--ink)}
 .stmt .w.hl.on{color:var(--red)}
-#about{position:relative;overflow-x:clip}
+#about{position:relative;overflow-x:clip;padding-top:clamp(20px,3vw,44px)}
 #about .wrap{position:relative;z-index:1}
 .leaves{position:absolute;z-index:0;top:clamp(16px,3vw,48px);right:0;width:clamp(180px,25vw,380px);aspect-ratio:675/1200;pointer-events:none;-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 9%,#000 84%,transparent 100%);mask-image:linear-gradient(to bottom,transparent 0,#000 9%,#000 84%,transparent 100%)}
 .leaves .lf{position:absolute;display:block;height:auto;will-change:transform}
@@ -482,15 +501,32 @@ function end(hwm){
 </script>
 <header>
   <a class="wm" href="#top" aria-label="Vizha, back to top">VIZHA</a>
+  <nav class="hnav" aria-label="Main">
+    <button type="button" id="mgb" aria-expanded="false" aria-controls="mega">What we create <svg width="10" height="7" viewBox="0 0 10 7" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M1 1.200l4 4 4-4"/></svg></button>
+    <a href="#work">Designs and prices</a><a href="#about">The studio</a><a href="#love">Kind words</a><a href="#start">Talk to us</a>
+  </nav>
   <div class="acts">
     <button class="hb" id="mbtn" type="button" aria-expanded="false" aria-controls="menu"><span class="lb"><span>Menu</span><span aria-hidden="true">Close</span></span></button>
     <a class="hb go" href="#work">See designs <span class="ar" aria-hidden="true">→</span></a>
   </div>
 </header>
 <div id="menu" aria-hidden="true" inert>
-  <nav aria-label="Menu"><ul class="mlist"><li><span class="mk"><span class="mi" style="--d:0"><a href="#top">Home</a></span></span></li><li><span class="mk"><span class="mi" style="--d:1"><a href="#create">What we create</a></span></span></li><li><span class="mk"><span class="mi" style="--d:2"><a href="#work">Designs and prices</a></span></span></li><li><span class="mk"><span class="mi" style="--d:3"><a href="#about">About</a></span></span></li><li><span class="mk"><span class="mi" style="--d:4"><a href="#love">Kind words</a></span></span></li><li><span class="mk"><span class="mi" style="--d:5"><a href="#start">Talk to us</a></span></span></li></ul></nav>
+  <div class="styles mfive"><div class="slist"></div></div>
+  <nav aria-label="Menu"><ul class="mlist"><li><span class="mk"><span class="mi" style="--d:1"><a href="#work">Designs and prices</a></span></span></li><li><span class="mk"><span class="mi" style="--d:2"><a href="#about">The studio</a></span></span></li><li><span class="mk"><span class="mi" style="--d:3"><a href="#love">Kind words</a></span></span></li><li><span class="mk"><span class="mi" style="--d:4"><a href="#start">Talk to us</a></span></span></li></ul></nav>
   <div class="mfoot"><span class="mk"><span class="mi" style="--d:6"><nav aria-label="Contact"><a href="#" data-to="wa">WhatsApp</a><a href="#" data-to="ig">Instagram</a><a href="#" data-to="em">hello@vizha.in</a></nav></span></span><span class="mk"><span class="mi" style="--d:7">A design of love for every vizha</span></span></div>
 </div>
+
+<!-- what we create: opens from the header -->
+<div id="mega" class="tex styles" aria-hidden="true" inert>
+  <div class="wrap">
+    <div class="top">
+      <div><span class="label">What we create</span><h2 class="t">Five ways to design your vizha.</h2></div>
+      <p class="lead">In print and on screen, with the price on every design. Choose one to see what we have.</p>
+    </div>
+    <div class="slist"></div>
+  </div>
+</div>
+<div class="peek" id="peek" aria-hidden="true"></div>
 
 <main id="top">
 <!-- 01 hero → 02 what we create -->
@@ -506,33 +542,6 @@ function end(hwm){
   </div>
 </section>
 
-<!-- 03 intro -->
-<section class="band cream intro" id="about">
-  <div class="leaves" aria-hidden="true"><img class="lf" src="assets/leaves/base.webp" alt="" decoding="async" data-amp="0" style="left:40%;top:26.5%;width:60%;z-index:0;transform-origin:50% 50%"><img class="lf" src="assets/leaves/l1.webp" alt="" decoding="async" data-amp="1" style="left:64%;top:0%;width:36%;z-index:1;transform-origin:85.597% 99.668%"><img class="lf" src="assets/leaves/r.webp" alt="" decoding="async" data-amp="0.5" style="left:81.778%;top:29%;width:18.222%;z-index:2;transform-origin:94.309% 99.774%"><img class="lf" src="assets/leaves/l2.webp" alt="" decoding="async" data-amp="1.2" style="left:28.296%;top:8.333%;width:70.37%;z-index:3;transform-origin:94.526% 94.262%"><img class="lf" src="assets/leaves/l3.webp" alt="" decoding="async" data-amp="1.1" style="left:32.148%;top:26.833%;width:56.889%;z-index:4;transform-origin:99.74% 89.085%"><img class="lf" src="assets/leaves/l4.webp" alt="" decoding="async" data-amp="1.3" style="left:19.407%;top:45.167%;width:77.778%;z-index:5;transform-origin:98.476% 90.152%"><img class="lf" src="assets/leaves/l5.webp" alt="" decoding="async" data-amp="1.2" style="left:39.704%;top:62.083%;width:60.296%;z-index:6;transform-origin:99.263% 86.817%"><img class="lf" src="assets/leaves/l6.webp" alt="" decoding="async" data-amp="0.8" style="left:77.333%;top:81%;width:22.074%;z-index:7;transform-origin:79.195% 100%"></div>
-  <div class="wrap">
-    <span class="label rv">The studio</span>
-    <p class="stmt" id="stmt">Vizha means celebration. We design for every South Indian function, from weddings and valaikappu to housewarmings and first birthdays. Choose a design, add your names and dates, and share it with everyone you love.</p>
-    <div class="ways">
-      <div class="rv"><span class="k">Printed invitations</span><h3>Send details, we print</h3><p>Pick a card and a quantity, see the price, and send your details on WhatsApp.</p></div>
-      <div class="rv d1"><span class="k">Digital invitations</span><h3>Edit it yourself</h3><p>Change the words, colours, artwork and photo, in Tamil or English.</p></div>
-      <div class="rv d2"><span class="k">Website invites</span><h3>Five short steps</h3><p>One link with your events, maps, countdown and RSVP, greeting each guest by name.</p></div>
-    </div>
-    <div class="wide rv" id="wide"><div></div></div>
-  </div>
-</section>
-
-<!-- 04 what we create -->
-<section class="band tex styles" id="create">
-  <div class="wrap">
-    <div class="top">
-      <div><span class="label rv">What we create</span><h2 class="t rv d1" style="margin-top:18px">Five ways to design your vizha.</h2></div>
-      <p class="lead rv d2">In print and on screen, with the price on every design. Choose one to see what we have.</p>
-    </div>
-    <div class="slist" id="slist"></div>
-  </div>
-  <div class="peek" id="peek" aria-hidden="true"></div>
-</section>
-
 <!-- 05 templates and recent work -->
 <section class="band cream" id="work">
   <div class="wrap">
@@ -545,6 +554,21 @@ function end(hwm){
     <div class="kchips" id="kchips"></div>
     <div class="kgrid" id="kgrid"></div>
     <p class="sample" id="sample">Sample artwork and sample prices for this preview.</p>
+  </div>
+</section>
+
+<!-- 03 intro -->
+<section class="band cream intro" id="about">
+  <div class="leaves" aria-hidden="true"><img class="lf" src="assets/leaves/base.webp" alt="" decoding="async" data-amp="0" style="left:40%;top:26.5%;width:60%;z-index:0;transform-origin:50% 50%"><img class="lf" src="assets/leaves/l1.webp" alt="" decoding="async" data-amp="1" style="left:64%;top:0%;width:36%;z-index:1;transform-origin:85.597% 99.668%"><img class="lf" src="assets/leaves/r.webp" alt="" decoding="async" data-amp="0.5" style="left:81.778%;top:29%;width:18.222%;z-index:2;transform-origin:94.309% 99.774%"><img class="lf" src="assets/leaves/l2.webp" alt="" decoding="async" data-amp="1.2" style="left:28.296%;top:8.333%;width:70.37%;z-index:3;transform-origin:94.526% 94.262%"><img class="lf" src="assets/leaves/l3.webp" alt="" decoding="async" data-amp="1.1" style="left:32.148%;top:26.833%;width:56.889%;z-index:4;transform-origin:99.74% 89.085%"><img class="lf" src="assets/leaves/l4.webp" alt="" decoding="async" data-amp="1.3" style="left:19.407%;top:45.167%;width:77.778%;z-index:5;transform-origin:98.476% 90.152%"><img class="lf" src="assets/leaves/l5.webp" alt="" decoding="async" data-amp="1.2" style="left:39.704%;top:62.083%;width:60.296%;z-index:6;transform-origin:99.263% 86.817%"><img class="lf" src="assets/leaves/l6.webp" alt="" decoding="async" data-amp="0.8" style="left:77.333%;top:81%;width:22.074%;z-index:7;transform-origin:79.195% 100%"></div>
+  <div class="wrap">
+    <span class="label rv">The studio</span>
+    <p class="stmt" id="stmt">Vizha means celebration. We design for every South Indian function, from weddings and valaikappu to housewarmings and first birthdays. Choose a design, add your names and dates, and share it with everyone you love.</p>
+    <div class="ways">
+      <div class="rv"><span class="k">Printed invitations</span><h3>Send details, we print</h3><p>Pick a card and a quantity, see the price, and send your details on WhatsApp.</p></div>
+      <div class="rv d1"><span class="k">Digital invitations</span><h3>Edit it yourself</h3><p>Change the words, colours, artwork and photo, in Tamil or English.</p></div>
+      <div class="rv d2"><span class="k">Website invites</span><h3>Five short steps</h3><p>One link with your events, maps, countdown and RSVP, greeting each guest by name.</p></div>
+    </div>
+    <div class="wide rv" id="wide"><div></div></div>
   </div>
 </section>
 
@@ -846,8 +870,8 @@ const wide=$('#wide div');
 function wideP(){const r=wide.parentElement.getBoundingClientRect();wide.style.transform=`translateY(${(r.top/innerHeight-.5)*-50}px)`}
 
 /* ---------- what we create + cursor peek ---------- */
-$('#slist').innerHTML=CREATE.map((c,i)=>`<a class="srow" href="#work" data-k="${c.k}" data-i="${i}"><img class="thumb" src="${im(c.i)}" alt=""><h3>${c.n}</h3>
-  <div><p>${c.d}</p><div class="stags">${c.t.map(x=>`<span>${x}</span>`).join('')}</div></div><span class="go">${AR}</span></a>`).join('');
+$$('.slist').forEach(L=>L.innerHTML=CREATE.map((c,i)=>`<a class="srow" href="#work" data-k="${c.k}" data-i="${i}"><img class="thumb" src="${im(c.i)}" alt=""><h3>${c.n}</h3>
+  <div><p>${c.d}</p><div class="stags">${c.t.map(x=>`<span>${x}</span>`).join('')}</div></div><span class="go">${AR}</span></a>`).join(''));
 const peek=$('#peek');peek.innerHTML=CREATE.map(c=>`<img src="${im(c.i)}" alt="">`).join('');
 const pimgs=$$('#peek img');let tx=0,ty=0,qx=0,qy=0,pk=false;
 $$('.srow').forEach(r=>{
@@ -895,7 +919,14 @@ function switchCat(k,f='All'){
 function openCat(k,f='All'){switchCat(k,f);$('#work').scrollIntoView({behavior:RM?'auto':'smooth'})}
 ktabs.addEventListener('click',e=>{const b=e.target.closest('button');if(b)switchCat(b.dataset.k,b.dataset.k==='album'?'All':curF)});
 kchips.addEventListener('click',e=>{const b=e.target.closest('.chip');if(b)switchCat(cur,b.dataset.f)});
-$$('.srow,.footer a[data-k]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();openCat(a.dataset.k)}));
+$$('.srow,.footer a[data-k]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();const m=document.documentElement.classList.contains('menu');closeMenus();setTimeout(()=>openCat(a.dataset.k),m&&!RM?500:0)}));
+/* mega menu */
+const H=document.documentElement,mgb=$('#mgb'),mega=$('#mega'),scr=document.createElement('div');scr.className='scrimm';document.body.append(scr);
+function setMega(o,focus){H.classList.toggle('mega',o);mgb.setAttribute('aria-expanded',o);mega.inert=!o;mega.setAttribute('aria-hidden',!o);if(!o){peek.classList.remove('show');if(focus)mgb.focus()}}
+function closeMenus(){setMega(false);if(H.classList.contains('menu'))$('#mbtn').click()}
+mgb.addEventListener('click',()=>setMega(!H.classList.contains('mega')));scr.addEventListener('click',()=>setMega(false));
+addEventListener('keydown',e=>{if(e.key==='Escape'&&H.classList.contains('mega'))setMega(false,true)});
+$$('.hnav a,header .wm,header .go').forEach(a=>a.addEventListener('click',()=>setMega(false)));
 kgrid.addEventListener('click',e=>{const b=e.target.closest('[data-all]');if(b)openCat(b.dataset.all,curF);else if(e.target.closest('.stk,.glass-host'))pickSvc('album')});
 /* pick up an invite the visitor already started on this device */
 {const k=VZ.store.keys().filter(x=>x.startsWith('draft:'))[0],it=k&&VZ.find('digital',k.slice(6)),w=!it&&VZ.store.get('web'),nm=d=>[d.a,d.b].filter(Boolean).join(' & ');
@@ -921,7 +952,8 @@ $('#form').addEventListener('submit',e=>{e.preventDefault();
 const rio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');rio.unobserve(e.target)}}),{rootMargin:'0px 0px -10% 0px'});
 $$('.rv').forEach(el=>rio.observe(el));
 
-function onScroll(){hdr();stmtP();wideP()}
+const navA=$$('.hnav a');function navP(){let c='';for(const a of navA){const h=a.getAttribute('href'),el=$(h);if(el&&el.getBoundingClientRect().top<innerHeight*.4)c=h}navA.forEach(a=>a.classList.toggle('cur',a.getAttribute('href')===c))}
+function onScroll(){hdr();stmtP();wideP();navP()}
 addEventListener('scroll',onScroll,{passive:true});
 addEventListener('resize',()=>{layout();onScroll()});
 layout();renderCat('all');onScroll();if(location.hash==='#work')requestAnimationFrame(()=>$('#work').scrollIntoView());
@@ -1121,7 +1153,7 @@ raf=requestAnimationFrame(frame);
   var H=document.documentElement,btn=document.getElementById('mbtn'),m=document.getElementById('menu');
   if(!btn||!m)return;
   var RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var secs=['#top','#create','#work','#about','#love','#start'];
+  var secs=['#top','#work','#about','#love','#start'];
   function mark(){
     var cur='#top';secs.forEach(function(id){var el=document.querySelector(id);if(el&&el.getBoundingClientRect().top<innerHeight*.4)cur=id});
     m.querySelectorAll('.mlist a').forEach(function(a){a.classList.toggle('cur',a.getAttribute('href')===cur)});

@@ -12,6 +12,9 @@
     instagram: ''               // e.g. 'https://www.instagram.com/yourpage/'
   };
 
+  /* the public team code from team.html. Final website links and clean downloads only work once this is filled in */
+  V.teamKey = '';
+
   /* ---------- 2. prices (SAMPLE FIGURES, replace with real ones) ---------- */
   V.samplePrices = true;        // set to false once the prices below are real; hides the "sample prices" note
   V.price = {
@@ -45,7 +48,7 @@
   /* ---------- 4. categories ---------- */
   V.cat = {
     invites: { n: 'Printed invitations', d: 'Choose a card and how many you need. Send us your details on WhatsApp and we print them.', unit: 'card', cta: 'See prices' },
-    digital: { n: 'Digital invitations', d: 'Change the names, colours and artwork yourself, then share the picture on WhatsApp.', cta: 'Edit this design' },
+    digital: { n: 'Digital invitations', d: 'Change the names, colours and artwork yourself, in phone, square or wide sizes.', cta: 'Edit this design' },
     web:     { n: 'Website invites', d: 'Answer a few steps and get one link with your events, maps, countdown and RSVP.', cta: 'Make it yours' },
     album:   { n: 'Album design', d: 'Your edited photographs, laid out spread by spread as a story.' },
     extras:  { n: 'Wedding extras', d: 'Welcome boards, thank you cards and gift boxes that match your invitation.', cta: 'See prices' }
