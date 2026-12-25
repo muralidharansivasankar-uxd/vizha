@@ -1,0 +1,78 @@
+/* Website invite, step by step. Live preview on the right, one link at the end. */
+(function () {
+  var $ = function (s) { return document.querySelector(s); }, q = new URLSearchParams(location.search), item = VZ.find('web', q.get('t')) || VZ.items.filter(function (i) { return i.k === 'web'; })[0];
+  if (q.has('owner')) VZ.store.set('owner', q.get('owner') !== '0'); var OWNER = VZ.store.get('owner') === true;
+  var STEPS = ['Names', 'Family', 'Events', 'Look', 'Share'], step = 0, W, G = [], opened = false, ready = false;
+  var PALS = [{ n: 'Sandal', paper: '#FBF1DF', ink: '#4A1A14', accent: '#7E1420', gold: '#B9822B' }, { n: 'Rose', paper: '#FBE9E6', ink: '#5A2A33', accent: '#A02C50', gold: '#C28C48' }, { n: 'Leaf', paper: '#EFF2E0', ink: '#23402A', accent: '#2F5E38', gold: '#A98535' }, { n: 'Sky', paper: '#EAF1F5', ink: '#1D3A4A', accent: '#17587E', gold: '#B08A3E' }];
+  var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
+  function toast(t) { var e = $('#toast'); e.textContent = t; e.classList.add('on'); clearTimeout(toast.t); toast.t = setTimeout(function () { e.classList.remove('on'); }, 2600); }
+  var K = function () { return VZT.kind[W.kind]; }, I = function () { return W.lang === 'ta' ? 1 : 0; };
+  var FIRST = { wedding: ['Muhurtham', 'முகூர்த்தம்'], engagement: ['Engagement', 'நிச்சயதார்த்தம்'] };
+  function evName(k, i) { return (FIRST[k] || VZT.kind[k].h)[i]; }
+  function fresh(kind, lang) {
+    var s = VZT.sample(kind, lang), i = lang === 'ta' ? 1 : 0, w = { kind: kind, lang: lang, a: s.a, b: s.b, ha: s.ha, hb: s.hb, msg: s.msg, wa: '', pal: PALS[0], on: { fam: 1, count: 1, rsvp: 1, petals: 1 }, smp: { a: 1, b: 1, ha: 1, hb: 1, msg: 1 }, ev: [{ n: evName(kind, i), d: s.date, t: s.time, v: s.venue, ad: s.addr, m: '', smp: 1 }] };
+    if (kind === 'wedding') w.ev.push({ n: ['Reception', 'வரவேற்பு'][i], d: '2027-02-13', t: '18:30', v: s.venue, ad: s.addr, m: '', smp: 1 });
+    return w;
+  }
+  function start(kind, lang) {
+    var w = fresh(kind, lang), my = VZ.store.get('details');
+    if (my && my.kind === kind) { ['a', 'b', 'ha', 'hb', 'msg'].forEach(function (k) { if (my.f[k]) { w[k] = my.f[k]; delete w.smp[k]; } }); var e = w.ev[0], f = my.f; if (f.date) { e.d = f.date; delete e.smp; w.ev.length = 1; } if (f.time) e.t = f.time; if (f.venue) { e.v = f.venue; e.ad = f.addr || ''; } if (f.map) e.m = f.map; }
+    return w;
+  }
+  function relang(lang) { var s = fresh(W.kind, lang); Object.keys(W.smp).forEach(function (k) { W[k] = s[k]; }); W.ev.forEach(function (e, i) { if (e.smp && s.ev[i]) W.ev[i] = s.ev[i]; else { [0, 1].forEach(function (j) { if (e.n === evName(W.kind, j)) e.n = evName(W.kind, lang === 'ta' ? 1 : 0); }); } }); W.lang = lang; }
+  var sv; function save() { clearTimeout(sv); sv = setTimeout(function () { VZ.store.set('web', W); var f = {}; ['a', 'b', 'ha', 'hb', 'msg'].forEach(function (k) { if (!W.smp[k] && W[k]) f[k] = W[k]; }); var e = W.ev[0]; if (e && !e.smp) { f.date = e.d; f.time = e.t; f.venue = e.v; f.addr = e.ad; f.map = e.m; } if (Object.keys(f).length) VZ.store.set('details', { kind: W.kind, lang: W.lang, f: Object.assign((VZ.store.get('details') || {}).kind === W.kind ? VZ.store.get('details').f : {}, f) }); }, 300); }
+  function push(at, guest) { if (ready) $('#fr').contentWindow.postMessage({ vizha: clean(), open: opened, at: at, guest: guest || '' }, location.origin); }
+  function clean() { var w = JSON.parse(JSON.stringify(W)); delete w.smp; w.ev.forEach(function (e) { delete e.smp; }); if (!K().two) { w.b = ''; w.hb = ''; } return w; }
+  addEventListener('message', function (e) { if (e.origin === location.origin && e.data && e.data.vizhaReady) { ready = true; if (W) push(); } });
+  var AT = ['.cov', '.fam', '.evs', null, null];
+
+  function inp(k, label, area, type) { var s = W.smp[k]; return '<div class="f"><label class="fl" for="w-' + k + '">' + label + '</label>' + (area ? '<textarea id="w-' + k + '" data-k="' + k + '" rows="2" placeholder="' + esc(s ? W[k] : '') + '">' + esc(s ? '' : W[k]) + '</textarea>' : '<input id="w-' + k + '" data-k="' + k + '" type="' + (type || 'text') + '" placeholder="' + esc(s ? W[k] : '') + '" value="' + esc(s ? '' : W[k]) + '" autocomplete="off">') + '</div>'; }
+  var F = [
+    function () { var k = K(); return '<h1>Whose vizha is it?</h1><p class="hint">Watch the preview change as you type. The grey words are samples.</p><div class="f"><label class="fl" for="kind">Function</label><select id="kind">' + item.fn.map(function (f) { return '<option value="' + f + '"' + (f === W.kind ? ' selected' : '') + '>' + VZ.fn[f].n + ' · ' + VZ.fn[f].ta + '</option>'; }).join('') + '</select></div><p class="fl">Language guests will see</p><div class="seg" role="group" aria-label="Language"><button type="button" data-lang="en" aria-pressed="' + !I() + '">English</button><button type="button" data-lang="ta" aria-pressed="' + !!I() + '">தமிழ்</button></div>' + inp('a', k.a[0]) + (k.two ? inp('b', k.b[0]) : ''); },
+    function () { var k = K(); return '<h1>Who is inviting?</h1><p class="hint">Add the parents or hosts, and a short message for your guests.</p>' + inp('ha', k.two ? k.a[0] + '’s family' : 'Hosts', 1) + (k.two ? inp('hb', k.b[0] + '’s family', 1) : '') + inp('msg', 'Invitation message', 1); },
+    function () { return '<h1>When and where?</h1><p class="hint">Put your main event first: its date goes on the cover and the countdown. Guests get a map and calendar button for every event.</p>' + W.ev.map(function (e, i) { var s = e.smp, f = function (k, l, t, ph) { return '<div class="f"><label class="fl" for="e' + i + k + '">' + l + '</label><input id="e' + i + k + '" data-e="' + i + '" data-p="' + k + '" type="' + (t || 'text') + '" value="' + esc(s && (k === 'v' || k === 'ad') ? '' : e[k]) + '" placeholder="' + esc(ph || (s ? e[k] : '')) + '" autocomplete="off"></div>'; }; return '<div class="evc"><div class="h"><b>' + (i ? 'Event ' + (i + 1) : 'Main event') + '</b>' + (W.ev.length > 1 ? '<button type="button" data-rm="' + i + '">Remove</button>' : '') + '</div>' + f('n', 'Event name') + '<div class="two">' + f('d', 'Date', 'date') + f('t', 'Time', 'time') + '</div>' + f('v', 'Venue') + f('ad', 'Area and city') + f('m', 'Google Maps link <small>(optional)</small>', 'url', 'Paste the link from Google Maps') + '</div>'; }).join('') + (W.ev.length < 6 ? '<button class="btn line" type="button" data-addev>Add another event</button>' : ''); },
+    function () { var t = function (k, a, b) { return '<label class="tg"><span><b>' + a + '</b><span class="hint">' + b + '</span></span><input type="checkbox" role="switch" data-on="' + k + '"' + (W.on[k] ? ' checked' : '') + '></label>'; }; return '<h1>How should it look?</h1><p class="hint">Pick a colour and choose what guests see.</p><div class="pals">' + PALS.map(function (p, i) { return '<button class="pal" type="button" data-pal="' + i + '" aria-pressed="' + (p.n === W.pal.n) + '"><span>' + [p.paper, p.accent, p.gold].map(function (c) { return '<i style="background:' + c + '"></i>'; }).join('') + '</span><b>' + p.n + '</b></button>'; }).join('') + '</div>' + t('count', 'Countdown', 'Days, hours and minutes to the main event') + t('fam', 'Family names', 'Parents or hosts under your names') + t('petals', 'Falling petals', 'Soft petals over the page') + t('rsvp', 'RSVP on WhatsApp', 'Guests reply to your number in one tap') + (W.on.rsvp ? '<div class="f" style="margin-top:18px"><label class="fl" for="w-wa">WhatsApp number for replies <small>with country code</small></label><input id="w-wa" data-k="wa" type="tel" inputmode="tel" value="' + esc(W.wa) + '" placeholder="91 98765 43210"></div>' : ''); },
+    function () {
+      var N = { a: K().a[0], b: K().two ? K().b[0] : '', ha: 'family', hb: '' }, miss = Object.keys(N).filter(function (k) { return N[k] && W.smp[k]; }).map(function (k) { return N[k].toLowerCase(); }); if (W.ev.some(function (e) { return e.smp; })) miss.push('events');
+      return '<h1>Share it</h1><p class="hint">Try the link yourself first. It carries a small “Draft” label until you order.</p>' + (miss.length ? '<p class="chk"><b style="font-weight:500">Still showing sample words:</b> ' + miss.join(', ') + '. <button type="button" data-go="' + (W.smp.a || W.smp.b ? 0 : W.smp.ha ? 1 : 2) + '">Fill these in</button></p>' : '') + (W.on.rsvp && !W.wa ? '<p class="chk">RSVP stays hidden until you add a WhatsApp number. <button type="button" data-go="3">Add it</button></p>' : '') +
+        '<div class="box"><h2>Your website link</h2><div class="lk"><input class="inp" id="lnk" readonly aria-label="Your website link"><button class="hb" type="button" data-x="copy" style="height:50px">Copy</button></div><a class="hb" id="try" target="_blank" rel="noopener" href="#">Open the website</a></div>' +
+        '<div class="box"><h2>Greet each guest by name</h2><p class="hint">Add a name and that guest’s link opens with “Dear …”.</p><form class="lk" id="gf"><input class="inp" id="gn" aria-label="Guest name" placeholder="e.g. Ramesh uncle and family" autocomplete="off"><button class="hb fill" style="height:50px">Add</button></form><ul class="gl" id="gl"></ul></div>' +
+        '<a class="btn wide" id="ord" target="_blank" rel="noopener" href="#">Order on WhatsApp, ' + VZ.rs(VZ.price.web) + '</a><p class="hint" style="margin-top:12px">We check your details, share the payment details, and send the final link without the label.</p>' + (OWNER ? '<p class="hint" style="margin-top:12px"><b style="font-weight:500">Vizha team:</b> links on this page are final, with no draft label.</p>' : '');
+    }];
+  async function link(edit) { var w = clean(); if (!OWNER) w.dr = 1; if (edit) w.smp = W.smp; return new URL(edit ? 'website.html?t=' + item.s + '#' : 'invite.html#', location.href).href + await VZ.pack(w); }
+  async function share() {
+    var u = await link(), ed = await link(1); if (step !== 4) return; $('#lnk').value = u; $('#try').href = u; var f = W.ev[0] || {};
+    $('#ord').href = VZ.wa('Hi Vizha! I want to order this website invite.\n\nDesign: ' + item.t + ' (' + VZ.fn[W.kind].n + ')\nPrice: ' + VZ.rs(VZ.price.web) + '\nName: ' + W.a + (K().two ? ' & ' + W.b : '') + '\nMain event: ' + [f.n, VZ.date(f.d), VZ.time(f.t)].filter(Boolean).join(', ') + '\n\nMy website: ' + ed);
+    $('#gl').innerHTML = G.map(function (g, i) { return '<li><span>' + esc(g) + '</span><button class="hb" type="button" data-gc="' + i + '">Copy link</button><button class="hb" type="button" data-gw="' + i + '">WhatsApp</button></li>'; }).join(''); share.u = u;
+  }
+  function show(focus) {
+    $('#steps').innerHTML = STEPS.map(function (s, i) { return '<li class="' + (i < step ? 'd' : i === step ? 'c' : '') + '"><button type="button" data-go="' + i + '"' + (i === step ? ' aria-current="step"' : '') + '>' + s + '</button></li>'; }).join('');
+    $('#form').innerHTML = F[step](); $('#nav').innerHTML = (step ? '<button class="btn line" type="button" data-go="' + (step - 1) + '">Back</button>' : '') + (step < 4 ? '<button class="btn" type="button" data-go="' + (step + 1) + '">Next: ' + STEPS[step + 1].toLowerCase() + '</button>' : '');
+    if (step === 4) share(); if (focus) { scrollTo({ top: 0 }); if (step > 0) opened = true; push(AT[step]); }
+  }
+  document.addEventListener('click', async function (ev) {
+    var b = ev.target.closest('button'); if (!b) return; var d = b.dataset;
+    if (d.go) { step = +d.go; return show(1); }
+    if (d.lang) { relang(d.lang); show(); push(); return save(); }
+    if (d.pal) { W.pal = PALS[+d.pal]; show(); push(); return save(); }
+    if (d.rm) { W.ev.splice(+d.rm, 1); show(); push('.evs'); return save(); }
+    if ('addev' in d) { var l = W.ev[W.ev.length - 1] || {}; W.ev.push({ n: '', d: l.d || '', t: '', v: l.smp ? '' : l.v || '', ad: l.smp ? '' : l.ad || '', m: l.smp ? '' : l.m || '' }); show(); push(); var x = $('#e' + (W.ev.length - 1) + 'n'); x && x.focus(); return save(); }
+    if (d.x === 'copy') return copy(share.u);
+    if (d.gc) return copy(share.u + '&g=' + encodeURIComponent(G[d.gc]));
+    if (d.gw) return void window.open(VZ.wa((I() ? 'அன்புள்ள ' + G[d.gw] + ', எங்கள் விழாவிற்கு அன்புடன் அழைக்கிறோம்.' : 'Dear ' + G[d.gw] + ', you are invited to our ' + VZ.fn[W.kind].n.toLowerCase() + '.') + '\n' + share.u + '&g=' + encodeURIComponent(G[d.gw]), ''), '_blank', 'noopener');
+    if (b.id === 'pvb') { $('#ph').classList.add('on'); opened = true; push(AT[step]); } if (b.id === 'pvx') $('#ph').classList.remove('on');
+  });
+  async function copy(t) { try { await navigator.clipboard.writeText(t); toast('Link copied'); } catch (e) { prompt('Copy this link', t); } }
+  document.addEventListener('submit', function (e) { if (e.target.id !== 'gf') return; e.preventDefault(); var v = $('#gn').value.trim(); if (!v) return; G.push(v); VZ.store.set('guests', G); $('#gn').value = ''; share(); push('.cov', v); });
+  document.addEventListener('input', function (ev) {
+    var t = ev.target, d = t.dataset; if (d.k) { W[d.k] = t.value; delete W.smp[d.k]; } else if (d.e) { var e = W.ev[+d.e]; if (e.smp) { delete e.smp; if (d.p !== 'v') { e.v = ''; } if (d.p !== 'ad') e.ad = ''; } e[d.p] = t.value; } else return; push(); save();
+  });
+  document.addEventListener('change', function (ev) { var t = ev.target; if (t.id === 'kind') { var k = t.value, p = W.pal, l = W.lang, o = W; W = start(k, l); W.pal = p; W.on = o.on; W.wa = o.wa; show(); push(); save(); } if (t.dataset.on) { W.on[t.dataset.on] = t.checked ? 1 : 0; if (t.dataset.on === 'rsvp') show(); push({ count: '.cnt', fam: '.fam', rsvp: '.rs' }[t.dataset.on]); save(); } });
+  (async function () {
+    var h = location.hash.slice(1); if (h) { try { W = await VZ.unpack(h); W.smp = W.smp || {}; delete W.dr; history.replaceState(null, '', location.pathname + location.search); } catch (e) { toast('That link looks incomplete, so this is a fresh start'); } }
+    if (!W) { W = VZ.store.get('web'); var fn = q.get('fn'); if (!W || !W.ev || (fn && W.kind !== fn && VZ.fn[fn])) { var my = VZ.store.get('details') || {}; W = start(VZ.fn[fn] ? fn : 'wedding', my.lang || 'en'); } }
+    G = VZ.store.get('guests') || []; show(); push();
+  })();
+  addEventListener('hashchange', function () { if (location.hash.length > 1) location.reload(); });
+  window.VZW = { link: link };
+})();
