@@ -1,7 +1,10 @@
 /* Digital invite editor: details, words, colours, artwork, photo */
 (function () {
   var $ = function (s, r) { return (r || document).querySelector(s); }, $$ = function (s, r) { return [].slice.call((r || document).querySelectorAll(s)); };
-  var q = new URLSearchParams(location.search), D = VZD, slug = q.get('t'), item = VZ.find('digital', slug) || VZ.items.filter(function (i) { return i.k === 'digital'; })[0];
+  var q = new URLSearchParams(location.search), D = VZD, slug = q.get('t'), item = VZ.find('digital', slug) || (slug ? null : VZ.items.filter(function (i) { return i.k === 'digital'; })[0]);
+  if (!item) return location.replace('404.html');
+  var WITH = VZ.withCard(q.get('with')); if (WITH && WITH.match !== item.s) WITH = null; if (WITH) VZ.store.set('with:' + item.s, WITH.s);
+  var PRICE = WITH ? 'free with your ' + WITH.t + ' cards' : VZ.rs(VZ.price.digital) + ' for both pages';
   slug = item.s;
   var OWNER = false; // becomes true only in the Vizha team's own browser (team.html)
   var doc, page = 0, sel = null, tab = 'details', artMode = 'swap', boxes = {}, undo = [], redo = [], scale = .3, dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -133,9 +136,9 @@
   var UN = '<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 3L2.5 6.5 6 10M3 6.5h6.5a4 4 0 010 8H7"/></svg>';
   function barUI() {
     $('#bar').innerHTML = '<button class="ic" type="button" data-b="undo" aria-label="Undo"' + (undo.length ? '' : ' disabled') + '>' + UN + '</button><button class="ic" type="button" data-b="redo" aria-label="Redo"' + (redo.length ? '' : ' disabled') + ' style="transform:scaleX(-1)">' + UN + '</button><i></i>' +
-      doc.pages.map(function (p, i) { return '<button class="hb' + (i === page ? ' on' : '') + '" type="button" data-b="p' + i + '">' + ['Cover', 'Details'][i] + '</button>'; }).join('');
+      doc.pages.map(function (p, i) { return '<button class="hb' + (i === page ? ' on' : '') + '" type="button" data-b="p' + i + '">' + ['Page 1', 'Page 2'][i] + '</button>'; }).join('') + '<button class="hb big" type="button" data-b="big">' + (document.body.classList.contains('bigv') ? 'Done' : 'Enlarge') + '</button>';
   }
-  $('#bar').addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b) return; var a = b.dataset.b; if (a === 'undo') step(undo, redo); else if (a === 'redo') step(redo, undo); else { page = +a.slice(1); sel = null; barUI(); paneUI(); draw(); } });
+  $('#bar').addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b) return; var a = b.dataset.b; if (a === 'undo') step(undo, redo); else if (a === 'redo') step(redo, undo); else if (a === 'big') { document.body.classList.toggle('bigv'); barUI(); layout(); draw(); } else { page = +a.slice(1); sel = null; barUI(); paneUI(); draw(); } });
 
   var ICON = { story: [9, 15], post: [11, 14], square: [13, 13], wide: [17, 10] };
   function sizeUI() { $('#sizes').innerHTML = Object.keys(D.sizes).map(function (k) { var z = D.sizes[k], c = ICON[k], on = (doc.size || 'story') === k; return '<button type="button" data-z="' + k + '" aria-pressed="' + on + '" title="' + z.d + '"><svg width="20" height="18" viewBox="0 0 20 18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="' + (20 - c[0]) / 2 + '" y="' + (18 - c[1]) / 2 + '" width="' + c[0] + '" height="' + c[1] + '" rx="1.5"/></svg>' + z.n + '</button>'; }).join(''); }
@@ -267,13 +270,13 @@
   $('#finish').addEventListener('click', async function () {
     flush(); var N = NAMES(), miss = Object.keys(N).filter(function (k) { return N[k] && doc.smp[k]; }), photo = doc.pages.some(function (p) { return p.els.some(function (e) { return e.k === 'photo'; }); });
     var past = doc.f.date && !doc.smp.date && new Date(doc.f.date + 'T23:59') < new Date();
-    fin.innerHTML = '<button class="ic x" type="button" data-x="close" aria-label="Close"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 4l8 8M12 4l-8 8"/></svg></button><div class="fin"><div class="pv"></div><div class="bd"><h2>Your invite is nearly ready</h2><p class="hint">' + item.t + ', ' + Z().n.toLowerCase() + ' size, ' + VZ.rs(VZ.price.digital) + ' for both pages.</p>' +
+    fin.innerHTML = '<button class="ic x" type="button" data-x="close" aria-label="Close"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 4l8 8M12 4l-8 8"/></svg></button><div class="fin"><div class="pv"></div><div class="bd"><h2>Your invite is nearly ready</h2><p class="hint">' + item.t + ', ' + Z().n.toLowerCase() + ' size, ' + PRICE + '.</p>' +
       (miss.length ? '<div class="chk"><b>Still showing sample words:</b> ' + miss.map(function (k) { return N[k].toLowerCase(); }).join(', ') + '. <button type="button" data-x="fix">Fill these in</button></div>' : past ? '<div class="chk"><b>Please check the date.</b> ' + VZ.date(doc.f.date) + ' has already passed. <button type="button" data-x="fix">Change it</button></div>' : '<div class="chk">Read the names, date and time once more before you send it.</div>') +
-      '<ol><li>Send us the design on WhatsApp.' + (photo ? ' Attach your photo in the same chat.' : '') + '</li><li>We check it with you and share the payment details.</li><li>You get the clean picture and PDF to share.</li></ol>' +
-      '<a class="btn wide" id="ord" target="_blank" rel="noopener" href="#">Order on WhatsApp, ' + VZ.rs(VZ.price.digital) + '</a><p class="hint" style="margin-top:12px;text-align:center">The “VIZHA” marks are only on this preview. Your final files are clean.</p>' +
-      (OWNER ? '<div class="own"><p class="fl">Vizha team: final files</p><div class="more" style="margin:0"><button class="hb" type="button" data-x="png0">Cover PNG</button><button class="hb" type="button" data-x="png1">Details PNG</button><button class="hb" type="button" data-x="pdf">PDF</button></div></div>' : '') + '</div></div>';
+      '<ol><li>Send us the design on WhatsApp.' + (photo ? ' Attach your photo in the same chat.' : '') + '</li><li>We check it with you and ' + (WITH ? 'send it with your card order' : 'share the payment details') + '.</li><li>You get the clean picture and PDF to share.</li></ol>' +
+      '<a class="btn wide" id="ord" target="_blank" rel="noopener" href="#">' + (WITH ? 'Send on WhatsApp' : 'Order on WhatsApp, ' + VZ.rs(VZ.price.digital)) + '</a><p class="hint" style="margin-top:12px;text-align:center">The “VIZHA” marks are only on this preview. Your final files are clean.</p>' +
+      (OWNER ? '<div class="own"><p class="fl">Vizha team: final files</p><div class="more" style="margin:0"><button class="hb" type="button" data-x="png0">Page 1 PNG</button><button class="hb" type="button" data-x="png1">Page 2 PNG</button><button class="hb" type="button" data-x="pdf">PDF</button></div></div>' : '') + '</div></div>';
     fin.showModal(); var u = await link(), f = doc.f, who = f.b && K().two ? f.a + ' & ' + f.b : f.a;
-    $('#ord').href = VZ.wa('Hi Vizha! I want to order this digital invite.\n\nDesign: ' + item.t + ' (' + VZ.fn[doc.kind].n + ')\nSize: ' + Z().n + '\nPrice: ' + VZ.rs(VZ.price.digital) + '\nName: ' + who + '\nDate: ' + VZ.date(f.date) + ', ' + VZ.time(f.time) + '\nVenue: ' + [f.venue, f.addr].filter(Boolean).join(', ') + '\n\nFor the Vizha team: ' + u);
+    $('#ord').href = VZ.wa('Hi Vizha! I want to order this digital invite.\n\nDesign: ' + item.t + ' (' + VZ.fn[doc.kind].n + ')\nSize: ' + Z().n + '\nPrice: ' + (WITH ? 'free with my printed cards, ' + WITH.t : VZ.rs(VZ.price.digital)) + '\nName: ' + who + '\nDate: ' + VZ.date(f.date) + ', ' + VZ.time(f.time) + '\nVenue: ' + [f.venue, f.addr].filter(Boolean).join(', ') + '\n\nFor the Vizha team: ' + u);
     var pv = $('.pv', fin); for (var i = 0; i < doc.pages.length; i++) { var c = await D.export(doc, i, !OWNER, .4); pv.appendChild(c); } pv.classList.toggle('stack', Z().W >= Z().H); VZ.guard(pv);
   });
   fin.addEventListener('click', async function (ev) {

@@ -58,3 +58,8 @@ dialog{border:0;padding:0;margin:auto;color:var(--ink);background:var(--cream);b
 .seg.al{margin-bottom:0}.seg.al button{display:flex;align-items:center;justify-content:center;gap:8px;font-size:14px}
 .fin .pv.stack{flex-direction:column}.fin .pv.stack canvas{width:min(100%,300px)}
 @media (max-width:900px){.sizes{padding:10px 10px 0;justify-content:safe center}.sizes button{height:34px;padding:0 11px 0 7px;font-size:13px}}
+
+.fin h2{padding-right:44px}
+.bar .big{display:none}
+@media (max-width:900px){.bar .big{display:inline-flex}.bigv .work{grid-template-rows:minmax(0,1fr)}.bigv .panel{display:none}}
+@media (max-width:360px){.bar{gap:5px}.bar i{margin:0}.bar .hb{padding:0 10px}}

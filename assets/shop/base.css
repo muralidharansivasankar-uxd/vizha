@@ -25,7 +25,7 @@ a{color:inherit;text-decoration:none}button,input,select,textarea{font:inherit;c
 .top{position:sticky;top:0;z-index:40;height:62px;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:0 var(--pad);background:rgba(251,241,228,.9);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border-bottom:1px solid rgba(51,9,15,.08)}
 .top .wm{font:400 clamp(22px,1.9vw,27px)/1 var(--logo);letter-spacing:.16em}
 .top .acts{display:flex;align-items:center;gap:8px}
-.hb{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:36px;padding:0 16px;border-radius:999px;font:400 11px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;white-space:nowrap;box-shadow:inset 0 0 0 1px rgba(51,9,15,.3);transition:background .3s,color .3s,box-shadow .3s}
+.hb{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:36px;padding:0 16px;border-radius:999px;font:400 12px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;white-space:nowrap;box-shadow:inset 0 0 0 1px rgba(51,9,15,.3);transition:background .3s,color .3s,box-shadow .3s}
 .hb:hover{box-shadow:inset 0 0 0 1px var(--ink)}.hb:disabled{opacity:.35;cursor:default}
 .hb.on,.hb.fill{background:var(--red);color:var(--cream);box-shadow:none}.hb.fill:hover{background:var(--red-d)}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:52px;padding:8px 26px;border-radius:999px;font-weight:500;font-size:16px;line-height:1.25;text-align:center;position:relative;overflow:hidden;isolation:isolate;background:var(--red);color:var(--cream);transition:color .4s var(--ease)}

@@ -1,11 +1,13 @@
 /* Website invite, step by step. Live preview on the right, one link at the end. */
 (function () {
   var $ = function (s) { return document.querySelector(s); }, q = new URLSearchParams(location.search), item = VZ.find('web', q.get('t')) || VZ.items.filter(function (i) { return i.k === 'web'; })[0];
+  var WITH = VZ.withCard(q.get('with')), PR = WITH ? VZ.offer.web : VZ.price.web;
   var OWNER = false; // true only in the Vizha team's own browser (team.html)
   var STEPS = ['Names', 'Family', 'Events', 'Look', 'Order'], step = 0, W, opened = false, ready = false;
   var PALS = [{ n: 'Sandal', paper: '#FBF1DF', ink: '#4A1A14', accent: '#7E1420', gold: '#B9822B' }, { n: 'Rose', paper: '#FBE9E6', ink: '#5A2A33', accent: '#A02C50', gold: '#C28C48' }, { n: 'Leaf', paper: '#EFF2E0', ink: '#23402A', accent: '#2F5E38', gold: '#A98535' }, { n: 'Sky', paper: '#EAF1F5', ink: '#1D3A4A', accent: '#17587E', gold: '#B08A3E' }];
   var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
-  function toast(t) { var e = $('#toast'); e.textContent = t; e.classList.add('on'); clearTimeout(toast.t); toast.t = setTimeout(function () { e.classList.remove('on'); }, 2600); }
+  var gone = null;
+  function toast(t, undo) { var e = $('#toast'); e.textContent = t; if (undo) e.insertAdjacentHTML('beforeend', ' <button type="button" data-x="undo">Undo</button>'); e.classList.add('on'); clearTimeout(toast.t); toast.t = setTimeout(function () { e.classList.remove('on'); }, undo ? 7000 : 2600); }
   var K = function () { return VZT.kind[W.kind]; }, I = function () { return W.lang === 'ta' ? 1 : 0; };
   var FIRST = { wedding: ['Muhurtham', 'முகூர்த்தம்'], engagement: ['Engagement', 'நிச்சயதார்த்தம்'] };
   function evName(k, i) { return (FIRST[k] || VZT.kind[k].h)[i]; }
@@ -38,15 +40,15 @@
       if (OWNER) return '<h1>Final link</h1><p class="hint">You are in the Vizha team view. Send these only after the customer has paid.</p>' + warn +
         '<div class="box"><h2>Website link</h2><p class="hint">Opens for every guest, with no preview marks.</p><div class="lk"><input class="inp" id="lnk" readonly aria-label="Final website link"><button class="hb" type="button" data-x="copy" style="height:50px">Copy</button></div><a class="hb" id="try" target="_blank" rel="noopener" href="#">Open the website</a></div>' +
         '<div class="box"><h2>Guest name page</h2><p class="hint">Send this too. The family adds their guests’ names there and gets a “Dear …” link for each one.</p><div class="lk" style="margin:0"><input class="inp" id="glk" readonly aria-label="Guest name page link"><button class="hb" type="button" data-x="copyg" style="height:50px">Copy</button></div></div>';
-      return '<h1>Get your link</h1><p class="hint">Check everything in the preview once more. We send the working link after payment.</p>' + warn +
-        '<div class="box"><h2>' + item.t + ', ' + VZ.rs(VZ.price.web) + '</h2><ol class="ol"><li>Send us your website on WhatsApp.</li><li>We check it with you and share the payment details.</li><li>You get the final link, and a page to greet each guest by name.</li></ol></div>' +
-        '<a class="btn wide" id="ord" target="_blank" rel="noopener" href="#">Order on WhatsApp, ' + VZ.rs(VZ.price.web) + '</a>';
+      return '<h1>Order your website</h1><p class="hint">Check everything in the preview once more. We send the working link after payment.</p>' + warn +
+        '<div class="box"><h2>' + item.t + ', ' + VZ.rs(PR) + '</h2><ol class="ol"><li>Send us your website on WhatsApp.</li><li>We check it with you and share the payment details.</li><li>You get the final link, and a page to greet each guest by name.</li></ol></div>' +
+        '<a class="btn wide" id="ord" target="_blank" rel="noopener" href="#">Order on WhatsApp, ' + VZ.rs(PR) + '</a>';
     }];
   async function link(edit) { var w = clean(); if (edit) { w.smp = W.smp; return new URL('website.html?t=' + item.s + '#', location.href).href + await VZ.pack(w); } return new URL('invite.html#', location.href).href + await VZ.sign(await VZ.pack(w)); }
   async function share() {
     if (OWNER) { var u = await link(); if (step !== 4) return; $('#lnk').value = u; $('#try').href = u; $('#glk').value = u.replace('invite.html', 'guests.html'); return; }
     var ed = await link(1); if (step !== 4) return; var f = W.ev[0] || {};
-    $('#ord').href = VZ.wa('Hi Vizha! I want to order this website invite.\n\nDesign: ' + item.t + ' (' + VZ.fn[W.kind].n + ')\nPrice: ' + VZ.rs(VZ.price.web) + '\nName: ' + W.a + (K().two ? ' & ' + W.b : '') + '\nMain event: ' + [f.n, VZ.date(f.d), VZ.time(f.t)].filter(Boolean).join(', ') + '\n\nFor the Vizha team: ' + ed);
+    $('#ord').href = VZ.wa('Hi Vizha! I want to order this website invite.\n\nDesign: ' + item.t + ' (' + VZ.fn[W.kind].n + ')\nPrice: ' + VZ.rs(PR) + (WITH ? ', with my printed cards, ' + WITH.t : '') + '\nName: ' + W.a + (K().two ? ' & ' + W.b : '') + '\nMain event: ' + [f.n, VZ.date(f.d), VZ.time(f.t)].filter(Boolean).join(', ') + '\n\nFor the Vizha team: ' + ed);
   }
   function show(focus) {
     $('#steps').innerHTML = STEPS.map(function (s, i) { return '<li class="' + (i < step ? 'd' : i === step ? 'c' : '') + '"><button type="button" data-go="' + i + '"' + (i === step ? ' aria-current="step"' : '') + '>' + s + '</button></li>'; }).join('');
@@ -55,10 +57,11 @@
   }
   document.addEventListener('click', async function (ev) {
     var b = ev.target.closest('button'); if (!b) return; var d = b.dataset;
-    if (d.go) { step = +d.go; return show(1); }
+    if (d.go) { if (+d.go !== step) { step = +d.go; history.pushState({ s: step }, ''); VZ.store.set('webstep', step); } return show(1); }
+    if (d.x === 'undo') { if (gone) { W.ev.splice(gone[0], 0, gone[1]); gone = null; $('#toast').classList.remove('on'); show(); push('.evs'); save(); } return; }
     if (d.lang) { relang(d.lang); show(); push(); return save(); }
     if (d.pal) { W.pal = PALS[+d.pal]; show(); push(); return save(); }
-    if (d.rm) { W.ev.splice(+d.rm, 1); show(); push('.evs'); return save(); }
+    if (d.rm) { gone = [+d.rm, W.ev.splice(+d.rm, 1)[0]]; toast('Event removed', 1); show(); push('.evs'); return save(); }
     if ('addev' in d) { var l = W.ev[W.ev.length - 1] || {}; W.ev.push({ n: '', d: l.d || '', t: '', v: l.smp ? '' : l.v || '', ad: l.smp ? '' : l.ad || '', m: l.smp ? '' : l.m || '' }); show(); push(); var x = $('#e' + (W.ev.length - 1) + 'n'); x && x.focus(); return save(); }
     if (d.x === 'copy') return copy($('#lnk').value); if (d.x === 'copyg') return copy($('#glk').value);
     if (d.dv) { device(d.dv); return void setTimeout(function () { push(AT[step]); }, 550); }
@@ -81,8 +84,9 @@
   (async function () {
     var h = location.hash.slice(1); if (h) { try { W = await VZ.unpack(h); W.smp = W.smp || {}; delete W.dr; history.replaceState(null, '', location.pathname + location.search); } catch (e) { toast('That link looks incomplete, so this is a fresh start'); } }
     if (!W) { W = VZ.store.get('web'); var fn = q.get('fn'); if (!W || !W.ev || (fn && W.kind !== fn && VZ.fn[fn])) { var my = VZ.store.get('details') || {}; W = start(VZ.fn[fn] ? fn : 'wedding', my.lang || 'en'); } }
-    OWNER = await VZ.isTeam(); VZ.guard($('#ph')); if (OWNER && h) step = 4; show(); push(); device(dv);
+    OWNER = await VZ.isTeam(); VZ.guard($('#ph')); if (OWNER && h) step = 4; else if (!h && VZ.store.get('web') && !q.get('fn')) step = Math.min(4, VZ.store.get('webstep') || 0); history.replaceState({ s: step }, ''); show(step ? 1 : 0); push(); device(dv);
   })();
+  addEventListener('popstate', function (e) { if (W && e.state && 's' in e.state) { step = e.state.s; VZ.store.set('webstep', step); show(1); } });
   addEventListener('hashchange', function () { if (location.hash.length > 1) location.reload(); });
   window.VZW = { link: link };
 })();
