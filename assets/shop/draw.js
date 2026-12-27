@@ -13,7 +13,7 @@
     if (!doc.size || doc.size === 'story') return e; doc.alt = doc.alt || {}; var A = doc.alt[doc.size] = doc.alt[doc.size] || {};
     return A[e.id] || (A[e.id] = flow(doc, pi, e));
   };
-  var SCENE = { 'temple-tank': 1, 'gopuram-street': 1, valley: 1 }, TOP = { marigold: 1, thoranam: 1, 'arch-garland': 1 }, AROUND = { 'floral-frame': 1, 'arch-garland': 1 };
+  var SCENE = { 'garden-ivory': 1, 'garden-maroon': 1, 'garden-navy': 1, 'temple-tank': 1, 'gopuram-street': 1, valley: 1 }, HANG = { marigold: 1, filigree: 1, 'bell-garland': 1 }, TOP = { filigree: 1, 'bell-garland': 1, marigold: 1, thoranam: 1, 'arch-garland': 1 }, AROUND = { 'floral-frame': 1, 'arch-garland': 1 };
   function inText(e) { return e.k === 'text' || e.k === 'qr' || e.k === 'vec' && e.a !== 'frame' && e.a !== 'kolam'; }
   function flow(doc, pi, e) {
     var Z = D.dim(doc), W = Z.W, H = Z.H, k = H / 1920, P = doc.pages[pi], els = P.els.filter(function (x) { return !x.hide; }), g = { x: e.x, y: e.y, w: e.w }, wide = doc.size === 'wide', X = function (m) { return W / 2 + (e.x - 540) * m; };
@@ -26,13 +26,13 @@
     /* details page: two columns, names on one side, date and place on the other */
     if (pi === 1 && doc.size !== 'post' && div) {
       if (inText(e)) {
-        var m = wide ? .98 : .7, right = e.y > div.y, cx = right ? W * .73 : W * .27, col = wide ? 700 : 430, A = T.filter(function (x) { return x !== div && (x.y > div.y) === right && !(x.k === 'qr' && !(x.u || doc.f.map)); }), a0 = Math.min.apply(0, A.map(function (x) { return x.y - (x.h || x.w) / 2; })), a1 = Math.max.apply(0, A.map(function (x) { return x.y + (x.h || x.w) / 2; }));
-        m = Math.min(m, H * (wide ? .8 : .7) / (a1 - a0));
+        var m = wide ? .98 : .7, right = e.y > div.y, tight = P.bg.pat && !wide, cx = right ? W * (tight ? .685 : .73) : W * (tight ? .315 : .27), col = wide ? 700 : tight ? 340 : 430, A = T.filter(function (x) { return x !== div && (x.y > div.y) === right && !(x.k === 'qr' && !(x.u || doc.f.map)); }), a0 = Math.min.apply(0, A.map(function (x) { return x.y - (x.h || x.w) / 2; })), a1 = Math.max.apply(0, A.map(function (x) { return x.y + (x.h || x.w) / 2; }));
+        m = Math.min(tight ? .6 : m, H * (wide ? P.bg.pat ? .66 : .8 : .7) / (a1 - a0));
         if (e === div) { g.x = W / 2; g.y = H / 2 + (wide ? 20 : 40); g.w = H * .44; g.r = 90; return g; }
         sc(m); if (e.k === 'text') g.w = Math.min(e.w * m, col); g.x = cx + (e.x - 540) * m; g.y = H / 2 + (wide ? 20 : 40) + (e.y - (a0 + a1) / 2) * m; return g;
       }
       if (e.a === 'thoranam' || e.a === 'arch-garland') { g.w = W * (wide ? .19 : .32); g.x = W / 2; g.y = g.w * r * (wide ? .3 : .36); return g; }
-      if (e.a === 'marigold') { g.w = W * (wide ? .985 : 1); g.x = W / 2; g.y = g.w * r / 2 - g.w * r * .42; return g; }
+      if (HANG[e.a]) { g.w = W * (wide ? .985 : 1); g.x = W / 2; g.y = g.w * r / 2 - g.w * r * .42; return g; }
       if (e.k === 'art' && e.y < 500 && !TOP[e.a]) { sc(.62); g.x = X(1); g.y = Math.max(g.w * r / 2 + 14, e.y * .5); return g; }
       edge(.62); return g;
     }
@@ -41,9 +41,10 @@
     }
     /* cover, wide: words on the left, artwork on the right */
     if (pi === 0 && wide && !around && !P.bg.img) {
-      var hang = els.some(function (x) { return x.a === 'thoranam'; }), tm = Math.min(1.12, H * (hang ? .56 : .66) / (y1 - y0)), tx = els.some(function (x) { return !inText(x) && !TOP[x.a] && x.a !== 'frame'; }) ? W * .29 : W / 2;
+      var hang = els.some(function (x) { return x.a === 'thoranam'; }), tm = Math.min(1.12, H * (hang ? .56 : .66) / (y1 - y0)), tx = els.some(function (x) { return !inText(x) && !TOP[x.a] && x.a !== 'frame' && String(x.a).indexOf('corner-'); }) ? W * .29 : W / 2;
       if (inText(e)) { sc(tm); if (e.k === 'text') g.w = Math.min(e.w * tm, W * .5); g.x = tx + (e.x - 540) * tm; g.y = H * (hang ? .58 : .54) + (e.y - (y0 + y1) / 2) * tm; return g; }
-      if (e.a === 'marigold') { g.w = W * .56; g.x = tx; g.y = g.w * r * .12; return g; }
+      if (e.k === 'art' && !e.a.indexOf('corner-')) { edge(.8); return g; }
+      if (HANG[e.a]) { g.w = W * .56; g.x = tx; g.y = g.w * r * .12; return g; }
       if (e.a === 'thoranam') { g.w = W * .52; g.x = tx; g.y = g.w * r / 2; return g; }
       if (SCENE[e.a]) { g.w = W * .66; g.x = W - g.w / 2; g.y = Math.max(H - g.w * r / 2, H * .5) + (g.w * r > H ? g.w * r / 2 - H / 2 : 0) * 0; g.fe = 1; return g; }
       var M = els.filter(function (x) { return x.k === 'art' && !TOP[x.a] && !SCENE[x.a] || x.k === 'vec' && x.a === 'kolam' || x.k === 'photo'; }), b = [1e9, 1e9, -1e9, -1e9];
@@ -52,7 +53,7 @@
     }
     /* everything else: the phone page, gently squeezed */
     if (inText(e)) { sc(k, k * 1.08); if (e.k === 'text') g.w = Math.min(W * (wide ? .5 : .88), e.w * Math.max(k, around || els.some(function (x) { return x.a === 'thoranam'; }) ? k : .86)); g.x = X(k); g.y = e.y * k; return g; }
-    if (e.a === 'marigold') { g.w = W; g.x = W / 2; g.y = W * r / 2 - W * r * (1 - k) * .62; return g; }
+    if (HANG[e.a]) { g.w = W; g.x = W / 2; g.y = W * r / 2 - W * r * (1 - k) * .62; return g; }
     if (e.a === 'thoranam') { g.w = Math.min(W, 1080 * Math.max(k, .74)); g.x = W / 2; g.y = g.w * r / 2 + (e.y - e.w * r / 2) * k; return g; }
     if (SCENE[e.a]) { g.w = W; g.x = W / 2; g.y = Math.max(H - W * r / 2, (e.y - e.w * r / 2) * k + W * r / 2); return g; }
     if (e.a === 'valaikappu') { sc(k * 1.08); g.x = W - g.w / 2; g.y = H - g.w * r / 2; return g; }
@@ -85,29 +86,36 @@
   /* ---------- pictures ---------- */
   var cache = {}, base = 'assets/art/';
   D.art = {
+    murugan: { n: 'Murugan', r: 1.5013 }, vel: { n: 'Vel', r: 1.6095 }, mayil: { n: 'Peacock on stone', r: 1.6565 }, 'bell-garland': { n: 'Garland with bells', r: 0.488 }, filigree: { n: 'Gold filigree', r: 0.4 }, 'gopuram-gold': { n: 'Gold gopuram', r: 0.5513 },
+    'garden-ivory': { n: 'Ivory flowers', r: .5 }, 'garden-maroon': { n: 'Red flowers', r: .5 }, 'garden-navy': { n: 'Blue flowers', r: .5 }, 'corner-ivory': { n: 'Ivory corner', r: 1.1258 }, 'corner-maroon': { n: 'Red corner', r: 1.1258 }, 'corner-navy': { n: 'Blue corner', r: 1.1258 },
+    'm-elephant': { n: 'Gold elephant', r: 0.75 }, 'm-parrot': { n: 'Gold parrot', r: 1.4444 }, 'm-lotus': { n: 'Gold lotus', r: 0.6827 }, 'm-mango': { n: 'Gold mango', r: 1.6911 }, 'm-lamp': { n: 'Gold lamp', r: 1.9439 }, 'm-kolam': { n: 'Gold flower', r: 1.0048 }, 'm-gopuram': { n: 'Gold temple', r: 1.0722 },
     lamp: { n: 'Kuthuvilakku', r: 1.521 }, 'kolam-red': { n: 'Kumkum kolam', r: 0.5944 }, lotus: { n: 'Lotus', r: 0.7357 }, peacock: { n: 'Peacock', r: 1.4804 },
     'peacock-banana': { n: 'Peacock and leaf', r: 1.8677 }, banana: { n: 'Banana leaf', r: 1.6152 }, marigold: { n: 'Marigold strings', r: 0.4296 }, thoranam: { n: 'Mango thoranam', r: 0.8565 },
-    hibiscus: { n: 'Hibiscus', r: 1.1605 }, flowers: { n: 'Flower corner', r: 1.8304 }, 'floral-frame': { n: 'Flower frame', r: 1.4944 }, 'arch-garland': { n: 'Garland arch', r: 1.2509 },
-    cradle: { n: 'Thottil', r: 1.1827 }, valaikappu: { n: 'Valaikappu', r: 0.981 }, thinnai: { n: 'Thinnai home', r: 1.2352 }, procession: { n: 'Procession', r: 1.2574 },
-    'temple-tank': { n: 'Temple tank', r: 0.587 }, 'gopuram-street': { n: 'Gopuram street', r: 1.0019 }, valley: { n: 'Valley sunrise', r: 0.8972 }
+    hibiscus: { n: 'Hibiscus', r: 1.1605 }, flowers: { n: 'Flower corner', r: 1.8304 }, 
+    
+    'temple-tank': { n: 'Temple tank', r: 0.587 }, 'gopuram-street': { n: 'Gopuram street', r: 1.0019 }
   };
   D.artGroups = [
-    ['Lamps and kolam', ['lamp', 'kolam-red', 'v:kolam', 'v:lotus', 'v:divider']],
-    ['Flowers and leaves', ['marigold', 'thoranam', 'lotus', 'hibiscus', 'flowers', 'banana']],
-    ['Birds and people', ['peacock', 'peacock-banana', 'cradle', 'valaikappu', 'procession']],
-    ['Temples and homes', ['temple-tank', 'gopuram-street', 'valley', 'thinnai']],
-    ['Frames', ['floral-frame', 'arch-garland', 'v:frame', 'v:suzhi']]
+    ['Gold', ['filigree', 'gopuram-gold', 'm-elephant', 'm-parrot', 'm-lotus', 'm-mango', 'm-lamp', 'm-kolam', 'm-gopuram']],
+    ['Lamps and kolam', ['vel', 'lamp', 'kolam-red', 'v:kolam', 'v:lotus', 'v:divider']],
+    ['Flowers and leaves', ['garden-maroon', 'garden-navy', 'garden-ivory', 'corner-maroon', 'corner-navy', 'corner-ivory', 'bell-garland', 'marigold', 'thoranam', 'lotus', 'hibiscus', 'flowers', 'banana']],
+    ['Gods and birds', ['murugan', 'mayil', 'peacock', 'peacock-banana']],
+    ['Temples', ['temple-tank', 'gopuram-street']],
+    ['Frames', ['v:frame', 'v:suzhi']]
   ];
   D.vec = { kolam: { n: 'Line kolam', r: 1 }, lotus: { n: 'Line lotus', r: .62 }, divider: { n: 'Divider', r: .09 }, frame: { n: 'Gold border', r: 1.78 }, suzhi: { n: 'Pillaiyar suzhi', r: 1 } };
-  D.src = function (a) { return a.indexOf('data:') === 0 ? a : a === 'sunset' ? base + 'sunset.jpg' : base + a + '.webp'; };
+  D.src = function (a) { return a.indexOf('data:') === 0 ? a : a.indexOf('bg-') === 0 ? base + a + '.jpg' : base + a + '.webp'; };
   D.img = function (a) {
     var s = D.src(a), c = cache[s]; if (c) return c;
     c = cache[s] = { ok: false }; var im = new Image();
     c.p = new Promise(function (res) { im.onload = function () { c.ok = true; c.im = im; c.r = im.height / im.width; res(c); }; im.onerror = function () { c.bad = true; res(c); }; });
     im.src = s; return c;
   };
-  D.need = function (page) {
+  var MOT = ['m-elephant', 'm-lotus', 'm-parrot', 'm-mango', 'm-kolam', 'm-lamp', 'm-gopuram'];
+  D.need = function (page, doc) {
     var L = [];
+    if (doc && doc.pal && doc.pal.img) L.push(D.img(doc.pal.img).p);
+    if (page.bg && page.bg.pat) MOT.forEach(function (m) { L.push(D.img(m).p); });
     if (page.bg && page.bg.img) L.push(D.img(page.bg.img).p);
     page.els.forEach(function (e) { if (e.k === 'art') L.push(D.img(e.a).p); if (e.k === 'photo' && e.src) L.push(D.img(e.src).p); });
     return Promise.all(L);
@@ -189,8 +197,9 @@
   D.paint = function (ctx, doc, pi, o) {
     o = o || {}; var P = doc.pages[pi], boxes = {}, Z = D.dim(doc), W = Z.W, H = Z.H;
     ctx.save(); ctx.fillStyle = D.color(doc, P.bg.c || 'paper'); ctx.fillRect(0, 0, W, H);
-    if (P.bg.img) { var b = D.img(P.bg.img); if (b.ok) cover(ctx, b.im, W, H); }
+    var bi = P.bg.img || doc.pal && doc.pal.img; if (bi) { var b = D.img(bi); if (b.ok) cover(ctx, b.im, W, H); }
     else { var g = ctx.createRadialGradient(W / 2, H * .42, 100, W / 2, H * .45, Math.max(H * .72, W * .62)); g.addColorStop(0, 'rgba(255,255,255,.28)'); g.addColorStop(.55, 'rgba(255,255,255,0)'); g.addColorStop(1, 'rgba(70,30,10,.10)'); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H); }
+    if (P.bg.pat) checks(ctx, W, H, doc.pal);
     if (P.bg.shade) { var q = ctx.createLinearGradient(0, 0, 0, H * .5); q.addColorStop(0, P.bg.shade); q.addColorStop(1, 'rgba(0,0,0,0)'); ctx.fillStyle = q; ctx.fillRect(0, 0, W, H * .5); }
     P.els.forEach(function (e0) {
       var e = D.geo(doc, pi, e0); if (e.hide) return; if (e.k === 'qr' && !(e.u || doc.f.map)) return;
@@ -214,6 +223,12 @@
     if (o.mark) mark(ctx, W, H);
     ctx.restore(); return boxes;
   };
+  function checks(c, W, H, pal) { // the woven check border of the kattam card, one square deep on any page size
+    var nx = Math.round(W / 120), ny = Math.round(H / 120), tw = W / nx, th = H / ny, k = 0, x, y, d = pal.tile || ['rgba(62,92,190,.42)', 'rgba(2,5,24,.5)'];
+    function cell(i, j) { var a = (i + j) % 2; c.fillStyle = d[a]; c.fillRect(i * tw, j * th, tw + .5, th + .5); if (a) { var m = D.img(MOT[k++ % MOT.length]); if (m.ok) { var s = Math.min(tw * .56 / m.im.width, th * .56 / m.im.height), w = m.im.width * s, h = m.im.height * s; c.drawImage(m.im, (i + .5) * tw - w / 2, (j + .5) * th - h / 2, w, h); } } }
+    for (x = 0; x < nx; x++) cell(x, 0); for (y = 1; y < ny; y++) cell(nx - 1, y); for (x = nx - 2; x >= 0; x--) cell(x, ny - 1); for (y = ny - 2; y > 0; y--) cell(0, y);
+    c.strokeStyle = c.fillStyle = pal.gold; c.lineWidth = 3; c.strokeRect(tw + 16, th + 16, W - 2 * tw - 32, H - 2 * th - 32); c.lineWidth = 1.5; c.strokeRect(tw + 26, th + 26, W - 2 * tw - 52, H - 2 * th - 52);
+  }
   function shape(c, sh, w, h) { c.beginPath(); if (sh === 'circle') c.arc(0, 0, w / 2, 0, 7); else if (sh === 'arch') { c.moveTo(-w / 2, h / 2); c.lineTo(-w / 2, -h / 2 + w / 2); c.arc(0, -h / 2 + w / 2, w / 2, Math.PI, 0); c.lineTo(w / 2, h / 2); c.closePath(); } else c.rect(-w / 2, -h / 2, w, h); }
   function photo(c, doc, e, z) {
     var im = e.src && D.img(e.src); c.save(); shape(c, e.sh, z.w, z.h); c.clip(); c.fillStyle = 'rgba(126,20,32,.12)'; c.fillRect(-z.w / 2, -z.h / 2, z.w, z.h);
@@ -240,7 +255,7 @@
   }
 
   D.export = async function (doc, pi, mk, scale) {
-    await D.need(doc.pages[pi]); var c = document.createElement('canvas'), s = scale || 1, Z = D.dim(doc); c.width = Math.round(Z.W * s); c.height = Math.round(Z.H * s); var x = c.getContext('2d'); x.scale(s, s); x.imageSmoothingQuality = 'high'; D.paint(x, doc, pi, { mark: mk }); return c;
+    await D.need(doc.pages[pi], doc); var c = document.createElement('canvas'), s = scale || 1, Z = D.dim(doc); c.width = Math.round(Z.W * s); c.height = Math.round(Z.H * s); var x = c.getContext('2d'); x.scale(s, s); x.imageSmoothingQuality = 'high'; D.paint(x, doc, pi, { mark: mk }); return c;
   };
   /* small PDF writer: one full-page picture per page */
   D.pdf = async function (canvases) {

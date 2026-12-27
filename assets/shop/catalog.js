@@ -22,10 +22,11 @@
     web: 499,                   // one website invite
     album: 3999,                // album design starts from
     // printed cards: price of ONE card at each quantity
-    classic: { 100: 28, 200: 22, 300: 18, 500: 15, 750: 13, 1000: 12 },
-    foil:    { 100: 65, 200: 54, 300: 46, 500: 40, 750: 37, 1000: 35 },
     gate:    { 100: 74, 200: 62, 300: 54, 500: 48, 750: 44, 1000: 40 },
-    box:     { 50: 420, 100: 360, 200: 320, 300: 295 },
+    royal:   { 100: 185, 200: 160, 300: 145, 500: 130, 750: 120, 1000: 112 },
+    suite:   { 100: 110, 200: 95, 300: 85, 500: 75, 750: 69, 1000: 64 },
+    divine:  { 100: 120, 200: 104, 300: 94, 500: 84, 750: 77, 1000: 72 },
+    floral:  { 100: 98, 200: 84, 300: 75, 500: 66, 750: 61, 1000: 57 },
     // extras
     board:   { 1: 1299, 2: 1199, 3: 1099 },
     thanks:  { 100: 12, 200: 10, 300: 8, 500: 7 },
@@ -41,10 +42,10 @@
     extras: 10                  // percent off matching extras added to the same order
   };
 
-  /* printed cards are shown in two groups; every price list belongs to one of them */
-  V.tier = { affordable: 'Affordable', premium: 'Premium' };
-  V.tierOf = function (i) { return i.p === 'classic' ? 'affordable' : 'premium'; };
-  V.max = 10;                   // at most this many designs in each group of each function
+  /* sorting and filters for printed cards. A card gets the Premium tag by itself when its lowest price is this much or more */
+  V.premiumFrom = 70;
+  V.sorts = [['new', 'Newest first'], ['low', 'Price: low to high'], ['high', 'Price: high to low'], ['name', 'Name: A to Z']];
+  V.bands = [['', 'Any price'], ['0-60', 'From under ₹60'], ['60-90', 'From ₹60 to ₹90'], ['90-9999', 'From above ₹90']]; // compares the "From" price shown on each card
 
   /* ---------- 3. functions ---------- */
   V.fn = {
@@ -68,44 +69,51 @@
   };
 
   /* ---------- 5. designs ----------
-     k: category, s: address name, t: title, l: line, fn: functions, im: pictures (assets/…),
-     p: price list above (printed + extras), match: the digital invite with the same artwork */
+     k: category, s: address name, t: title, l: line, fn: functions, im: pictures (assets/cards/…), h: wide picture for the first screen
+     p: price list above (printed + extras), match: the mobile invite in the same theme
+     tags: what people search for (Premium is added by itself), col: colours for the filter, on: date added
+     spec: card details shown above the order form. Paper and thickness are SAMPLES until the printer confirms */
+  var PAPER = '300 gsm art board, about 0.4 mm thick', MORE = ['Extra card for each function', 'Map as a QR code', 'Tamil, English or both', 'Family and relatives’ names', 'A photo of the couple', 'A verse or blessing', 'Guest names on the envelope'];
+  function pics(s, n) { for (var L = [], i = 1; i <= n; i++) L.push(s + '-' + i + '.webp'); return L; }
   V.items = [
-    { k: 'invites', s: 'peacock-and-kolam', t: 'Peacock and kolam', l: 'Wedding gatefold', fn: ['wedding'], im: ['peacock-front.jpg', 'peacock-inside.jpg', 'peacock-back.jpg'], p: 'gate', d: 'A gatefold card with a green kolam flap, marigold strings, a peacock and a temple tank on the back.', match: 'temple-tank', th: { bg: '#F7F1DD', ink: '#1F4A2C', top: 'marigold', art: 'peacock-banana' } },
-    { k: 'invites', s: 'kanjivaram-border', t: 'Kanjivaram border', l: 'Wedding card', fn: ['wedding'], im: ['traditional.jpg'], p: 'foil', d: 'Kumkum red with a zari-style gold border, like the edge of a Kanjivaram saree.', match: 'kuthuvilakku-story', th: { bg: '#7E1420', ink: '#F3D9A0', top: 'marigold', art: 'lamp' } },
-    { k: 'invites', s: 'gopuram-foil', t: 'Gopuram foil suite', l: 'Wedding card and envelope', fn: ['wedding'], im: ['printed.jpg'], p: 'foil', d: 'A gold foil temple tower on red, with a sealed envelope.', match: 'sunset-gopuram', th: { bg: '#8E1A22', ink: '#F3D9A0', top: 'marigold', art: 'kolam-red' } },
-    { k: 'invites', s: 'procession-storybook', t: 'Procession storybook', l: 'Illustrated wedding card', fn: ['wedding'], im: ['illustrated.jpg'], p: 'classic', d: 'A painted wedding procession with an elephant, nadaswaram players and a mango leaf border.', match: 'procession-story', th: { bg: '#F8EFD8', ink: '#5A2A14', top: '', art: 'procession' } },
-    { k: 'invites', s: 'velvet-box', t: 'Velvet box suite', l: 'Boxed wedding suite', fn: ['wedding'], im: ['luxury.jpg'], p: 'box', d: 'An acrylic panel, a foil card and a tassel in a velvet keepsake box.', match: 'sunset-gopuram', near: 1, th: { bg: '#3A0A14', ink: '#E9C98B', top: '', art: 'lamp' } },
-    { k: 'invites', s: 'malli-and-marigold', t: 'Malli and marigold', l: 'Engagement card', fn: ['engagement', 'wedding'], im: ['floral.jpg'], p: 'classic', d: 'Hand-painted lotus, jasmine and marigold around your words.', match: 'malli-and-marigold', th: { bg: '#FBF3E6', ink: '#8A2B3F', top: 'marigold', art: 'lotus' } },
-    { k: 'invites', s: 'lotus-line', t: 'Lotus line', l: 'Engagement card', fn: ['engagement'], im: ['minimal.jpg'], p: 'foil', d: 'Deckle-edged paper with a single gold lotus.', match: 'lotus-line', th: { bg: '#F4EFE6', ink: '#6B4A34', top: '', art: 'lotus' } },
-    { k: 'invites', s: 'bangles-and-lotus', t: 'Bangles and lotus', l: 'Valaikappu card', fn: ['valaikappu'], im: ['valaikappu.jpg'], p: 'classic', d: 'Blush pink and leaf green with glass bangles and a mango leaf thoranam.', match: 'bangles-and-lotus', th: { bg: '#FBE5E3', ink: '#2F5E38', top: 'thoranam', art: 'valaikappu' } },
-    { k: 'invites', s: 'thinnai-doorway', t: 'Thinnai doorway', l: 'Housewarming card', fn: ['housewarming'], im: ['housewarming.jpg'], p: 'classic', d: 'A tiled thinnai home with a kolam, mango leaves and the pongal pot.', match: 'thinnai-doorway', th: { bg: '#F9E9D2', ink: '#6B2A14', top: 'marigold', art: 'thinnai' } },
-    { k: 'invites', s: 'thottil-and-peacock', t: 'Thottil and peacock', l: 'Birthday and naming card', fn: ['birthday', 'naming'], im: ['birthday.jpg'], p: 'classic', d: 'A garlanded cradle, a peacock and paper lanterns.', match: 'thottil-and-peacock', th: { bg: '#FBEBC4', ink: '#1F4A5C', top: '', art: 'cradle' } },
-    { k: 'invites', s: 'kolam-geometry', t: 'Kolam geometry', l: 'Housewarming and birthday card', fn: ['housewarming', 'birthday'], im: ['modern.jpg'], p: 'foil', d: 'A bright, modern kolam in terracotta, mustard and teal, with a matching envelope.', match: 'thinnai-doorway', near: 1, th: { bg: '#F6D9D0', ink: '#7A2E1E', top: '', art: 'kolam-red' } },
+    { k: 'invites', s: 'neelam-garden', on: 5, t: 'Neelam garden', l: 'Flower card in navy and ivory', fn: ['wedding', 'engagement'], im: pics('neelam-garden', 6), p: 'floral', tags: ['Floral', 'Painted', 'Modern', 'Any religion', 'English', 'Bifold'], col: ['Navy', 'Ivory'], match: 'neelam-garden', th: { bg: '#F7F1E2', ink: '#14265E', top: '', art: 'corner-navy' },
+      d: 'Blue roses, lotus and lilac poppies on ivory, inside a navy envelope lined with the same flowers.',
+      spec: [['Size', '9 x 6 in closed, 9 x 12 in open'], ['Fold', 'Bifold, opens upwards'], ['Thickness', PAPER], ['Envelope', '150 gsm, printed outside and inside'], ['Finish', 'Raised gold on the names and lines'], ['In the set', '1 envelope and 1 folded card'], ['Printed sides', 'Front, both inside pages and back']] },
+    { k: 'invites', s: 'kumkum-garden', on: 4, t: 'Kumkum garden', l: 'Flower card in maroon', fn: ['wedding', 'engagement'], im: pics('kumkum-garden', 6), p: 'floral', tags: ['Floral', 'Painted', 'Silk saree border', 'Any religion', 'English', 'Bifold'], col: ['Maroon', 'Gold'], match: 'kumkum-garden', th: { bg: '#6E0F1A', ink: '#F6D489', top: '', art: 'corner-maroon' },
+      d: 'Red lotus, coral poppies and pink peonies on maroon, with woven silk saree corners on the envelope.',
+      spec: [['Size', '9 x 6 in closed, 9 x 12 in open'], ['Fold', 'Bifold, opens upwards'], ['Thickness', PAPER], ['Envelope', '150 gsm, printed outside and inside'], ['Finish', 'Raised gold on the names and lines'], ['In the set', '1 envelope and 1 folded card'], ['Printed sides', 'Front, both inside pages and back']] },
+    { k: 'invites', s: 'vel-and-peacock', on: 3, t: 'Vel and peacock', l: 'Murugan card in Tamil and English', fn: ['wedding'], im: pics('vel-and-peacock', 7), p: 'divine', tags: ['Illustrated', 'Murugan', 'Peacock', 'Tamil', 'Thirukkural', 'Hindu', 'Bifold'], col: ['Beige', 'Green', 'Gold'], match: 'vel-and-peacock', th: { bg: '#F5ECDB', ink: '#8A4F12', top: 'bell-garland', art: 'vel' },
+      d: 'Murugan on his peacock under a marigold garland. A full Tamil invitation on one page, English on the other, and a Thirukkural on the back.',
+      spec: [['Size', '8 x 8 in closed, 16 x 8 in open'], ['Fold', 'Bifold, opens like a book'], ['Thickness', PAPER], ['Envelope', '150 gsm, feather lining inside'], ['Finish', 'Raised gold names and a raised pattern on the envelope'], ['In the set', '1 envelope and 1 folded card'], ['Printed sides', 'Front, both inside pages and back']] },
+    { k: 'invites', s: 'navy-kattam', on: 2, t: 'Navy kattam', l: 'Three cards in one envelope', fn: ['wedding'], im: pics('navy-kattam', 6), p: 'suite', tags: ['Minimal', 'Kattam checks', 'Gold motifs', 'Card set', 'Hindu', 'English'], col: ['Navy', 'Gold'], match: 'navy-kattam', th: { bg: '#101E4E', ink: '#F3D58F', top: '', art: 'm-gopuram' },
+      d: 'Woven checks with small gold elephants, parrots and lamps. One card each for the wedding, the reception and the celebrations.',
+      spec: [['Size', '8 x 8 in envelope, 7.75 x 7.75 in cards'], ['Fold', 'Flat cards, no fold'], ['Thickness', PAPER + ', each card'], ['Envelope', '150 gsm, wine lining with gold motifs'], ['Finish', 'Raised gold on names and motifs'], ['In the set', '1 envelope and 3 cards'], ['Printed sides', 'Front of each card. The back is free for family details']] },
+    { k: 'invites', s: 'emerald-gopuram', on: 1, t: 'Emerald gopuram', l: 'Gatefold with emblem and wax seal', fn: ['wedding'], im: pics('emerald-gopuram', 6), p: 'royal', tags: ['Royal', 'Temple', 'Floral', 'Gatefold', 'Wax seal', 'Hindu', 'English'], col: ['Green', 'Gold', 'Ivory'], match: 'emerald-gopuram', th: { bg: '#0B4030', ink: '#F2D48E', top: '', art: 'gopuram-gold' },
+      d: 'Two doors held by your monogram emblem, ivory lotus and roses, and a gold gopuram on the back. The envelope closes with a wax seal.',
+      spec: [['Size', '9 x 9 in closed, 18 x 9 in open'], ['Fold', 'Gatefold, two doors'], ['Thickness', PAPER + '. Emblem on 350 gsm board'], ['Envelope', '150 gsm with a window for the emblem'], ['Finish', 'Raised gold, die-cut emblem, wax seal'], ['In the set', '1 envelope, 1 gatefold card, 1 emblem, 1 seal'], ['Printed sides', 'Doors, three inside pages and back']] },
+    { k: 'invites', s: 'peacock-and-kolam', on: 0, t: 'Peacock and kolam', l: 'Tamil gatefold', fn: ['wedding'], im: pics('peacock-and-kolam', 3), p: 'gate', tags: ['Illustrated', 'Peacock', 'Kolam', 'Tamil', 'Marigold', 'Hindu', 'Gatefold'], col: ['Ivory', 'Green'], match: 'peacock-and-kolam', th: { bg: '#F7F1DD', ink: '#1F4A2C', top: 'marigold', art: 'peacock-banana' },
+      d: 'A gatefold card with a green kolam flap, marigold strings, a peacock and a temple tank on the back.',
+      spec: [['Size', 'We confirm the size with you on WhatsApp'], ['Fold', 'Gatefold with a side flap'], ['Thickness', PAPER], ['Envelope', 'Plain or printed, your choice'], ['Finish', 'Matt print'], ['In the set', '1 gatefold card'], ['Printed sides', 'Front, inside and back']] },
 
-    { k: 'digital', s: 'kuthuvilakku-story', t: 'Kuthuvilakku story', fn: ['wedding'] },
-    { k: 'digital', s: 'sunset-gopuram', t: 'Sunset gopuram', fn: ['wedding'] },
-    { k: 'digital', s: 'temple-tank', t: 'Temple tank', fn: ['wedding'] },
-    { k: 'digital', s: 'procession-story', t: 'Procession story', fn: ['wedding'] },
-    { k: 'digital', s: 'malli-and-marigold', t: 'Malli and marigold', fn: ['engagement', 'wedding'] },
-    { k: 'digital', s: 'lotus-line', t: 'Lotus line', fn: ['engagement', 'wedding'] },
-    { k: 'digital', s: 'bangles-and-lotus', t: 'Bangles and lotus', fn: ['valaikappu'] },
-    { k: 'digital', s: 'thinnai-doorway', t: 'Thinnai doorway', fn: ['housewarming'] },
-    { k: 'digital', s: 'thottil-and-peacock', t: 'Thottil and peacock', fn: ['birthday', 'naming'] },
-    { k: 'digital', s: 'mayil-garden', t: 'Mayil garden', fn: ['kaathani', 'birthday'] },
-    { k: 'digital', s: 'manjal-lotus', t: 'Manjal and lotus', fn: ['manjal'] },
+    // mobile invites: one for every printed card, in the same theme. The wording changes with the function
+    { k: 'digital', s: 'neelam-garden', t: 'Neelam garden', fn: ['wedding', 'engagement', 'housewarming', 'naming', 'birthday'], tags: ['Floral', 'Modern', 'Any religion'] },
+    { k: 'digital', s: 'kumkum-garden', t: 'Kumkum garden', fn: ['wedding', 'engagement', 'valaikappu', 'manjal', 'birthday'], tags: ['Floral', 'Painted', 'Any religion'] },
+    { k: 'digital', s: 'vel-and-peacock', t: 'Vel and peacock', fn: ['wedding', 'housewarming', 'kaathani', 'naming'], tags: ['Illustrated', 'Murugan', 'Hindu'] },
+    { k: 'digital', s: 'navy-kattam', t: 'Navy kattam', fn: ['wedding', 'engagement', 'housewarming'], tags: ['Minimal', 'Kattam checks', 'Gold motifs'] },
+    { k: 'digital', s: 'emerald-gopuram', t: 'Emerald gopuram', fn: ['wedding', 'engagement'], tags: ['Royal', 'Temple', 'Floral'] },
+    { k: 'digital', s: 'peacock-and-kolam', t: 'Peacock and kolam', fn: ['wedding', 'engagement', 'kaathani', 'valaikappu', 'manjal'], tags: ['Illustrated', 'Peacock', 'Marigold'] },
 
     // One example website for now. It works for every function; add more here as they are designed.
-    { k: 'web', s: 'kovil-sunrise', t: 'Kovil sunrise', l: 'Works for every function', fn: ['wedding', 'engagement', 'valaikappu', 'housewarming', 'birthday', 'naming', 'kaathani', 'manjal'], im: ['website.jpg'] },
+    { k: 'web', s: 'kovil-sunrise', t: 'Kovil sunrise', l: 'Works for every function', fn: ['wedding', 'engagement', 'valaikappu', 'housewarming', 'birthday', 'naming', 'kaathani', 'manjal'], im: ['website.webp'], tags: ['Events', 'Maps', 'Countdown', 'RSVP'] },
 
-    { k: 'extras', s: 'welcome-board', t: 'Welcome board set', l: 'Entrance board and table signs', fn: ['wedding', 'engagement'], im: ['extras.jpg'], p: 'board', unit: 'set', d: 'An entrance welcome board with matching table signs.' },
-    { k: 'extras', s: 'lotus-thank-you', t: 'Lotus thank you card', l: 'Thank you cards', fn: ['wedding', 'engagement', 'valaikappu', 'housewarming'], im: ['minimal.jpg'], p: 'thanks', unit: 'card', d: 'A small thank you card to go with the return gift.' },
-    { k: 'extras', s: 'return-gift-box', t: 'Return gift box', l: 'Gift boxes and tags', fn: ['wedding', 'engagement', 'valaikappu', 'birthday'], im: ['luxury.jpg'], p: 'gift', unit: 'box', d: 'A printed box and tag for your thamboolam or return gift.' },
-    { k: 'extras', s: 'countdown-graphics', t: 'Countdown graphics', l: 'Status and story pictures', fn: ['wedding', 'engagement', 'housewarming', 'birthday'], im: ['modern.jpg'], p: 'social', unit: 'picture', d: 'Countdown pictures for WhatsApp status and Instagram stories.' }
+    { k: 'extras', s: 'welcome-board', t: 'Welcome board set', l: 'Entrance board and table signs', fn: ['wedding', 'engagement'], im: ['tba-board.webp'], tba: 1, p: 'board', unit: 'set', d: 'An entrance welcome board with matching table signs.' },
+    { k: 'extras', s: 'lotus-thank-you', t: 'Lotus thank you card', l: 'Thank you cards', fn: ['wedding', 'engagement', 'valaikappu', 'housewarming'], im: ['tba-thanks.webp'], tba: 1, p: 'thanks', unit: 'card', d: 'A small thank you card to go with the return gift.' },
+    { k: 'extras', s: 'return-gift-box', t: 'Return gift box', l: 'Gift boxes and tags', fn: ['wedding', 'engagement', 'valaikappu', 'birthday'], im: ['tba-gift.webp'], tba: 1, p: 'gift', unit: 'box', d: 'A printed box and tag for your thamboolam or return gift.' },
+    { k: 'extras', s: 'countdown-graphics', t: 'Countdown graphics', l: 'Status and story pictures', fn: ['wedding', 'engagement', 'housewarming', 'birthday'], im: ['tba-social.webp'], tba: 1, p: 'social', unit: 'picture', d: 'Countdown pictures for WhatsApp status and Instagram stories.' }
   ];
 
-  /* ---------- 6. albums: occasions and styles. The spreads use artwork from the site until real album photos are ready ---------- */
-  V.albumFor = { wedding: ['Wedding', ['album-2', 'album-1', 'a-procession', 'a-lamp']], engagement: ['Engagement', ['album-1', 'album-2', 'a-lamp', 'a-gopuram-street']], prewedding: ['Pre-wedding', ['a-sunset', 'a-valley', 'a-temple-tank', 'a-gopuram-street']], family: ['Family functions', ['a-valaikappu', 'a-cradle', 'a-thinnai', 'a-lamp']] };
+  /* ---------- 6. albums: occasions and styles. The spreads show our cards, marked Image to be added, until real album photos are ready ---------- */
+  V.albumFor = { wedding: ['Wedding', ['kumkum-garden', 'emerald-gopuram', 'vel-and-peacock', 'neelam-garden']], engagement: ['Engagement', ['neelam-garden', 'kumkum-garden', 'navy-kattam', 'emerald-gopuram']], prewedding: ['Pre-wedding', ['emerald-gopuram', 'neelam-garden', 'kumkum-garden', 'navy-kattam']], family: ['Family functions', ['vel-and-peacock', 'peacock-and-kolam', 'kumkum-garden', 'emerald-gopuram']] };
   V.albumStyle = {
     minimal: ['Minimal editorial', 'One photo at a time, with plenty of white space.'],
     traditional: ['Traditional', 'Gold borders and arches, with rituals in order.'],
@@ -137,7 +145,13 @@
   V.href = function (i) {
     return i.k === 'digital' ? 'studio.html?t=' + i.s : i.k === 'web' ? 'website.html?t=' + i.s : 'card.html?c=' + i.s;
   };
-  V.pic = function (i) { return i.im ? 'assets/s/' + i.im[0].replace('.jpg', '.webp') : 'assets/thumbs/' + i.k + '-' + i.s + '.jpg'; };
+  V.pic = function (i) { return i.k === 'invites' ? 'assets/s/' + i.s + '.webp' : i.im ? 'assets/s/' + i.im[0] : 'assets/thumbs/' + i.k + '-' + i.s + '.jpg'; };
+  V.big = function (i, n) { return (i.k === 'invites' ? 'assets/cards/' : 'assets/s/') + i.im[n || 0]; };
+  V.more = MORE;
+  V.premium = function (i) { return i.k === 'invites' && V.lowest(i) >= V.premiumFrom; };
+  V.tags = function (i) { return (V.premium(i) ? ['Premium'] : []).concat(i.tags || []); };
+  /* everything a visitor might type for this design */
+  V.words = function (i) { return [i.t, i.l, i.d, V.tags(i).join(' '), (i.col || []).join(' '), i.fn.map(function (f) { return V.fn[f].n + ' ' + V.fn[f].ta; }).join(' '), i.tags && i.tags.indexOf('Tamil') >= 0 ? 'தமிழ்' : '', i.s === 'vel-and-peacock' ? 'முருகன் மயில் வேல் god' : ''].join(' ').toLowerCase(); };
   V.line = function (i) { return i.l || i.fn.map(function (f) { return V.fn[f].n; }).join(' and '); };
   V.wa = function (text, to) { var n = to === undefined ? V.contact.whatsapp : to; return 'https://wa.me/' + String(n || '').replace(/\D/g, '') + '?text=' + encodeURIComponent(text); };
   V.store = {

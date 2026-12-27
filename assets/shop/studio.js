@@ -38,12 +38,12 @@
   async function boot() {
     var h = location.hash.slice(1);
     if (h.indexOf('d=') === 0) { try { doc = fat(await VZ.unpack(h.slice(2))); slug = doc.t; item = VZ.find('digital', slug); history.replaceState(null, '', location.pathname + '?t=' + slug); } catch (e) { toast('That link looks incomplete, so here is the original design'); } }
-    if (!doc) { var dr = VZ.store.get('draft:' + slug); if (dr && dr.v === 1) doc = dr; }
+    if (!doc) { var dr = VZ.store.get('draft:' + slug); if (dr && dr.v === 1 && VZT.list[dr.t]) doc = dr; }
     OWNER = await VZ.isTeam();
     if (!doc) doc = fresh(slug, q.get('fn') && item.fn.indexOf(q.get('fn')) >= 0 ? q.get('fn') : null, q.get('lang'));
     if (D.sizes[q.get('size')]) doc.size = q.get('size');
     $('#nm').textContent = item.t; tabsUI(); barUI(); sizeUI(); layout(); paneUI(); draw(); VZ.guard(view);
-    await D.loadFonts(); draw(); doc.pages.forEach(function (p) { D.need(p).then(draw); });
+    await D.loadFonts(); draw(); doc.pages.forEach(function (p) { D.need(p, doc).then(draw); });
   }
   /* ---------- history + saving ---------- */
   var before = null;
@@ -230,21 +230,21 @@
     if (ev.target.id === 'ph' && ev.target.files[0]) addPhoto(ev.target.files[0]);
   });
   function ensureQR() { if (doc.pages[1].els.some(function (e) { return e.k === 'qr'; })) return; doc.pages[1].els.push({ id: nid(), k: 'qr', x: 540, y: 1560, w: 190 }); }
-  function switchTo(s, kind) { var f = doc.f, sm = doc.smp, lang = doc.lang, d = VZT.make(s, kind, lang); if (doc.size) d.size = doc.size; d.smp = {}; Object.keys(d.f).forEach(function (k) { if (sm[k] || (k === 'b' || k === 'hb') && !f[k]) d.smp[k] = 1; else d.f[k] = f[k]; }); doc = d; sel = null; doc.pages.forEach(function (p) { D.need(p).then(draw); }); }
+  function switchTo(s, kind) { var f = doc.f, sm = doc.smp, lang = doc.lang, d = VZT.make(s, kind, lang); if (doc.size) d.size = doc.size; d.smp = {}; Object.keys(d.f).forEach(function (k) { if (sm[k] || (k === 'b' || k === 'hb') && !f[k]) d.smp[k] = 1; else d.f[k] = f[k]; }); doc = d; sel = null; doc.pages.forEach(function (p) { D.need(p, doc).then(draw); }); }
   pane.addEventListener('click', function (ev) {
     var b = ev.target.closest('button,a'); if (!b) return; var d = b.dataset, e = cur();
     if (d.sw) { ev.preventDefault(); flush(); act(function () { switchTo(d.sw, doc.kind); }); slug = d.sw; item = VZ.find('digital', slug); undo = []; redo = []; history.replaceState(null, '', location.pathname + '?t=' + slug); $('#nm').textContent = item.t; barUI(); paneUI(); flush(); return; }
     if ('reset' in d) { act(function () { switchTo(slug, doc.kind); }); paneUI(true); toast('Back to the original design. Undo brings yours back.'); return; }
     if (d.al && e) { act(function () { align(e, d.al); }); paneUI(true); return; }
     if (d.lang) { act(function () { fresh2(doc, d.lang); }); paneUI(true); return; }
-    if (d.pal) { act(function () { doc.pal = Object.assign({}, VZT.list[doc.t].pals[+d.pal]); }); paneUI(true); return; }
+    if (d.pal) { act(function () { doc.pal = Object.assign({}, VZT.list[doc.t].pals[+d.pal]); }); D.need(doc.pages[page], doc).then(draw); paneUI(true); return; }
     if (d.add) { var t = lines()[+d.add]; act(function () { var n = { id: nid(), k: 'text', t: t, x: 540, y: 960, w: 800, h: 90, s: 52, f: ta() ? 'arima' : 'cormorant', c: 'ink' }; els().push(n); sel = n.id; if (doc.size && doc.size !== 'story') { var g = own(n); g.x = Z().W / 2; g.y = Z().H / 2; } }); paneUI(); var x = $('#txt'); x && matchMedia('(min-width:901px)').matches && x.select(); return; }
     if (d.m) { artMode = d.m; paneUI(true); return; }
     if (d.art) { var v = d.art.slice(0, 2) === 'v:', n = v ? d.art.slice(2) : d.art, a = e && (e.k === 'art' || e.k === 'vec');
       act(function () { var w = { lamp: 420, marigold: 1040, thoranam: 1060, 'floral-frame': 1040, 'arch-garland': 1040, 'temple-tank': 1080, 'gopuram-street': 1080, valley: 1080, thinnai: 1000, procession: 1080, valaikappu: 960, cradle: 760, frame: 1000, suzhi: 90, divider: 460 }[n] || 380;
         if (a && artMode === 'swap') { var sz = D.size(doc, e), r = v ? D.vec[n].r : D.art[n].r, k = Math.sqrt(sz.w * sz.h / r); if (doc.alt) Object.keys(doc.alt).forEach(function (z) { delete doc.alt[z][e.id]; }); e.k = v ? 'vec' : 'art'; e.a = n; e.w = Math.round(Math.min(k, 1080)); delete e.h; if (v) { e.c = e.c || 'gold'; if (n === 'frame') { e.w = 1000; e.h = 1840; e.x = 540; e.y = 960; } } }
         else { var full = !v && w === 1080, o = { id: nid(), k: v ? 'vec' : 'art', a: n, x: 540, y: n === 'marigold' ? 224 : n === 'thoranam' ? 455 : full ? 1920 - w * D.art[n].r / 2 : 960, w: w }; if (v) { o.c = 'gold'; if (n === 'frame') o.h = 1840; } if (full || n === 'frame' || n === 'floral-frame' || n === 'arch-garland') els().unshift(o); else els().push(o); sel = o.id; artMode = 'swap'; } });
-      D.need(doc.pages[page]).then(draw); paneUI(true); return; }
+      D.need(doc.pages[page], doc).then(draw); paneUI(true); return; }
     if (d.font && e) { act(function () { e.f = d.font; }); paneUI(true); return; }
     if (d.c && e) { act(function () { e.c = d.c; }); paneUI(true); return; }
     if (d.sh && e) { act(function () { e.sh = d.sh; }); paneUI(true); return; }
@@ -257,7 +257,7 @@
     var r = new FileReader(); r.onload = function () {
       var im = new Image(); im.onerror = function () { toast('This photo could not be opened. Try a JPG or PNG.'); };
       im.onload = function () { var s = Math.min(1, 1200 / Math.max(im.width, im.height)), c = document.createElement('canvas'); c.width = im.width * s; c.height = im.height * s; c.getContext('2d').drawImage(im, 0, 0, c.width, c.height); var u = c.toDataURL('image/jpeg', .85), e = cur();
-        act(function () { if (e && e.k === 'photo') e.src = u; else { var n = { id: nid(), k: 'photo', src: u, sh: 'arch', x: 540, y: 960, w: 420 }; els().push(n); sel = n.id; if (doc.size && doc.size !== 'story') { var g = own(n); g.x = Z().W / 2; g.y = Z().H / 2; g.w = Z().H * .34; } } }); D.need(doc.pages[page]).then(draw); paneUI(); };
+        act(function () { if (e && e.k === 'photo') e.src = u; else { var n = { id: nid(), k: 'photo', src: u, sh: 'arch', x: 540, y: 960, w: 420 }; els().push(n); sel = n.id; if (doc.size && doc.size !== 'story') { var g = own(n); g.x = Z().W / 2; g.y = Z().H / 2; g.w = Z().H * .34; } } }); D.need(doc.pages[page], doc).then(draw); paneUI(); };
       im.src = r.result; }; r.readAsDataURL(file);
   }
 
