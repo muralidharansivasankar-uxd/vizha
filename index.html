@@ -929,9 +929,9 @@ const AF=VZ.albumFor,AS=VZ.albumStyle;
 const albums=(f,g)=>Object.keys(AF).filter(o=>f==='All'||o===f).flatMap(o=>Object.keys(AS).filter(x=>g==='all'||x===g).map(x=>({o,x})));
 /* printed cards: search, tags, price, colour and order */
 const Z0={q:'',tag:'',band:'',col:'',sort:'new'};let Z={...Z0};
-function pick(L){const w=Z.q.trim().toLowerCase().split(/\s+/).filter(Boolean),[a,b]=(Z.band||'0-1e9').split('-').map(Number);
+function pick(L){const w=Z.q.trim().toLowerCase().split(/\s+/).filter(Boolean),[a,b]=(Z.band||'0-2e9').split('-').map(Number);
   return L.filter(i=>{const p=VZ.lowest(i),t=VZ.words(i);return w.every(x=>t.includes(x))&&(!Z.tag||VZ.tags(i).includes(Z.tag))&&p>=a&&p<b&&(!Z.col||(i.col||[]).includes(Z.col))})
-   .sort((x,y)=>Z.sort==='low'?VZ.lowest(x)-VZ.lowest(y):Z.sort==='high'?VZ.lowest(y)-VZ.lowest(x):Z.sort==='name'?x.t.localeCompare(y.t):(y.on||0)-(x.on||0))}
+   .sort((x,y)=>Z.sort==='low'?VZ.lowest(x)-VZ.lowest(y):Z.sort==='high'?(y.ask?0:VZ.lowest(y))-(x.ask?0:VZ.lowest(x)):Z.sort==='name'?x.t.localeCompare(y.t):(y.on||0)-(x.on||0))}
 function list(k,f,g){return k==='invites'?pick(items(k,f)):k==='album'?albums(f,g):g==='custom'?[]:items(k,f)}
 const groups=k=>k==='invites'?[['card','Cards']]:k==='album'?[['all','All styles'],...Object.entries(AS).map(([a,b])=>[a,b[0]])]:[['template','Templates'],['custom','Custom design']];
 function spread({o,x}){const P=AF[o][1],I=(n,l,t,w,h,e='')=>`<img src="${im(P[n])}" alt="" loading="lazy" style="left:${l}%;top:${t}%;width:${w}%;height:${h}%;${e}">`,T=(t,l,y,e='')=>`<i style="left:${l}%;top:${y}%;${e}">${t}</i>`,U=(l,t,w)=>`<u style="left:${l}%;top:${t}%;width:${w}%"></u>`,who=o==='family'?'Our family':'Kavya & Arjun';

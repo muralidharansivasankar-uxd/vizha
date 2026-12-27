@@ -72,11 +72,15 @@
   /* ---------- 5. designs ----------
      k: category, s: address name, t: title, l: line, fn: functions, im: pictures (assets/cards/…), h: wide picture for the first screen
      p: price list above (printed + extras), match: the mobile invite in the same theme
+     ask: 1 shows "Price on request". To give a price, add a price list above, put its name in p, and remove ask
      tags: what people search for (Premium is added by itself), col: colours for the filter, on: date added
      spec: card details shown above the order form. Paper and thickness are SAMPLES until the printer confirms */
   var PAPER = '300 gsm art board, about 0.4 mm thick', MORE = ['Extra card for each function', 'Map as a QR code', 'Tamil, English or both', 'Family and relatives’ names', 'A photo of the couple', 'A verse or blessing', 'Guest names on the envelope'];
   function pics(s, n) { for (var L = [], i = 1; i <= n; i++) L.push(s + '-' + i + '.webp'); return L; }
   V.items = [
+    { k: 'invites', s: 'magic-slide', on: 7, ask: 1, near: 1, t: 'Magic slide', l: 'Pull card that changes in the window', fn: ['wedding'], im: pics('magic-slide', 6), tags: ['Pull card', 'Couple picture', 'Cut-out window', 'Banana leaf', 'Lotus', 'Temple', 'English'], col: ['Ivory', 'Green', 'Gold'], match: 'peacock-and-kolam', th: { bg: '#F7F2E7', ink: '#2F5138', top: '', art: 'banana' },
+      d: 'Pull the card down and the couple in the arched window turns into your wedding details. Banana leaves, lotus and marigold on ivory, with both families on the back. Your own photo can go in the window.',
+      spec: [['Size', '5.5 x 8.5 in closed, about 9.6 in long when pulled'], ['Fold', 'Pull card that slides inside a cover'], ['Thickness', '250 gsm smooth card'], ['Envelope', 'Fits a 6 x 9 in envelope'], ['Finish', 'Gold names and lines'], ['In the set', '1 pull card, put together'], ['Printed sides', 'Cover, picture, details and back']] },
     { k: 'invites', s: 'vinayagar-window', on: 6, t: 'Vinayagar window', l: 'Cut-out window card in rose sandal', fn: ['wedding'], im: pics('vinayagar-window', 9), p: 'window', tags: ['Vinayagar', 'Cut-out window', 'Raised pattern', 'Lotus damask', 'Tamil', 'Family names', 'Hindu', 'Bifold'], col: ['Beige', 'Maroon', 'Gold'], match: 'vinayagar-window', th: { bg: '#E4D1BE', ink: '#7E1420', top: '', art: 'ganesha' },
       d: 'A gold Vinayagar seen through a cut-out window, on raised lotus damask. Tamil invitation on one page, English and the programme on the other, and both families on the back.',
       spec: [['Size', '7 x 7 in closed, 14 x 7 in open'], ['Fold', 'Bifold, opens like a book'], ['Thickness', PAPER], ['Envelope', '150 gsm with a 2.6 in cut-out window, wine lining'], ['Finish', 'Raised gold and a raised pattern'], ['In the set', '1 envelope and 1 folded card'], ['Printed sides', 'Front, both inside pages and back']] },
@@ -133,11 +137,13 @@
   V.unit = function (i) { return i.unit || (V.cat[i.k] || {}).unit || 'piece'; };
   V.plural = function (n, u) { return n === 1 ? u : u === 'box' ? 'boxes' : u + 's'; };
   V.lowest = function (i) {
+    if (i.ask) return 1e9;      // no price yet: never inside a price band, never first by price
     if (i.k === 'digital') return V.price.digital;
     if (i.k === 'web') return V.price.web;
     var p = V.price[i.p]; return Math.min.apply(0, Object.keys(p).map(function (q) { return p[q]; }));
   };
   V.priceLine = function (i) {
+    if (i.ask) return 'Price on request';
     if (i.k === 'digital' || i.k === 'web') return V.rs(V.lowest(i));
     return 'From ' + V.rs(V.lowest(i)) + ' a ' + V.unit(i);
   };
@@ -153,7 +159,7 @@
   V.pic = function (i) { return i.k === 'invites' ? 'assets/s/' + i.s + '.webp' : i.im ? 'assets/s/' + i.im[0] : 'assets/thumbs/' + i.k + '-' + i.s + '.jpg'; };
   V.big = function (i, n) { return (i.k === 'invites' ? 'assets/cards/' : 'assets/s/') + i.im[n || 0]; };
   V.more = MORE;
-  V.premium = function (i) { return i.k === 'invites' && V.lowest(i) >= V.premiumFrom; };
+  V.premium = function (i) { return i.k === 'invites' && !i.ask && V.lowest(i) >= V.premiumFrom; };
   V.tags = function (i) { return (V.premium(i) ? ['Premium'] : []).concat(i.tags || []); };
   /* everything a visitor might type for this design */
   V.words = function (i) { return [i.t, i.l, i.d, V.tags(i).join(' '), (i.col || []).join(' '), i.fn.map(function (f) { return V.fn[f].n + ' ' + V.fn[f].ta; }).join(' '), i.tags && i.tags.indexOf('Tamil') >= 0 ? 'தமிழ்' : '', i.s === 'vel-and-peacock' ? 'முருகன் மயில் வேல் god' : ''].join(' ').toLowerCase(); };
