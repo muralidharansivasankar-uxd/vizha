@@ -166,7 +166,7 @@ html.ld-hold header .wm{animation:none;opacity:0}
 .svc{position:absolute;left:0;top:0;z-index:3;overflow:hidden;border-radius:6px;background:var(--red-d);opacity:0;will-change:transform}
 .svc img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease)}
 .svc:hover img{transform:scale(1.05)}
-.svc::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(40,6,10,0) 35%,rgba(40,6,10,.9));pointer-events:none}
+.svc::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(40,6,10,0) 66%,rgba(40,6,10,.88));pointer-events:none}
 .svc .in{position:absolute;left:0;right:0;bottom:0;z-index:2;padding:clamp(16px,1.8vw,26px);display:flex;justify-content:space-between;align-items:end;gap:16px}
 .svc .in>*{opacity:0;transform:translateY(12px);transition:opacity .6s var(--ease),transform .7s var(--ease)}
 .svc.on .in>*{opacity:1;transform:none}.svc.on .in>:last-child{transition-delay:.08s}
@@ -562,7 +562,7 @@ function end(hwm){
     <div id="grid" aria-hidden="true"></div>
     <h1 class="headline" id="headline" aria-label="A design of love for every vizha"></h1>
     <div class="hsub" id="hsub"><p>Printed cards from ₹40, mobile invites ₹49 and website invites ₹499.</p><div><a class="hb fill" href="#work">See designs</a><a class="hb" href="#work" data-k="digital">Make my invite</a></div></div>
-    <div class="bhead" id="featured"><h2 class="t">Featured invitations</h2><p>Six wedding cards, each with a matching mobile invite.</p></div>
+    <div class="bhead" id="featured"><h2 class="t">Featured invitations</h2><p>Our newest wedding cards, each with a matching mobile invite.</p></div>
     <div id="svcs"></div>
     <canvas id="cv" aria-hidden="true"></canvas>
     <div class="cue" id="cue"><i></i>SCROLL</div>
@@ -699,9 +699,9 @@ const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const AR='<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 8h10M9 4l4 4-4 4"/></svg>';
 
 /* ---------- content ---------- */
-const SVC=[ // six 20x15 pieces of the 60x30 pixel block → six landscape cards
- ['emerald-gopuram','Temple'],['vel-and-peacock','Tamil'],['kumkum-garden','Floral'],['navy-kattam','Minimal'],['peacock-and-kolam','Illustrated'],['neelam-garden','Modern']]
- .map(([s,tag],i)=>{const it=VZ.find('invites',s);return {t:it.t,d:VZ.priceLine(it),img:'h-'+it.s,href:VZ.href(it),tag,p:{x:(i%3)*20,y:Math.floor(i/3)*15,w:20,h:15}}});
+const SVC=[ // six 20x15 pieces of the 60x30 pixel block → six cards, each picture in its own 1080 x 1350 shape
+ 'vinayagar-window','emerald-gopuram','vel-and-peacock','kumkum-garden','navy-kattam','peacock-and-kolam']
+ .map((s,i)=>{const it=VZ.find('invites',s);return {t:it.t,d:VZ.priceLine(it),img:it.s,href:VZ.href(it),p:{x:(i%3)*20,y:Math.floor(i/3)*15,w:20,h:15}}});
 const CREATE=[ // names, prices and designs come from assets/shop/catalog.js
  {k:'invites',i:'kumkum-garden',t:['Tamil and English']},{k:'digital',i:'digital',t:['Free with printed cards']},{k:'web',i:'website',t:['One link to share']},{k:'album',i:'album',t:['From your photos']},{k:'extras',i:'extras',t:['Match your card']}]
  .map(c=>({...c,n:VZ.cat[c.k].n,d:VZ.cat[c.k].d,t:[VZ.catFrom(c.k),...c.t]}));
@@ -711,7 +711,7 @@ const im=n=>`assets/s/${n}.webp`;
 $('#headline').innerHTML='A design of love for every vizha'.split(' ').map((w,i)=>`<span style="--i:${i}">${w}</span>`).join(' ');
 
 /* ---------- services (bento) ---------- */
-$('#svcs').innerHTML=SVC.map(s=>`<a class="svc" href="${s.href}" aria-label="${s.t}, ${s.d}"><img src="${im(s.img)}" alt="" decoding="async">${s.tag?`<span class="tag ${s.tag.length<=10?'s':s.tag.length<=15?'m':'l'}">${s.tag}</span>`:''}
+$('#svcs').innerHTML=SVC.map(s=>`<a class="svc" href="${s.href}" aria-label="${s.t}, ${s.d}"><img src="${im(s.img)}" alt="" decoding="async">
   <div class="in"><div><h3>${s.t}</h3><p>${s.d}</p></div><span class="arr">${AR}</span></div></a>`).join('');
 const svcEls=$$('.svc');
 
@@ -784,9 +784,9 @@ function layout(){
   const narrow=vw<700, g=narrow?12:Math.max(16,vw*.014), pad=Math.max(vw*.05,20), W=Math.min(1340,vw-2*pad);
   rowX0=(vw-W)/2;
   let cw=narrow?vw*.64:(W-4*g)/4.3;                 // four and a bit visible on desktop
-  let ch=cw*4/3;                                    // portrait 3:4
+  let ch=cw*5/4;                                    // same shape as the pictures, 1080 x 1350
   const headH=bhead.offsetHeight, ctlH=44, avail=vh-170-headH-22-ctlH-28-Math.max(24,vh*.04);
-  if(ch>avail){ch=avail;cw=ch*.75}
+  if(ch>avail){ch=avail;cw=ch*.8}
   rowY=Math.max(150+headH+22,(vh-(headH+22+ch+28+ctlH))/2+headH+22);
   cells=SVC.map((_,i)=>({x:rowX0+i*(cw+g),y:rowY,w:cw,h:ch}));
   step=cw+g; maxT=Math.max(0,rowX0+6*cw+5*g-(vw-rowX0)); vis=Math.min(6,Math.round((vw-2*rowX0+g)/step));
@@ -795,7 +795,7 @@ function layout(){
   buildGrid();
 }
 /* ---------- hero flip grid ---------- */
-const grid=$('#grid'), GIMG=['neelam-garden','kumkum-garden','vel-and-peacock','navy-kattam','emerald-gopuram','peacock-and-kolam','digital','website'];
+const grid=$('#grid'), GIMG=['neelam-garden','kumkum-garden','vel-and-peacock','navy-kattam','emerald-gopuram','vinayagar-window','digital','website'];
 let gCols=0,gRows=0,gCells=[],gCur=null;
 function buildGrid(){
   const c=Math.max(3,Math.round(vw/170)), r=Math.max(4,Math.round(vh/170));
@@ -919,7 +919,7 @@ ktabs.innerHTML=TABS.map(([k,n])=>`<button role="tab" data-k="${k}">${n}</button
 let cur='all',curF='All';
 const items=(k,f)=>VZ.items.filter(i=>i.k===k&&(f==='All'||i.fn.includes(f)));
 function card(i,f){const c=VZ.cat[i.k],h=VZ.href(i)+(f&&f!=='All'&&(i.k==='digital'||i.k==='web')?'&fn='+f:''),tag=f&&f!=='All'?VZ.fn[f].n:VZ.fn[i.fn[0]].n;
-  return `<a class="kc" href="${h}"><div class="im"><img src="${VZ.pic(i)}" alt="${i.t}, ${VZ.line(i)}" loading="lazy"><span class="kd${tag.length>12?' m':''}">${i.k==='web'&&(!f||f==='All')?'Every vizha':tag}</span><span class="cta">${AR}</span></div><h3>${i.t}</h3>${VZ.tags(i).length?`<p class="tg">${VZ.tags(i).slice(0,5).map(t=>`<i${t==='Premium'?' class="pm"':''}>${t}</i>`).join('')}</p>`:''}<p class="pr"><b>${VZ.priceLine(i)}</b><span>${c.cta}</span></p></a>`}
+  return `<a class="kc" href="${h}"><div class="im"><img src="${VZ.pic(i)}" alt="${i.t}, ${VZ.line(i)}" loading="lazy"><span class="cta">${AR}</span></div><h3>${i.t}</h3><p class="pr"><b>${VZ.priceLine(i)}</b><span>${c.cta}</span></p></a>`}
 const askMsg=f=>VZ.wa('Hi Vizha! I need help choosing a design'+(f&&f!=='All'?' for a '+VZ.fn[f].n.toLowerCase():'')+'.');
 const HELP=f=>`<a class="kc custom" href="${askMsg(f)}" target="_blank" rel="noopener"><div class="im"><b>Not sure which one? Ask us on WhatsApp.</b><i>${AR}</i></div><h3>Help me choose</h3><p>We reply in Tamil and English</p></a>`;
 /* groups inside a category: printed = search, sort and filters; digital, website, extras = Templates / Custom design; album = styles */
@@ -967,13 +967,12 @@ function renderCat(k,f='All',g){
 }
 const MAG='<svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="8" cy="8" r="5.500"/><path d="M12.200 12.200L16 16"/></svg>';
 const opts=(L,v)=>L.map(([a,b])=>`<option value="${a}"${a===v?' selected':''}>${b}</option>`).join('');
-const tagRow=f=>{const n={};items('invites',f).forEach(i=>VZ.tags(i).forEach(t=>n[t]=(n[t]||0)+1));return Object.keys(n).sort((a,b)=>(b==='Premium')-(a==='Premium')||n[b]-n[a]||a.localeCompare(b)).map(t=>`<button type="button" data-tag="${t}" aria-pressed="${t===Z.tag}"${t==='Premium'?' class="pm"':''}>${t}</button>`).join('')};
 function filters(f,count,vw){const cols=[...new Set(items('invites',f).flatMap(i=>i.col||[]))].sort();
   return `<div class="flt"><label class="fsr"><span class="vh">Search the cards</span>${MAG}<input id="fq" type="search" placeholder="Search: Tamil, peacock, navy" value="${Z.q.replace(/[&"<]/g,'')}" autocomplete="off"></label>
    <label class="fse"><span>Sort by</span><select data-z="sort">${opts(VZ.sorts,Z.sort)}</select></label><label class="fse"><span>Price</span><select data-z="band">${opts(VZ.bands,Z.band)}</select></label><label class="fse"><span>Colour</span><select data-z="col">${opts([['','Any colour'],...cols.map(x=>[x,x])],Z.col)}</select></label></div>
-   <div class="ftg" id="ftg" role="group" aria-label="Tags">${tagRow(f)}</div><div class="rt" id="frt">${frt(count,vw)}</div>`}
-const frt=(count,vw)=>`<span role="status">${count}</span>${Z.q||Z.tag||Z.band||Z.col?'<button type="button" class="clr" data-clear>Clear filters</button>':''}${vw}`;
-function filterUI(f,count,vw){$('#ftg').innerHTML=tagRow(f);$('#frt').innerHTML=frt(count,vw);$$('#ktool select').forEach(x=>{x.value=Z[x.dataset.z]});if(document.activeElement!==$('#fq'))$('#fq').value=Z.q}
+   <div class="rt" id="frt">${frt(count,vw)}</div>`}
+const frt=(count,vw)=>`<span role="status">${count}${Z.tag?` with “${Z.tag.replace(/[&"<]/g,'')}”`:''}</span>${Z.q||Z.tag||Z.band||Z.col?'<button type="button" class="clr" data-clear>Clear filters</button>':''}${vw}`;
+function filterUI(f,count,vw){$('#frt').innerHTML=frt(count,vw);$$('#ktool select').forEach(x=>{x.value=Z[x.dataset.z]});if(document.activeElement!==$('#fq'))$('#fq').value=Z.q}
 const refilter=()=>renderCat('invites',curF,curG);
 function clearZ(){Z={...Z0,sort:Z.sort};refilter()}
 ktool.addEventListener('input',e=>{if(e.target.id==='fq'){Z.q=e.target.value;refilter()}});
@@ -987,7 +986,7 @@ function switchCat(k,f='All',g){
 }
 function openCat(k,f='All'){switchCat(k,f);$('#work').scrollIntoView({behavior:RM?'auto':'smooth'})}
 ktabs.addEventListener('click',e=>{const b=e.target.closest('button');if(b)switchCat(b.dataset.k,curF)});
-ktool.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if('clear' in b.dataset){clearZ();$('#fq').focus();return}if(b.dataset.tag){Z.tag=Z.tag===b.dataset.tag?'':b.dataset.tag;const t=b.dataset.tag;refilter();ktool.querySelector(`[data-tag="${t}"]`).focus();return}if(b.dataset.g)switchCat(cur,curF,b.dataset.g);if(b.dataset.v){view=b.dataset.v;VZ.store.set('view',view);renderCat(cur,curF,curG);ktool.querySelector(`[data-v=${view}]`).focus()}});
+ktool.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if('clear' in b.dataset){clearZ();$('#fq').focus();return}if(b.dataset.g)switchCat(cur,curF,b.dataset.g);if(b.dataset.v){view=b.dataset.v;VZ.store.set('view',view);renderCat(cur,curF,curG);ktool.querySelector(`[data-v=${view}]`).focus()}});
 kchips.addEventListener('click',e=>{const b=e.target.closest('.chip');if(b)switchCat(cur,b.dataset.f)});
 $$('.srow,.footer a[data-k],header a[data-k],.hsub a[data-k]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();const m=document.documentElement.classList.contains('menu');closeMenus();setTimeout(()=>openCat(a.dataset.k),m&&!RM?500:0)}));
 /* mega menu */

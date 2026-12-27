@@ -14,19 +14,20 @@
     return A[e.id] || (A[e.id] = flow(doc, pi, e));
   };
   var SCENE = { 'garden-ivory': 1, 'garden-maroon': 1, 'garden-navy': 1, 'temple-tank': 1, 'gopuram-street': 1, valley: 1 }, HANG = { marigold: 1, filigree: 1, 'bell-garland': 1 }, TOP = { filigree: 1, 'bell-garland': 1, marigold: 1, thoranam: 1, 'arch-garland': 1 }, AROUND = { 'floral-frame': 1, 'arch-garland': 1 };
-  function inText(e) { return e.k === 'text' || e.k === 'qr' || e.k === 'vec' && e.a !== 'frame' && e.a !== 'kolam'; }
+  function inText(e) { return e.k === 'text' || e.k === 'qr' || e.k === 'vec' && e.a !== 'frame' && e.a !== 'panel' && e.a !== 'kolam'; }
   function flow(doc, pi, e) {
     var Z = D.dim(doc), W = Z.W, H = Z.H, k = H / 1920, P = doc.pages[pi], els = P.els.filter(function (x) { return !x.hide; }), g = { x: e.x, y: e.y, w: e.w }, wide = doc.size === 'wide', X = function (m) { return W / 2 + (e.x - 540) * m; };
     ['h', 's', 'r'].forEach(function (p) { if (e[p] !== undefined) g[p] = e[p]; });
     function sc(m, tm) { g.w = e.w * m; if (e.h) g.h = e.h * m; if (e.s) g.s = e.s * (tm || m); }
+    if (e.k === 'vec' && e.a === 'panel') { g.x = W / 2; g.y = H / 2; g.w = W - 130; g.h = H - 130; return g; }
     if (e.k === 'vec' && e.a === 'frame') { g.x = W / 2; g.y = H / 2; g.w = W - 70; g.h = H - 70; return g; }
-    var r = e.k === 'art' ? D.art[e.a].r : 1, div = els.filter(function (x) { return x.k === 'vec' && x.a === 'divider'; })[0], T = els.filter(inText);
+    var r = e.k === 'art' ? D.art[e.a].r : 1, div = els.filter(function (x) { return x.k === 'vec' && x.a === 'divider'; })[0], T = els.filter(function (x) { return inText(x) && !(x.k === 'qr' && !(x.u || doc.f.map)); });
     var y0 = Math.min.apply(0, T.map(function (x) { return x.y - (x.h || x.w * (x.k === 'vec' ? D.vec[x.a].r : 1)) / 2; })), y1 = Math.max.apply(0, T.map(function (x) { return x.y + (x.h || x.w * (x.k === 'vec' ? D.vec[x.a].r : 1)) / 2; }));
     var around = els.some(function (x) { return x.k === 'art' && AROUND[x.a]; });
     /* details page: two columns, names on one side, date and place on the other */
     if (pi === 1 && doc.size !== 'post' && div) {
       if (inText(e)) {
-        var m = wide ? .98 : .7, right = e.y > div.y, tight = P.bg.pat && !wide, cx = right ? W * (tight ? .685 : .73) : W * (tight ? .315 : .27), col = wide ? 700 : tight ? 340 : 430, A = T.filter(function (x) { return x !== div && (x.y > div.y) === right && !(x.k === 'qr' && !(x.u || doc.f.map)); }), a0 = Math.min.apply(0, A.map(function (x) { return x.y - (x.h || x.w) / 2; })), a1 = Math.max.apply(0, A.map(function (x) { return x.y + (x.h || x.w) / 2; }));
+        var m = wide ? .98 : .7, right = e.y > div.y, tight = (P.bg.pat || els.some(function (x) { return x.a === 'panel'; })) && !wide, cx = right ? W * (tight ? .685 : .73) : W * (tight ? .315 : .27), col = wide ? 700 : tight ? 340 : 430, A = T.filter(function (x) { return x !== div && (x.y > div.y) === right && !(x.k === 'qr' && !(x.u || doc.f.map)); }), a0 = Math.min.apply(0, A.map(function (x) { return x.y - (x.h || x.w) / 2; })), a1 = Math.max.apply(0, A.map(function (x) { return x.y + (x.h || x.w) / 2; }));
         m = Math.min(tight ? .6 : m, H * (wide ? P.bg.pat ? .66 : .8 : .7) / (a1 - a0));
         if (e === div) { g.x = W / 2; g.y = H / 2 + (wide ? 20 : 40); g.w = H * .44; g.r = 90; return g; }
         sc(m); if (e.k === 'text') g.w = Math.min(e.w * m, col); g.x = cx + (e.x - 540) * m; g.y = H / 2 + (wide ? 20 : 40) + (e.y - (a0 + a1) / 2) * m; return g;
@@ -41,18 +42,18 @@
     }
     /* cover, wide: words on the left, artwork on the right */
     if (pi === 0 && wide && !around && !P.bg.img) {
-      var hang = els.some(function (x) { return x.a === 'thoranam'; }), tm = Math.min(1.12, H * (hang ? .56 : .66) / (y1 - y0)), tx = els.some(function (x) { return !inText(x) && !TOP[x.a] && x.a !== 'frame' && String(x.a).indexOf('corner-'); }) ? W * .29 : W / 2;
-      if (inText(e)) { sc(tm); if (e.k === 'text') g.w = Math.min(e.w * tm, W * .5); g.x = tx + (e.x - 540) * tm; g.y = H * (hang ? .58 : .54) + (e.y - (y0 + y1) / 2) * tm; return g; }
+      var hang = els.some(function (x) { return x.a === 'thoranam'; }), tm = Math.min(1.12, H * (hang ? .56 : P.bg.pat || els.some(function (x) { return x.a === 'frame' || x.a === 'panel'; }) ? .72 : .82) / (y1 - y0)), tx = els.some(function (x) { return !inText(x) && !TOP[x.a] && x.a !== 'frame' && String(x.a).indexOf('corner-'); }) ? W * .29 : W / 2;
+      if (inText(e)) { sc(tm); if (e.k === 'text') g.w = Math.min(e.w * tm, W * .5); g.x = tx + (e.x - 540) * tm; g.y = H * (hang ? .58 : .5) + (e.y - (y0 + y1) / 2) * tm; return g; }
       if (e.k === 'art' && !e.a.indexOf('corner-')) { edge(.8); return g; }
       if (HANG[e.a]) { g.w = W * .56; g.x = tx; g.y = g.w * r * .12; return g; }
       if (e.a === 'thoranam') { g.w = W * .52; g.x = tx; g.y = g.w * r / 2; return g; }
-      if (SCENE[e.a]) { g.w = W * .66; g.x = W - g.w / 2; g.y = Math.max(H - g.w * r / 2, H * .5) + (g.w * r > H ? g.w * r / 2 - H / 2 : 0) * 0; g.fe = 1; return g; }
+      if (SCENE[e.a]) { g.w = W * .52; g.x = W - g.w / 2; g.y = Math.max(H - g.w * r / 2, H * .5) + (g.w * r > H ? g.w * r / 2 - H / 2 : 0) * 0; g.fe = 1; return g; }
       var M = els.filter(function (x) { return x.k === 'art' && !TOP[x.a] && !SCENE[x.a] || x.k === 'vec' && x.a === 'kolam' || x.k === 'photo'; }), b = [1e9, 1e9, -1e9, -1e9];
       M.forEach(function (x) { var z = D.size(doc, x); b = [Math.min(b[0], x.x - z.w / 2), Math.min(b[1], x.y - z.h / 2), Math.max(b[2], x.x + z.w / 2), Math.max(b[3], x.y + z.h / 2)]; });
-      var am = Math.min(W * .46 / (b[2] - b[0]), H * .94 / (b[3] - b[1])); sc(am); g.x = W * .75 + (e.x - (b[0] + b[2]) / 2) * am; g.y = H - 8 + (e.y - b[3]) * am; if (e.a === 'valaikappu') g.x = W - g.w / 2; return g;
+      var bx = P.bg.pat || els.some(function (x) { return x.a === 'frame' || x.a === 'panel'; }), am = Math.min(W * (bx ? .26 : .46) / (b[2] - b[0]), H * (bx ? .56 : .94) / (b[3] - b[1])); sc(am); if (bx) { g.x = W * .73 + (e.x - (b[0] + b[2]) / 2) * am; g.y = H / 2 + (e.y - (b[1] + b[3]) / 2) * am; return g; } g.x = W * .75 + (e.x - (b[0] + b[2]) / 2) * am; g.y = H - 8 + (e.y - b[3]) * am; if (e.a === 'valaikappu') g.x = W - g.w / 2; return g;
     }
     /* everything else: the phone page, gently squeezed */
-    if (inText(e)) { sc(k, k * 1.08); if (e.k === 'text') g.w = Math.min(W * (wide ? .5 : .88), e.w * Math.max(k, around || els.some(function (x) { return x.a === 'thoranam'; }) ? k : .86)); g.x = X(k); g.y = e.y * k; return g; }
+    if (inText(e)) { sc(k, k * (doc.size === 'square' ? 1.1 : 1.08)); if (e.k === 'text') g.w = Math.min(W * (wide ? .5 : .88), e.w * Math.max(k, around || els.some(function (x) { return x.a === 'thoranam'; }) ? k : .86)); g.x = X(k); g.y = e.y * k; return g; }
     if (HANG[e.a]) { g.w = W; g.x = W / 2; g.y = W * r / 2 - W * r * (1 - k) * .62; return g; }
     if (e.a === 'thoranam') { g.w = Math.min(W, 1080 * Math.max(k, .74)); g.x = W / 2; g.y = g.w * r / 2 + (e.y - e.w * r / 2) * k; return g; }
     if (SCENE[e.a]) { g.w = W; g.x = W / 2; g.y = Math.max(H - W * r / 2, (e.y - e.w * r / 2) * k + W * r / 2); return g; }
@@ -86,7 +87,7 @@
   /* ---------- pictures ---------- */
   var cache = {}, base = 'assets/art/';
   D.art = {
-    murugan: { n: 'Murugan', r: 1.5013 }, vel: { n: 'Vel', r: 1.6095 }, mayil: { n: 'Peacock on stone', r: 1.6565 }, 'bell-garland': { n: 'Garland with bells', r: 0.488 }, filigree: { n: 'Gold filigree', r: 0.4 }, 'gopuram-gold': { n: 'Gold gopuram', r: 0.5513 },
+    ganesha: { n: 'Vinayagar', r: 1.4382 }, murugan: { n: 'Murugan', r: 1.5013 }, vel: { n: 'Vel', r: 1.6095 }, mayil: { n: 'Peacock on stone', r: 1.6565 }, 'bell-garland': { n: 'Garland with bells', r: 0.488 }, filigree: { n: 'Gold filigree', r: 0.4 }, 'gopuram-gold': { n: 'Gold gopuram', r: 0.5513 },
     'garden-ivory': { n: 'Ivory flowers', r: .5 }, 'garden-maroon': { n: 'Red flowers', r: .5 }, 'garden-navy': { n: 'Blue flowers', r: .5 }, 'corner-ivory': { n: 'Ivory corner', r: 1.1258 }, 'corner-maroon': { n: 'Red corner', r: 1.1258 }, 'corner-navy': { n: 'Blue corner', r: 1.1258 },
     'm-elephant': { n: 'Gold elephant', r: 0.75 }, 'm-parrot': { n: 'Gold parrot', r: 1.4444 }, 'm-lotus': { n: 'Gold lotus', r: 0.6827 }, 'm-mango': { n: 'Gold mango', r: 1.6911 }, 'm-lamp': { n: 'Gold lamp', r: 1.9439 }, 'm-kolam': { n: 'Gold flower', r: 1.0048 }, 'm-gopuram': { n: 'Gold temple', r: 1.0722 },
     lamp: { n: 'Kuthuvilakku', r: 1.521 }, 'kolam-red': { n: 'Kumkum kolam', r: 0.5944 }, lotus: { n: 'Lotus', r: 0.7357 }, peacock: { n: 'Peacock', r: 1.4804 },
@@ -99,11 +100,11 @@
     ['Gold', ['filigree', 'gopuram-gold', 'm-elephant', 'm-parrot', 'm-lotus', 'm-mango', 'm-lamp', 'm-kolam', 'm-gopuram']],
     ['Lamps and kolam', ['vel', 'lamp', 'kolam-red', 'v:kolam', 'v:lotus', 'v:divider']],
     ['Flowers and leaves', ['garden-maroon', 'garden-navy', 'garden-ivory', 'corner-maroon', 'corner-navy', 'corner-ivory', 'bell-garland', 'marigold', 'thoranam', 'lotus', 'hibiscus', 'flowers', 'banana']],
-    ['Gods and birds', ['murugan', 'mayil', 'peacock', 'peacock-banana']],
+    ['Gods and birds', ['ganesha', 'murugan', 'mayil', 'peacock', 'peacock-banana']],
     ['Temples', ['temple-tank', 'gopuram-street']],
     ['Frames', ['v:frame', 'v:suzhi']]
   ];
-  D.vec = { kolam: { n: 'Line kolam', r: 1 }, lotus: { n: 'Line lotus', r: .62 }, divider: { n: 'Divider', r: .09 }, frame: { n: 'Gold border', r: 1.78 }, suzhi: { n: 'Pillaiyar suzhi', r: 1 } };
+  D.vec = { kolam: { n: 'Line kolam', r: 1 }, lotus: { n: 'Line lotus', r: .62 }, divider: { n: 'Divider', r: .09 }, frame: { n: 'Gold border', r: 1.78 }, panel: { n: 'Writing panel', r: 1.78 }, suzhi: { n: 'Pillaiyar suzhi', r: 1 } };
   D.src = function (a) { return a.indexOf('data:') === 0 ? a : a.indexOf('bg-') === 0 ? base + a + '.jpg' : base + a + '.webp'; };
   D.img = function (a) {
     var s = D.src(a), c = cache[s]; if (c) return c;
@@ -161,7 +162,7 @@
 
   /* ---------- line art (takes any colour) ---------- */
   function petal(c, a, l, w) { c.save(); c.rotate(a); c.beginPath(); c.moveTo(0, 0); c.bezierCurveTo(-w, -l * .35, -w * .8, -l * .72, 0, -l); c.bezierCurveTo(w * .8, -l * .72, w, -l * .35, 0, 0); c.stroke(); c.restore(); }
-  D.vector = function (c, n, w, h, col, lw) {
+  D.vector = function (c, n, w, h, col, lw, fill) {
     c.strokeStyle = c.fillStyle = col; c.lineCap = c.lineJoin = 'round';
     if (n === 'lotus') {
       c.lineWidth = lw || Math.max(2, w * .0075); c.save(); c.translate(0, h * .44);
@@ -176,10 +177,10 @@
       [0, Math.PI / 8].forEach(function (off, q) { c.beginPath(); for (i = 0; i <= 640; i++) { t = i / 640 * Math.PI * 2; k = R * (q ? .62 : .86) + R * .32 * Math.cos(8 * t); var x = k * Math.cos(t + off) + R * .24 * Math.sin(8 * t) * -Math.sin(t + off), y = k * Math.sin(t + off) + R * .24 * Math.sin(8 * t) * Math.cos(t + off); i ? c.lineTo(x, y) : c.moveTo(x, y); } c.stroke(); });
       for (i = 0; i < 16; i++) { t = i * Math.PI / 8; k = i % 2 ? R * .86 : R * 1.02; c.beginPath(); c.arc(Math.cos(t) * k, Math.sin(t) * k, w * .011, 0, 7); c.fill(); if (i % 2) { c.beginPath(); c.arc(Math.cos(t) * R * 1.3, Math.sin(t) * R * 1.3, w * .008, 0, 7); c.fill(); } }
       c.beginPath(); c.arc(0, 0, w * .02, 0, 7); c.fill(); for (i = 0; i < 8; i++) { c.save(); c.rotate(i * Math.PI / 4); c.translate(0, -R * .1); petal(c, 0, R * .2, R * .07); c.restore(); }
-    } else if (n === 'frame') {
+    } else if (n === 'frame' || n === 'panel') {
       [[0, lw || 5, 46], [18, 2, 40]].forEach(function (f) {
         var o = f[0], q = f[2], x = -w / 2 + o, y = -h / 2 + o, W = w - 2 * o, H = h - 2 * o; c.lineWidth = f[1];
-        c.beginPath(); c.moveTo(x + q, y); c.lineTo(x + W - q, y); c.arc(x + W, y, q, Math.PI, Math.PI / 2, true); c.lineTo(x + W, y + H - q); c.arc(x + W, y + H, q, -Math.PI / 2, Math.PI, true); c.lineTo(x + q, y + H); c.arc(x, y + H, q, 0, -Math.PI / 2, true); c.lineTo(x, y + q); c.arc(x, y, q, Math.PI / 2, 0, true); c.closePath(); c.stroke();
+        c.beginPath(); c.moveTo(x + q, y); c.lineTo(x + W - q, y); c.arc(x + W, y, q, Math.PI, Math.PI / 2, true); c.lineTo(x + W, y + H - q); c.arc(x + W, y + H, q, -Math.PI / 2, Math.PI, true); c.lineTo(x + q, y + H); c.arc(x, y + H, q, 0, -Math.PI / 2, true); c.lineTo(x, y + q); c.arc(x, y, q, Math.PI / 2, 0, true); c.closePath(); if (fill && !o) { c.fillStyle = fill; c.fill(); } c.stroke();
       });
     } else if (n === 'suzhi') { c.font = '700 ' + w * .72 + 'px "Noto Serif Tamil"'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('உ', 0, h * .04); }
   };
@@ -215,7 +216,7 @@
         boxes[e.id].al = al;
         boxes[e.id].th = F.h; boxes[e.id].tw = F.w; if ('letterSpacing' in ctx) ctx.letterSpacing = '0px';
       } else if (e.k === 'art') { var im = D.img(e.a); if (im.ok) e.fe ? feather(ctx, im.im, z.w, z.h) : ctx.drawImage(im.im, -z.w / 2, -z.h / 2, z.w, z.h); }
-      else if (e.k === 'vec') D.vector(ctx, e.a, z.w, z.h, D.color(doc, e.c || 'gold'));
+      else if (e.k === 'vec') D.vector(ctx, e.a, z.w, z.h, D.color(doc, e.c || 'gold'), 0, e.a === 'panel' ? doc.pal.fill || 'rgba(252,246,236,.95)' : '');
       else if (e.k === 'photo') photo(ctx, doc, e, z);
       else if (e.k === 'qr') qr(ctx, doc, e, z);
       ctx.restore();

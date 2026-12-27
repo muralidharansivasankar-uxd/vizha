@@ -4,7 +4,7 @@
   var q = new URLSearchParams(location.search), D = VZD, slug = q.get('t'), item = VZ.find('digital', slug) || (slug ? null : VZ.items.filter(function (i) { return i.k === 'digital'; })[0]);
   if (!item) return location.replace('404.html');
   var WITH = VZ.withCard(q.get('with')); if (WITH && WITH.match !== item.s) WITH = null; if (WITH) VZ.store.set('with:' + item.s, WITH.s);
-  var PRICE = WITH ? 'free with your ' + WITH.t + ' cards' : VZ.rs(VZ.price.digital) + ' for both pages';
+  var PRICE = WITH ? 'free with your ' + WITH.t + ' cards' : VZ.rs(VZ.price.digital);
   slug = item.s;
   var OWNER = false; // becomes true only in the Vizha team's own browser (team.html)
   var doc, page = 0, sel = null, tab = 'details', artMode = 'swap', boxes = {}, undo = [], redo = [], scale = .3, dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -25,20 +25,21 @@
   }
   function fresh2(d, lang) { d.lang = lang; var s = VZT.sample(d.kind, lang); Object.keys(d.smp).forEach(function (k) { d.f[k] = s[k]; }); return d; }
   function slim(d) { // only what differs from the template, so the link stays short
-    var b = VZT.make(d.t, d.kind, d.lang), o = { t: d.t, kind: d.kind, lang: d.lang, f: d.f, smp: d.smp, pal: d.pal, size: d.size, alt: d.alt, p: [] };
+    var b = VZT.make(d.t, d.kind, d.lang), o = { v: 2, pi: page, t: d.t, kind: d.kind, lang: d.lang, f: d.f, smp: d.smp, pal: d.pal, size: d.size, alt: d.alt, p: [] };
     d.pages.forEach(function (P, i) { var m = {}; b.pages[i].els.forEach(function (e) { m[e.id] = JSON.stringify(e); });
       o.p.push({ bg: P.bg, e: P.els.filter(function (e) { return e.k !== 'photo'; }).map(function (e) { return m[e.id] === JSON.stringify(e) ? e.id : e; }) }); });
     return o;
   }
   function fat(o) {
     var b = VZT.make(o.t, o.kind, o.lang); b.f = o.f; b.pal = o.pal; b.smp = o.smp || {}; if (o.size) b.size = o.size; if (o.alt) b.alt = o.alt;
+    page = o.pi === 1 ? 1 : 0; if (o.v !== 2) { delete b.alt; return b; } // links made before all details were on one page keep their words only
     b.pages = o.p.map(function (P, i) { var m = {}; b.pages[i].els.forEach(function (e) { m[e.id] = e; }); return { bg: P.bg, els: P.e.map(function (e) { return typeof e === 'string' ? m[e] : e; }).filter(Boolean) }; });
     return b;
   }
   async function boot() {
     var h = location.hash.slice(1);
     if (h.indexOf('d=') === 0) { try { doc = fat(await VZ.unpack(h.slice(2))); slug = doc.t; item = VZ.find('digital', slug); history.replaceState(null, '', location.pathname + '?t=' + slug); } catch (e) { toast('That link looks incomplete, so here is the original design'); } }
-    if (!doc) { var dr = VZ.store.get('draft:' + slug); if (dr && dr.v === 1 && VZT.list[dr.t]) doc = dr; }
+    if (!doc) { var dr = VZ.store.get('draft:' + slug); if (dr && dr.v === 2 && VZT.list[dr.t]) { doc = dr; page = dr.pi === 1 ? 1 : 0; } }
     OWNER = await VZ.isTeam();
     if (!doc) doc = fresh(slug, q.get('fn') && item.fn.indexOf(q.get('fn')) >= 0 ? q.get('fn') : null, q.get('lang'));
     if (D.sizes[q.get('size')]) doc.size = q.get('size');
@@ -136,9 +137,9 @@
   var UN = '<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 3L2.5 6.5 6 10M3 6.5h6.5a4 4 0 010 8H7"/></svg>';
   function barUI() {
     $('#bar').innerHTML = '<button class="ic" type="button" data-b="undo" aria-label="Undo"' + (undo.length ? '' : ' disabled') + '>' + UN + '</button><button class="ic" type="button" data-b="redo" aria-label="Redo"' + (redo.length ? '' : ' disabled') + ' style="transform:scaleX(-1)">' + UN + '</button><i></i>' +
-      doc.pages.map(function (p, i) { return '<button class="hb' + (i === page ? ' on' : '') + '" type="button" data-b="p' + i + '">' + ['Page 1', 'Page 2'][i] + '</button>'; }).join('') + '<button class="hb big" type="button" data-b="big">' + (document.body.classList.contains('bigv') ? 'Done' : 'Enlarge') + '</button>';
+      doc.pages.map(function (p, i) { return '<button class="hb' + (i === page ? ' on' : '') + '" type="button" data-b="p' + i + '">' + ['Version 1', 'Version 2'][i] + '</button>'; }).join('') + '<button class="hb big" type="button" data-b="big">' + (document.body.classList.contains('bigv') ? 'Done' : 'Enlarge') + '</button>';
   }
-  $('#bar').addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b) return; var a = b.dataset.b; if (a === 'undo') step(undo, redo); else if (a === 'redo') step(redo, undo); else if (a === 'big') { document.body.classList.toggle('bigv'); barUI(); layout(); draw(); } else { page = +a.slice(1); sel = null; barUI(); paneUI(); draw(); } });
+  $('#bar').addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b) return; var a = b.dataset.b; if (a === 'undo') step(undo, redo); else if (a === 'redo') step(redo, undo); else if (a === 'big') { document.body.classList.toggle('bigv'); barUI(); layout(); draw(); } else { page = doc.pi = +a.slice(1); save(); sel = null; barUI(); paneUI(); draw(); } });
 
   var ICON = { story: [9, 15], post: [11, 14], square: [13, 13], wide: [17, 10] };
   function sizeUI() { $('#sizes').innerHTML = Object.keys(D.sizes).map(function (k) { var z = D.sizes[k], c = ICON[k], on = (doc.size || 'story') === k; return '<button type="button" data-z="' + k + '" aria-pressed="' + on + '" title="' + z.d + '"><svg width="20" height="18" viewBox="0 0 20 18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="' + (20 - c[0]) / 2 + '" y="' + (18 - c[1]) / 2 + '" width="' + c[0] + '" height="' + c[1] + '" rx="1.5"/></svg>' + z.n + '</button>'; }).join(''); }
@@ -229,8 +230,8 @@
     if (ev.target.id === 'kind') { var v = ev.target.value; act(function () { switchTo(slug, v); }); paneUI(true); }
     if (ev.target.id === 'ph' && ev.target.files[0]) addPhoto(ev.target.files[0]);
   });
-  function ensureQR() { if (doc.pages[1].els.some(function (e) { return e.k === 'qr'; })) return; doc.pages[1].els.push({ id: nid(), k: 'qr', x: 540, y: 1560, w: 190 }); }
-  function switchTo(s, kind) { var f = doc.f, sm = doc.smp, lang = doc.lang, d = VZT.make(s, kind, lang); if (doc.size) d.size = doc.size; d.smp = {}; Object.keys(d.f).forEach(function (k) { if (sm[k] || (k === 'b' || k === 'hb') && !f[k]) d.smp[k] = 1; else d.f[k] = f[k]; }); doc = d; sel = null; doc.pages.forEach(function (p) { D.need(p, doc).then(draw); }); }
+  function ensureQR() { doc.pages.forEach(function (P) { if (!P.els.some(function (e) { return e.k === 'qr'; })) P.els.push({ id: nid(), k: 'qr', x: 540, y: 1600, w: 170 }); }); }
+  function switchTo(s, kind) { var f = doc.f, sm = doc.smp, lang = doc.lang, d = VZT.make(s, kind, lang); if (doc.size) d.size = doc.size; d.pi = page; d.smp = {}; Object.keys(d.f).forEach(function (k) { if (sm[k] || (k === 'b' || k === 'hb') && !f[k]) d.smp[k] = 1; else d.f[k] = f[k]; }); doc = d; sel = null; doc.pages.forEach(function (p) { D.need(p, doc).then(draw); }); }
   pane.addEventListener('click', function (ev) {
     var b = ev.target.closest('button,a'); if (!b) return; var d = b.dataset, e = cur();
     if (d.sw) { ev.preventDefault(); flush(); act(function () { switchTo(d.sw, doc.kind); }); slug = d.sw; item = VZ.find('digital', slug); undo = []; redo = []; history.replaceState(null, '', location.pathname + '?t=' + slug); $('#nm').textContent = item.t; barUI(); paneUI(); flush(); return; }
@@ -264,27 +265,27 @@
   /* ---------- finish ---------- */
   var NAMES = function () { var k = K(); return { a: k.a[0], b: k.two ? k.b[0] : '', ha: k.two ? k.a[0] + '’s family' : 'Hosts', hb: k.two ? k.b[0] + '’s family' : '', date: 'Date', time: 'Time', venue: 'Venue', addr: 'Area and city' }; };
   async function link() { return location.origin + location.pathname + '?t=' + slug + '#d=' + await VZ.pack(slim(doc)); }
-  function fileName(i, ext) { return 'vizha-' + (doc.size && doc.size !== 'story' ? doc.size + '-' : '') + (doc.f.a || 'invite').replace(/[\\/:*?"<>|\s]+/g, '-').toLowerCase() + '-' + (i + 1) + '.' + ext; }
+  function fileName(i, ext) { return 'vizha-' + (doc.size && doc.size !== 'story' ? doc.size + '-' : '') + (doc.f.a || 'invite').replace(/[\\/:*?"<>|\s]+/g, '-').toLowerCase() + '-v' + (i + 1) + '.' + ext; }
   function dl(blob, name) { var a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(function () { URL.revokeObjectURL(a.href); }, 5000); }
   var fin = $('#fin');
   $('#finish').addEventListener('click', async function () {
-    flush(); var N = NAMES(), miss = Object.keys(N).filter(function (k) { return N[k] && doc.smp[k]; }), photo = doc.pages.some(function (p) { return p.els.some(function (e) { return e.k === 'photo'; }); });
+    flush(); var N = NAMES(), miss = Object.keys(N).filter(function (k) { return N[k] && doc.smp[k]; }), photo = doc.pages[page].els.some(function (e) { return e.k === 'photo'; });
     var past = doc.f.date && !doc.smp.date && new Date(doc.f.date + 'T23:59') < new Date();
-    fin.innerHTML = '<button class="ic x" type="button" data-x="close" aria-label="Close"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 4l8 8M12 4l-8 8"/></svg></button><div class="fin"><div class="pv"></div><div class="bd"><h2>Your invite is nearly ready</h2><p class="hint">' + item.t + ', ' + Z().n.toLowerCase() + ' size, ' + PRICE + '.</p>' +
+    fin.innerHTML = '<button class="ic x" type="button" data-x="close" aria-label="Close"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 4l8 8M12 4l-8 8"/></svg></button><div class="fin"><div class="pv"></div><div class="bd"><h2>Your invite is nearly ready</h2><p class="hint">' + item.t + ', version ' + (page + 1) + ', ' + Z().n.toLowerCase() + ' size, ' + PRICE + '.</p>' +
       (miss.length ? '<div class="chk"><b>Still showing sample words:</b> ' + miss.map(function (k) { return N[k].toLowerCase(); }).join(', ') + '. <button type="button" data-x="fix">Fill these in</button></div>' : past ? '<div class="chk"><b>Please check the date.</b> ' + VZ.date(doc.f.date) + ' has already passed. <button type="button" data-x="fix">Change it</button></div>' : '<div class="chk">Read the names, date and time once more before you send it.</div>') +
       '<ol><li>Send us the design on WhatsApp.' + (photo ? ' Attach your photo in the same chat.' : '') + '</li><li>We check it with you and ' + (WITH ? 'send it with your card order' : 'share the payment details') + '.</li><li>You get the clean picture and PDF to share.</li></ol>' +
       '<a class="btn wide" id="ord" target="_blank" rel="noopener" href="#">' + (WITH ? 'Send on WhatsApp' : 'Order on WhatsApp, ' + VZ.rs(VZ.price.digital)) + '</a><p class="hint" style="margin-top:12px;text-align:center">The “VIZHA” marks are only on this preview. Your final files are clean.</p>' +
-      (OWNER ? '<div class="own"><p class="fl">Vizha team: final files</p><div class="more" style="margin:0"><button class="hb" type="button" data-x="png0">Page 1 PNG</button><button class="hb" type="button" data-x="png1">Page 2 PNG</button><button class="hb" type="button" data-x="pdf">PDF</button></div></div>' : '') + '</div></div>';
+      (OWNER ? '<div class="own"><p class="fl">Vizha team: final files</p><div class="more" style="margin:0"><button class="hb" type="button" data-x="png">PNG</button><button class="hb" type="button" data-x="pdf">PDF</button></div></div>' : '') + '</div></div>';
     fin.showModal(); var u = await link(), f = doc.f, who = f.b && K().two ? f.a + ' & ' + f.b : f.a;
-    $('#ord').href = VZ.wa('Hi Vizha! I want to order this digital invite.\n\nDesign: ' + item.t + ' (' + VZ.fn[doc.kind].n + ')\nSize: ' + Z().n + '\nPrice: ' + (WITH ? 'free with my printed cards, ' + WITH.t : VZ.rs(VZ.price.digital)) + '\nName: ' + who + '\nDate: ' + VZ.date(f.date) + ', ' + VZ.time(f.time) + '\nVenue: ' + [f.venue, f.addr].filter(Boolean).join(', ') + '\n\nFor the Vizha team: ' + u);
-    var pv = $('.pv', fin); for (var i = 0; i < doc.pages.length; i++) { var c = await D.export(doc, i, !OWNER, .4); pv.appendChild(c); } pv.classList.toggle('stack', Z().W >= Z().H); VZ.guard(pv);
+    $('#ord').href = VZ.wa('Hi Vizha! I want to order this digital invite.\n\nDesign: ' + item.t + ' (' + VZ.fn[doc.kind].n + ')\nVersion: ' + (page + 1) + '\nSize: ' + Z().n + '\nPrice: ' + (WITH ? 'free with my printed cards, ' + WITH.t : VZ.rs(VZ.price.digital)) + '\nName: ' + who + '\nDate: ' + VZ.date(f.date) + ', ' + VZ.time(f.time) + '\nVenue: ' + [f.venue, f.addr].filter(Boolean).join(', ') + '\n\nFor the Vizha team: ' + u);
+    var pv = $('.pv', fin); pv.appendChild(await D.export(doc, page, !OWNER, .6)); pv.classList.toggle('stack', Z().W >= Z().H); VZ.guard(pv);
   });
   fin.addEventListener('click', async function (ev) {
     if (ev.target === fin) return fin.close(); var b = ev.target.closest('[data-x]'); if (!b) return; var x = b.dataset.x;
     if (x === 'close') fin.close();
     if (x === 'fix') { fin.close(); tab = 'details'; sel = null; tabsUI(); paneUI(); draw(); var k = Object.keys(NAMES()).filter(function (k) { return doc.smp[k]; })[0] || 'date', i = $('#f-' + k); i && i.focus(); }
-    if (x.indexOf('png') === 0 && OWNER) { var n = +x[3], p = await D.export(doc, n, false, 1.5); p.toBlob(function (bl) { dl(bl, fileName(n, 'png')); }, 'image/png'); }
-    if (x === 'pdf' && OWNER) { var cs = []; for (var j = 0; j < doc.pages.length; j++) cs.push(await D.export(doc, j, false, 1.5)); dl(await D.pdf(cs), fileName(0, 'pdf').replace('-1.', '.')); }
+    if (x === 'png' && OWNER) { var n = page, p = await D.export(doc, n, false, 1.5); p.toBlob(function (bl) { dl(bl, fileName(n, 'png')); }, 'image/png'); }
+    if (x === 'pdf' && OWNER) { dl(await D.pdf([await D.export(doc, page, false, 1.5)]), fileName(page, 'pdf')); }
   });
   window.VZS = { doc: function () { return doc; }, sel: function (i) { sel = i; draw(); }, link: link };
   addEventListener('hashchange', function () { if (location.hash.indexOf('#d=') === 0) location.reload(); });

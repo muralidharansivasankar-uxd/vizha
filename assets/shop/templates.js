@@ -25,22 +25,25 @@
   };
 
   /* ---------- building blocks ---------- */
-  function names(K, x, y, w, h, s, f, c, o) { // couple stacked with "&", or one name
-    if (!K.two) return [tx('{a}', x, y, w, h * .62, s * 1.08, f, c, o)];
-    return [tx('{a}', x, y - h * .33, w, h * .34, s, f, c, o), tx('&', x, y, 200, h * .2, s * .52, 'cormorant', 'gold', { sh: (o || {}).sh }), tx('{b}', x, y + h * .33, w, h * .34, s, f, c, o)];
+  /* Every version is ONE page with all the details. Version 1 keeps both names side by side and leaves room for the artwork;
+     version 2 stacks the names one below the other. o.top = first line, o.w = width of the words */
+  function where(L, y, w, ink, ac, o) { // date, time, place
+    L.push(vec('divider', 540, y, 400), tx('{day}', 540, y + 66, w, 48, 32, 'sans', ink, { up: 1, ls: .14 }), tx('{date}', 540, y + 134, w, 84, o.ds || 68, o.df || 'deepam', ac, { b: o.df ? 1 : 0 }), tx('{time}', 540, y + 202, w, 52, 37, 'sans', ink),
+      tx('{venue}', 540, y + 288, w, 72, 52, 'deepam', ac), tx('{addr}', 540, y + 352, w, 66, 34, 'sans', ink, { lh: 1.35 }));
+    var k = o.k || 1; if (k !== 1) L.forEach(function (e) { e.y = Math.round(o.top + (e.y - o.top) * k); e.x = Math.round(540 + (e.x - 540) * (e.w * k > w ? 1 : Math.min(k, 1.04))); if (e.s) e.s = Math.round(e.s * k); if (e.h) e.h = Math.round(e.h * k); if (e.w < w) e.w = Math.min(w, Math.round(e.w * k)); });
+    var q = o.qr || 160; L.push({ id: 'e' + ++id, k: 'qr', x: 540, y: Math.round(o.top + (y + 392 - o.top) * k + 20 + q / 2), w: q }); return L;
   }
-  function details(K, o) { // page two: everything a guest needs
-    o = o || {}; var top = (o.top || 300) + (K.two ? 0 : 70), ink = o.ink || 'ink', ac = o.ac || 'accent', w = o.w || 760, L = [];
-    L.push(tx('{msg}', 540, top, w, 190, 44, 'cormorant', ink, { lh: 1.32 }));
-    if (K.two) {
-      L.push(tx('{a}', 540, top + 200, w, 110, 88, 'deepam', ac), tx('{ha}', 540, top + 298, w, 96, 33, 'sans', ink, { lh: 1.35 }), tx('&', 540, top + 385, 100, 70, 58, 'cormorant', 'gold'),
-        tx('{b}', 540, top + 465, w, 110, 88, 'deepam', ac), tx('{hb}', 540, top + 563, w, 96, 33, 'sans', ink, { lh: 1.35 }));
-    } else L.push(tx('{a}', 540, top + 225, w, 150, 112, 'deepam', ac), tx('{ha}', 540, top + 360, w, 110, 36, 'sans', ink, { lh: 1.35 }));
-    var y = top + (K.two ? 670 : 480);
-    L.push(vec('divider', 540, y, 420), tx('{day}', 540, y + 78, w, 60, 34, 'sans', ink, { up: 1, ls: .14 }), tx('{date}', 540, y + 150, w, 90, 72, 'deepam', ac), tx('{time}', 540, y + 224, w, 60, 40, 'sans', ink),
-      tx('{venue}', 540, y + 330, w, 80, 56, 'deepam', ac), tx('{addr}', 540, y + 405, w, 90, 35, 'sans', ink, { lh: 1.35 }));
-    L.push({ id: 'e' + ++id, k: 'qr', x: 540, y: y + 560, w: 190 });
-    return L;
+  function side(K, o) { // version 1
+    var y = o.top, w = o.w || 860, ink = 'ink', ac = 'accent', nf = o.nf || 'deepam', no = o.no || {}, L = [tx(K.h, 540, y, w * .8, 76, 48, 'cormorant', ink, { b: 1 }), tx('{msg}', 540, y + 108, w * .84, 124, 39, 'cormorant', ink, { lh: 1.28 })];
+    if (K.two) { var c = w / 4 + 12, n = w / 2 - 70; L.push(tx('{a}', 540 - c, y + 254, n + 20, 130, o.ns || 104, nf, ac, no), tx('&', 540, y + 258, 90, 80, 62, 'cormorant', 'gold'), tx('{b}', 540 + c, y + 254, n + 20, 130, o.ns || 104, nf, ac, no), tx('{ha}', 540 - c, y + 360 + (nf === 'vibes' ? 22 : 0), n + 20, 88, 31, 'sans', ink, { lh: 1.35 }), tx('{hb}', 540 + c, y + 360 + (nf === 'vibes' ? 22 : 0), n + 20, 88, 31, 'sans', ink, { lh: 1.35 })); }
+    else L.push(tx('{a}', 540, y + 252, w, 140, (o.ns || 104) * 1.2, nf, ac, no), tx('{ha}', 540, y + 360, w, 88, 33, 'sans', ink, { lh: 1.35 }));
+    return where(L, y + (nf === 'vibes' ? 458 : 442), w, ink, ac, o);
+  }
+  function stack(K, o) { // version 2
+    var y = o.top, w = o.w || 760, ink = 'ink', ac = 'accent', nf = o.nf || 'deepam', no = o.no || {}, ns = o.ns || 104, L = [tx(K.h, 540, y, w, 76, 48, 'cormorant', ink, { b: 1 }), tx('{msg}', 540, y + 112, w, 128, 40, 'cormorant', ink, { lh: 1.28 })], e;
+    if (K.two) { var v = nf === 'vibes' ? 20 : 0; L.push(tx('{a}', 540, y + 258 - v / 2, w, 120, ns, nf, ac, no), tx('{ha}', 540, y + 360 + v / 2, w, 88, 32, 'sans', ink, { lh: 1.35 }), tx('&', 540, y + 440 + v, 100, 66, 56, 'cormorant', 'gold'), tx('{b}', 540, y + 522 + v, w, 120, ns, nf, ac, no), tx('{hb}', 540, y + 624 + v * 2.2, w, 88, 32, 'sans', ink, { lh: 1.35 })); e = 714 + v * 2.2; }
+    else { L.push(tx('{a}', 540, y + 300, w, 160, ns * 1.35, nf, ac, no), tx('{ha}', 540, y + 440, w, 96, 35, 'sans', ink, { lh: 1.35 })); e = 560; }
+    return where(L, y + e, w, ink, ac, o);
   }
 
   var EMERALD = { n: 'Emerald', img: 'bg-emerald', paper: '#0B4030', ink: '#F5EBD2', accent: '#F2D48E', gold: '#D9B25F' }, MAROON = { n: 'Maroon', img: 'bg-maroon', paper: '#6E0F1A', ink: '#FBE9CF', accent: '#F6D489', gold: '#E2B457' },
@@ -48,34 +51,38 @@
 
   /* ---------- the templates: one for every printed card, in the same theme ---------- */
   T.list = {
+    'vinayagar-window': { pals: [{ n: 'Rose sandal', img: 'bg-damask', paper: '#E4D1BE', ink: '#43241C', accent: '#7E1420', gold: '#B07A2A' }, Object.assign({}, MAROON, { fill: 'rgba(94,10,22,.92)' }), Object.assign({}, EMERALD, { fill: 'rgba(8,50,37,.92)' })], make: function (K) {
+      return [{ bg: {}, els: [vec('panel', 540, 960, 940, 'gold', { h: 1780 }), art('ganesha', 540, 420, 330)].concat(side(K, { top: 760, k: 1.08, w: 800, nf: 'cormorant', ns: 96, no: { b: 1 }, qr: 130 })) },
+        { bg: {}, els: [vec('panel', 540, 960, 940, 'gold', { h: 1780 }), art('ganesha', 540, 300, 190)].concat(stack(K, { top: 500, k: 1.05, w: 760, nf: 'cormorant', ns: 100, no: { b: 1 }, qr: 120 })) }];
+    } },
     'peacock-and-kolam': { pals: [{ n: 'Ivory', paper: '#FDF8EE', ink: '#1F3322', accent: '#15401F', gold: '#B8963E' }, { n: 'Sandal', paper: '#FAEFD9', ink: '#4A1A14', accent: '#7E1420', gold: '#B9822B' }, { n: 'Sky', paper: '#EAF3F4', ink: '#17363F', accent: '#125363', gold: '#A98A3F' }, { n: 'Blush', paper: '#FBEDE8', ink: '#552029', accent: '#96283E', gold: '#BD8A48' }], make: function (K) {
-      return [{ bg: {}, els: [art('marigold', 540, 226, 1050), tx(K.h, 540, 490, 720, 90, 50, 'cormorant', 'ink', { b: 1 })].concat(names(K, 540, 800, 860, 470, 150, 'deepam', 'accent'), [vec('divider', 540, 1090, 460), tx('{date}', 540, 1170, 760, 80, 56, 'cormorant', 'ink', { b: 1 }), art('peacock-banana', 235, 1520, 430), art('banana', 905, 1650, 330)]) },
-        { bg: {}, els: details(K, { top: 300, w: 800 }).concat([art('peacock-banana', 165, 1650, 330), art('banana', 965, 1735, 230)]) }];
+      return [{ bg: {}, els: [art('marigold', 540, 226, 1050)].concat(side(K, { top: 440, w: 860, ns: 100, qr: 170 }), [art('peacock-banana', 215, 1560, 390), art('banana', 905, 1650, 330)]) },
+        { bg: {}, els: [art('marigold', 540, 130, 900)].concat(stack(K, { top: 330, w: 760, qr: 190 }), [art('peacock-banana', 150, 1665, 300), art('banana', 965, 1735, 230)]) }];
     } },
     'emerald-gopuram': { pals: [EMERALD, MAROON, NAVY, IVORY], make: function (K) {
-      return [{ bg: {}, els: [art('filigree', 540, 222, 1040), art('gopuram-gold', 540, 1405, 660)].concat([tx(K.h, 540, 380, 620, 80, 48, 'cormorant', 'ink', { b: 1 })], names(K, 540, 680, 820, 440, 156, 'vibes', 'accent'), [vec('divider', 540, 960, 420), tx('{date}', 540, 1040, 760, 80, 54, 'cormorant', 'ink', { b: 1 }), art('garden-ivory', 540, 1650, 1080)]) },
-        { bg: {}, els: [art('filigree', 540, 222, 1040)].concat(details(K, { top: 390, w: 720 }), [art('corner-ivory', 165, 1734, 330), art('corner-ivory', 915, 1734, 330, { fl: 1 })]) }];
+      return [{ bg: {}, els: [art('filigree', 540, 222, 1040), art('gopuram-gold', 540, 1500, 560)].concat(side(K, { top: 320, k: 1.05, w: 800, nf: 'vibes', ns: 116, qr: 150 }), [art('garden-ivory', 540, 1690, 1080)]) },
+        { bg: {}, els: [art('filigree', 540, 222, 1040)].concat(stack(K, { top: 380, w: 720, nf: 'vibes', ns: 118, qr: 180 }), [art('corner-ivory', 165, 1734, 330), art('corner-ivory', 915, 1734, 330, { fl: 1 })]) }];
     } },
     'navy-kattam': { pals: [NAVY, Object.assign({}, MAROON, { tile: ['rgba(220,70,80,.30)', 'rgba(30,0,6,.5)'] }), Object.assign({}, EMERALD, { tile: ['rgba(70,170,120,.30)', 'rgba(0,18,12,.5)'] })], make: function (K) {
-      return [{ bg: { pat: 'kattam' }, els: [art('m-gopuram', 540, 380, 130), tx(K.h, 540, 540, 700, 80, 48, 'cormorant', 'ink', { b: 1 })].concat(names(K, 540, 880, 760, 500, 158, 'vibes', 'accent'), [vec('divider', 540, 1190, 420), tx('{date}', 540, 1280, 720, 80, 56, 'cormorant', 'ink', { b: 1 }), tx('{time}', 540, 1352, 640, 56, 36, 'sans', 'ink'), tx('{venue}', 540, 1440, 700, 70, 46, 'cormorant', 'ink')]) },
-        { bg: { pat: 'kattam' }, els: details(K, { top: 270, w: 700 }) }];
+      return [{ bg: { pat: 'kattam' }, els: [art('m-gopuram', 540, 350, 170)].concat(side(K, { top: 540, k: 1.07, w: 740, nf: 'vibes', ns: 104, qr: 180 })) },
+        { bg: { pat: 'kattam' }, els: stack(K, { top: 320, k: 1.06, w: 700, nf: 'vibes', ns: 116, qr: 200 }) }];
     } },
     'vel-and-peacock': { pals: [{ n: 'Sandal', img: 'bg-beige', paper: '#F5ECDB', ink: '#4A2A18', accent: '#8A4F12', gold: '#B07A2A' }, Object.assign({}, IVORY, { ink: '#1F3B30', accent: '#1F6B5C', gold: '#B07A2A' }), { n: 'Rose', paper: '#FBE9E2', ink: '#5A1B2A', accent: '#A02844', gold: '#C08A45' }], make: function (K) {
-      return [{ bg: {}, els: [art('bell-garland', 540, 262, 1080), tx(K.h, 540, 400, 560, 80, 50, 'cormorant', 'ink', { b: 1 })].concat(names(K, 540, 655, 660, 390, 128, 'deepam', 'accent'), [tx('{date}', 540, 900, 760, 70, 50, 'cormorant', 'ink', { b: 1 }), art('murugan', 540, 1420, 620)]) },
-        { bg: {}, els: [art('vel', 540, 190, 190)].concat(details(K, { top: 440, w: 760 }), [art('mayil', 130, 1690, 230), art('mayil', 950, 1690, 230, { fl: 1 })]) }];
+      return [{ bg: {}, els: [art('bell-garland', 540, 262, 1080), art('murugan', 540, 500, 420)].concat(side(K, { top: 900, w: 860, ns: 100, qr: 140 })) },
+        { bg: {}, els: [art('vel', 540, 180, 170)].concat(stack(K, { top: 396, w: 740, qr: 180 }), [art('mayil', 130, 1690, 230), art('mayil', 950, 1690, 230, { fl: 1 })]) }];
     } },
     'kumkum-garden': { pals: [MAROON, IVORY, EMERALD, NAVY], make: function (K) {
-      return [{ bg: {}, els: [vec('frame', 540, 960, 1000, 'gold', { h: 1840 }), tx(K.h, 540, 330, 760, 80, 50, 'cormorant', 'ink', { b: 1 })].concat(names(K, 540, 690, 860, 500, 176, 'vibes', 'accent'), [vec('divider', 540, 1010, 420), tx('{date}', 540, 1100, 760, 80, 58, 'cormorant', 'ink', { b: 1 }), tx('{venue}', 540, 1185, 700, 70, 44, 'cormorant', 'ink'), art('garden-maroon', 540, 1650, 1080)]) },
-        { bg: {}, els: [vec('frame', 540, 960, 1000, 'gold', { h: 1840 })].concat(details(K, { top: 270, w: 760 }), [art('corner-maroon', 165, 1734, 330), art('corner-maroon', 915, 1734, 330, { fl: 1 })]) }];
+      return [{ bg: {}, els: [vec('frame', 540, 960, 1000, 'gold', { h: 1840 })].concat(side(K, { top: 250, k: 1.12, w: 800, nf: 'vibes', ns: 118, qr: 160 }), [art('garden-maroon', 540, 1650, 1080)]) },
+        { bg: {}, els: [vec('frame', 540, 960, 1000, 'gold', { h: 1840 })].concat(stack(K, { top: 240, k: 1.1, w: 740, nf: 'vibes', ns: 122, qr: 190 }), [art('corner-maroon', 165, 1734, 330), art('corner-maroon', 915, 1734, 330, { fl: 1 })]) }];
     } },
     'neelam-garden': { pals: [Object.assign({}, IVORY, { ink: '#1B2750', accent: '#14265E' }), NAVY], make: function (K) {
-      return [{ bg: {}, els: [art('corner-navy', 230, 262, 460, { r: 180, fl: 1 }), art('corner-navy', 850, 262, 460, { r: 180 }), art('corner-navy', 230, 1660, 460), art('corner-navy', 850, 1660, 460, { fl: 1 }), tx(K.h, 540, 620, 700, 80, 50, 'cormorant', 'ink', { b: 1 })].concat(names(K, 540, 910, 860, 440, 146, 'deepam', 'accent', { up: 1, b: 1 }), [vec('divider', 540, 1190, 420), tx('{date}', 540, 1275, 760, 80, 56, 'cormorant', 'ink', { b: 1 })]) },
-        { bg: {}, els: details(K, { top: 250, w: 780 }).concat([art('corner-navy', 175, 1723, 350), art('corner-navy', 905, 1723, 350, { fl: 1 })]) }];
+      return [{ bg: {}, els: [art('corner-navy', 210, 240, 420, { r: 180, fl: 1 }), art('corner-navy', 870, 240, 420, { r: 180 }), art('corner-navy', 230, 1660, 460), art('corner-navy', 850, 1660, 460, { fl: 1 })].concat(side(K, { top: 530, k: 1.08, w: 860, ns: 90, no: { up: 1, b: 1 }, qr: 170 })) },
+        { bg: {}, els: stack(K, { top: 210, k: 1.14, w: 780, qr: 200 }).concat([art('corner-navy', 175, 1723, 350), art('corner-navy', 905, 1723, 350, { fl: 1 })]) }];
     } }
   };
   T.make = function (slug, kind, lang) {
     var t = T.list[slug], it = VZ.find('digital', slug); if (!t) return null; kind = kind || it.fn[0]; id = 0;
-    return { v: 1, t: slug, kind: kind, lang: lang || 'en', pi: 0, pal: Object.assign({}, t.pals[0]), f: T.sample(kind, lang), pages: t.make(T.kind[kind]).map(function (p) { if (!p.bg) p.bg = {}; return p; }) };
+    return { v: 2, t: slug, kind: kind, lang: lang || 'en', pi: 0, pal: Object.assign({}, t.pals[0]), f: T.sample(kind, lang), pages: t.make(T.kind[kind]).map(function (p) { if (!p.bg) p.bg = {}; return p; }) };
   };
   if (window.VZD) { var c0 = VZD.paint; VZD.paint = function (x, d, i, o) { var b = d.pages[i].bg, s = b.shade; if (s === 'shade') b = d.pages[i].bg = Object.assign({}, b, { shade: d.pal.shade || 'rgba(74,12,34,.7)' }); var r = c0(x, d, i, o); if (s === 'shade') d.pages[i].bg = Object.assign({}, b, { shade: 'shade' }); return r; }; }
 })();

@@ -18,12 +18,13 @@
   /* ---------- 2. prices (SAMPLE FIGURES, replace with real ones) ---------- */
   V.samplePrices = true;        // set to false once the prices below are real; hides the "sample prices" note
   V.price = {
-    digital: 49,                // one mobile invite, all pages. Free with a printed order (see V.offer)
+    digital: 49,                // one mobile invite, all details on one page. Free with a printed order (see V.offer)
     web: 499,                   // one website invite
     album: 3999,                // album design starts from
     // printed cards: price of ONE card at each quantity
     gate:    { 100: 74, 200: 62, 300: 54, 500: 48, 750: 44, 1000: 40 },
     royal:   { 100: 185, 200: 160, 300: 145, 500: 130, 750: 120, 1000: 112 },
+    window:  { 100: 130, 200: 112, 300: 100, 500: 90, 750: 82, 1000: 76 },
     suite:   { 100: 110, 200: 95, 300: 85, 500: 75, 750: 69, 1000: 64 },
     divine:  { 100: 120, 200: 104, 300: 94, 500: 84, 750: 77, 1000: 72 },
     floral:  { 100: 98, 200: 84, 300: 75, 500: 66, 750: 61, 1000: 57 },
@@ -62,7 +63,7 @@
   /* ---------- 4. categories ---------- */
   V.cat = {
     invites: { n: 'Printed invitations', d: 'Choose a card and how many you need. Send us your details on WhatsApp and we print them.', unit: 'card', cta: 'See prices' },
-    digital: { n: 'Digital invitations', d: 'Change the names, colours and artwork yourself, in phone, square or wide sizes.', cta: 'Edit this design', custom: ['A mobile invite drawn for your family.', 'Tell us the colours, artwork and wording you have in mind, in Tamil or English. We send a price first, and a first design to check before anything is final.'] },
+    digital: { n: 'Digital invitations', d: 'All details on one page, in two versions. Change the names, colours and artwork yourself.', cta: 'Edit this design', custom: ['A mobile invite drawn for your family.', 'Tell us the colours, artwork and wording you have in mind, in Tamil or English. We send a price first, and a first design to check before anything is final.'] },
     web:     { n: 'Website invites', d: 'Answer a few steps and get one link with your events, maps, countdown and RSVP.', cta: 'Make it yours', custom: ['A website designed around your vizha.', 'Your photographs, your story and your events, laid out for you. Tell us what you want and we send a price before we start.'] },
     album:   { n: 'Album design', d: 'Your edited photographs, laid out spread by spread as a story.' },
     extras:  { n: 'Wedding extras', d: 'Welcome boards, thank you cards and gift boxes that match your invitation.', cta: 'See prices', custom: ['Extras made just for your function.', 'Need another size, another item, or a theme of your own? Tell us what you need and how many. We send a price before we start.'] }
@@ -76,6 +77,9 @@
   var PAPER = '300 gsm art board, about 0.4 mm thick', MORE = ['Extra card for each function', 'Map as a QR code', 'Tamil, English or both', 'Family and relatives’ names', 'A photo of the couple', 'A verse or blessing', 'Guest names on the envelope'];
   function pics(s, n) { for (var L = [], i = 1; i <= n; i++) L.push(s + '-' + i + '.webp'); return L; }
   V.items = [
+    { k: 'invites', s: 'vinayagar-window', on: 6, t: 'Vinayagar window', l: 'Cut-out window card in rose sandal', fn: ['wedding'], im: pics('vinayagar-window', 9), p: 'window', tags: ['Vinayagar', 'Cut-out window', 'Raised pattern', 'Lotus damask', 'Tamil', 'Family names', 'Hindu', 'Bifold'], col: ['Beige', 'Maroon', 'Gold'], match: 'vinayagar-window', th: { bg: '#E4D1BE', ink: '#7E1420', top: '', art: 'ganesha' },
+      d: 'A gold Vinayagar seen through a cut-out window, on raised lotus damask. Tamil invitation on one page, English and the programme on the other, and both families on the back.',
+      spec: [['Size', '8 x 8 in closed, 16 x 8 in open'], ['Fold', 'Bifold, opens like a book'], ['Thickness', PAPER], ['Envelope', '150 gsm with a 3 in cut-out window, wine lining'], ['Finish', 'Raised gold and a raised pattern'], ['In the set', '1 envelope and 1 folded card'], ['Printed sides', 'Front, both inside pages and back']] },
     { k: 'invites', s: 'neelam-garden', on: 5, t: 'Neelam garden', l: 'Flower card in navy and ivory', fn: ['wedding', 'engagement'], im: pics('neelam-garden', 6), p: 'floral', tags: ['Floral', 'Painted', 'Modern', 'Any religion', 'English', 'Bifold'], col: ['Navy', 'Ivory'], match: 'neelam-garden', th: { bg: '#F7F1E2', ink: '#14265E', top: '', art: 'corner-navy' },
       d: 'Blue roses, lotus and lilac poppies on ivory, inside a navy envelope lined with the same flowers.',
       spec: [['Size', '9 x 6 in closed, 9 x 12 in open'], ['Fold', 'Bifold, opens upwards'], ['Thickness', PAPER], ['Envelope', '150 gsm, printed outside and inside'], ['Finish', 'Raised gold on the names and lines'], ['In the set', '1 envelope and 1 folded card'], ['Printed sides', 'Front, both inside pages and back']] },
@@ -96,6 +100,7 @@
       spec: [['Size', 'We confirm the size with you on WhatsApp'], ['Fold', 'Gatefold with a side flap'], ['Thickness', PAPER], ['Envelope', 'Plain or printed, your choice'], ['Finish', 'Matt print'], ['In the set', '1 gatefold card'], ['Printed sides', 'Front, inside and back']] },
 
     // mobile invites: one for every printed card, in the same theme. The wording changes with the function
+    { k: 'digital', s: 'vinayagar-window', t: 'Vinayagar window', fn: ['wedding', 'engagement', 'housewarming', 'naming', 'kaathani'], tags: ['Vinayagar', 'Lotus damask', 'Hindu'] },
     { k: 'digital', s: 'neelam-garden', t: 'Neelam garden', fn: ['wedding', 'engagement', 'housewarming', 'naming', 'birthday'], tags: ['Floral', 'Modern', 'Any religion'] },
     { k: 'digital', s: 'kumkum-garden', t: 'Kumkum garden', fn: ['wedding', 'engagement', 'valaikappu', 'manjal', 'birthday'], tags: ['Floral', 'Painted', 'Any religion'] },
     { k: 'digital', s: 'vel-and-peacock', t: 'Vel and peacock', fn: ['wedding', 'housewarming', 'kaathani', 'naming'], tags: ['Illustrated', 'Murugan', 'Hindu'] },
