@@ -283,9 +283,8 @@ html.ld-hold header .wm{animation:none;opacity:0}
 .kc.al h3{margin-top:22px}
 .tba{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:3;padding:9px 18px;border-radius:999px;background:var(--cream);color:var(--red);font-size:14px;font-weight:500;white-space:nowrap;box-shadow:0 8px 24px -8px rgba(20,2,6,.6)}
 .kc .tg{display:flex;flex-wrap:wrap;gap:5px;margin:8px 0 6px}.kc .tg i{font-style:normal;font-size:12px;line-height:1;padding:5px 9px;border-radius:999px;color:var(--ink-2);box-shadow:inset 0 0 0 1px rgba(51,9,15,.18);white-space:nowrap}.kc .tg .pm{background:var(--red);color:var(--cream);box-shadow:none}
-.ktool .ftg{display:flex;flex-wrap:wrap;gap:8px;width:100%}.ftg a{display:inline-flex;align-items:center;gap:7px;height:40px;padding:0 15px;border-radius:999px;font-size:14px;font-weight:500;color:var(--ink-2);box-shadow:inset 0 0 0 1px rgba(51,9,15,.18);white-space:nowrap;transition:color .25s,box-shadow .25s}.ftg a i{font-style:normal;font-weight:400;opacity:.75}.ftg a:hover,.ftg .allf{color:var(--red);box-shadow:inset 0 0 0 1px var(--red)}.ktool #frt{width:100%;margin-left:0}.ktool #frt .vw{margin-left:auto}.pall{height:48px;padding:0 24px;background:var(--red);color:var(--cream);box-shadow:none}
+.ktabs .out{flex:none;display:flex;align-items:center;gap:7px;height:54px;margin-right:30px;font-size:16px;font-weight:500;color:var(--red);white-space:nowrap}.ktabs .out span{transition:transform .4s var(--ease)}.ktabs .out:hover span{transform:translateX(4px)}#printed{padding-bottom:0}#printed .chip{opacity:1}#printed .kend{border-bottom:1px solid rgba(51,9,15,.14);padding-bottom:clamp(28px,3vw,44px)}.pall{height:48px;padding:0 24px;background:var(--red);color:var(--cream);box-shadow:none}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-@media (max-width:600px){.ktool .ftg{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;width:auto;max-width:calc(100% + var(--pad));margin-right:calc(var(--pad)*-1);padding:2px var(--pad) 2px 2px}.ftg::-webkit-scrollbar{display:none}.ftg a{flex:none;height:44px}}
 .kend{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;gap:28px;flex-wrap:wrap;margin-top:clamp(20px,3vw,44px);padding-top:clamp(28px,3vw,44px);border-top:1px solid rgba(51,9,15,.14)}.kend h3{font:400 clamp(26px,2.6vw,38px)/1.1 var(--head)}.kend p{margin-top:10px;color:var(--ink-2);max-width:52ch}
 /* several categories in one view */
 .kgrid.rows{display:block}
@@ -524,21 +523,21 @@ function end(hwm){
 }
 })();
 </script>
-<a class="skip" href="#work">Skip to the designs</a>
+<a class="skip" href="#printed">Skip to the designs</a>
 <header>
   <a class="wm" href="#top" aria-label="Vizha, back to top">VIZHA</a>
   <nav class="hnav" aria-label="Main">
     <button type="button" id="mgb" aria-expanded="false" aria-controls="mega">What we create <svg width="10" height="7" viewBox="0 0 10 7" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M1 1.200l4 4 4-4"/></svg></button>
-    <a href="#work">Invitations</a><a href="#about">The studio</a><a href="#love">Kind words</a><a href="#start">Talk to us</a>
+    <a href="printed.html">Printed cards</a><a href="#work">Digital and more</a><a href="#about">The studio</a><a href="#love">Kind words</a><a href="#start">Talk to us</a>
   </nav>
   <div class="acts">
     <button class="hb" id="mbtn" type="button" aria-expanded="false" aria-controls="menu"><span class="lb"><span>Menu</span><span aria-hidden="true">Close</span></span></button>
-    <a class="hb go" href="#work" data-k="digital">Make my invite <span class="ar" aria-hidden="true">→</span></a>
+    <a class="hb go" href="printed.html">Choose a card <span class="ar" aria-hidden="true">→</span></a>
   </div>
 </header>
 <div id="menu" aria-hidden="true" inert>
   <div class="styles mfive"><div class="slist"></div></div>
-  <nav aria-label="Menu"><ul class="mlist"><li><span class="mk"><span class="mi" style="--d:1"><a href="#work">Invitations</a></span></span></li><li><span class="mk"><span class="mi" style="--d:2"><a href="#about">The studio</a></span></span></li><li><span class="mk"><span class="mi" style="--d:3"><a href="#love">Kind words</a></span></span></li><li><span class="mk"><span class="mi" style="--d:4"><a href="#start">Talk to us</a></span></span></li></ul></nav>
+  <nav aria-label="Menu"><ul class="mlist"><li><span class="mk"><span class="mi" style="--d:1"><a href="printed.html">Printed cards</a></span></span></li><li><span class="mk"><span class="mi" style="--d:2"><a href="#work">Digital and more</a></span></span></li><li><span class="mk"><span class="mi" style="--d:3"><a href="#about">The studio</a></span></span></li><li><span class="mk"><span class="mi" style="--d:4"><a href="#love">Kind words</a></span></span></li><li><span class="mk"><span class="mi" style="--d:5"><a href="#start">Talk to us</a></span></span></li></ul></nav>
   <div class="mfoot"><span class="mk"><span class="mi" style="--d:6"><nav aria-label="Contact"><a href="#" data-to="wa">WhatsApp</a><a href="#" data-to="ig">Instagram</a><a href="#" data-to="em">hello@vizha.in</a></nav></span></span><span class="mk"><span class="mi" style="--d:7">A design of love for every vizha</span></span></div>
 </div>
 
@@ -560,7 +559,7 @@ function end(hwm){
   <div id="stage">
     <div id="grid" aria-hidden="true"></div>
     <h1 class="headline" id="headline" aria-label="A design of love for every vizha"></h1>
-    <div class="hsub" id="hsub"><p>Printed cards from ₹40, mobile invites ₹49 and website invites ₹499.</p><div><a class="hb fill" href="#work">See designs</a><a class="hb" href="#work" data-k="digital">Make my invite</a></div></div>
+    <div class="hsub" id="hsub"><p>Printed cards from ₹40, mobile invites ₹49 and website invites ₹499.</p><div><a class="hb fill" href="printed.html">See printed cards</a><a class="hb" href="#work" data-k="digital">Make my invite</a></div></div>
     <div class="bhead" id="featured"><h2 class="t">Featured invitations</h2><p>Wedding cards, each with a matching mobile invite.</p></div>
     <div id="svcs"></div>
     <canvas id="cv" aria-hidden="true"></canvas>
@@ -569,11 +568,24 @@ function end(hwm){
   </div>
 </section>
 
-<!-- 05 templates and recent work -->
+<!-- 04 printed cards: the main thing we sell. Everything here leads to printed.html -->
+<section class="band cream" id="printed">
+  <div class="wrap">
+    <div class="ktop">
+      <div><span class="label rv">What we do best</span><h2 class="t rv d1" style="margin-top:18px">Printed invitations</h2></div>
+      <p class="lead">Pick your function to see its cards. Choose one, tell us how many you need, and we print them.</p>
+    </div>
+    <nav class="kchips" id="pfn" aria-label="Printed cards by function"></nav>
+    <div class="kgrid v-small" id="pgrid"></div>
+    <div class="kend"><div><h3 id="pall"></h3><p>Filter by tradition, style, card type, language, shape, colour and price.</p></div><a class="hb pall" href="printed.html">See all printed cards</a></div>
+  </div>
+</section>
+
+<!-- 05 digital, websites, albums and extras -->
 <section class="band cream" id="work">
   <div class="wrap">
     <div class="ktop">
-      <div><span class="label rv">Invitations</span><h2 class="t rv d1" id="ktitle" style="margin-top:18px">All designs</h2></div>
+      <div><span class="label rv">Also from Vizha</span><h2 class="t rv d1" id="ktitle" style="margin-top:18px">Digital and more</h2></div>
       <p class="lead" id="kdesc"></p>
     </div>
     <div id="resume"></div>
@@ -681,7 +693,7 @@ function end(hwm){
     <nav class="col col--menu" aria-label="What we create"><h3 class="col__title">What we create</h3><ul class="col__list">
       <li><a href="#work" data-k="invites">Printed invitations</a></li><li><a href="#work" data-k="digital">Digital invitations</a></li><li><a href="#work" data-k="album">Album design</a></li><li><a href="#work" data-k="web">Website invites</a></li><li><a href="#work" data-k="extras">Wedding extras</a></li></ul></nav>
     <nav class="col" aria-label="Explore"><h3 class="col__title">Explore</h3><ul class="col__list">
-      <li><a href="#work" data-k="all">All designs</a></li><li><a href="#about">The studio</a></li><li><a href="#love">Kind words</a></li><li><a href="#start">Talk to us</a></li><li><a href="#">Terms and conditions</a></li><li><a href="#">Privacy policy</a></li></ul></nav>
+      <li><a href="#work" data-k="all">Digital and more</a></li><li><a href="#about">The studio</a></li><li><a href="#love">Kind words</a></li><li><a href="#start">Talk to us</a></li><li><a href="#">Terms and conditions</a></li><li><a href="#">Privacy policy</a></li></ul></nav>
     <nav class="col" aria-label="Get in touch"><h3 class="col__title">Get in touch</h3><ul class="col__list">
       <li><a href="#" data-to="wa">WhatsApp</a></li><li><a href="#" data-to="em">Email</a></li><li><a href="#" data-to="ig">Instagram</a></li></ul></nav>
   </div>
@@ -913,12 +925,12 @@ function loop(){qx+=(tx-qx)*.14;qy+=(ty-qy)*.14;const v=clamp((tx-qx)/40,-1,1)*8
 
 /* ---------- templates and recent work ---------- */
 const ktabs=$('#ktabs'),kchips=$('#kchips'),kgrid=$('#kgrid'),ktitle=$('#ktitle'),kdesc=$('#kdesc');
-const TABS=[['all','All'],...CREATE.map(c=>[c.k,c.n])], FN=['All',...Object.keys(VZ.fn)];
-ktabs.innerHTML=TABS.map(([k,n])=>`<button role="tab" data-k="${k}">${n}</button>`).join('');
+const TABS=[['invites',VZ.cat.invites.n],['all','All'],...CREATE.filter(c=>c.k!=='invites').map(c=>[c.k,c.n])], FN=['All',...Object.keys(VZ.fn)];
+ktabs.innerHTML=TABS.map(([k,n])=>k==='invites'?`<a role="tab" aria-selected="false" class="out" href="printed.html">${n} <span aria-hidden="true">→</span></a>`:`<button role="tab" data-k="${k}">${n}</button>`).join('');
 let cur='all',curF='All';
 const items=(k,f)=>VZ.items.filter(i=>i.k===k&&(f==='All'||i.fn.includes(f)));
 function card(i,f){const c=VZ.cat[i.k],h=VZ.href(i)+(f&&f!=='All'&&(i.k==='digital'||i.k==='web')?'&fn='+f:''),tag=f&&f!=='All'?VZ.fn[f].n:VZ.fn[i.fn[0]].n;
-  return `<a class="kc" href="${h}"><div class="im"><img src="${VZ.pic(i)}" alt="${i.t}, ${VZ.line(i)}" loading="lazy"><span class="cta">${AR}</span></div><h3>${i.t}</h3><p class="pr"><b>${VZ.priceLine(i)}</b><span>${c.cta}</span></p></a>`}
+  return `<a class="kc" href="${h}"><div class="im"><img src="${VZ.pic(i)}" alt="${i.t}, ${VZ.line(i)}" loading="lazy"><span class="cta">${AR}</span></div><h3>${i.t}</h3><p class="pr"><b>${VZ.priceLine(i)}</b><span>${i.ask?'See this card':c.cta}</span></p></a>`}
 const askMsg=f=>VZ.wa('Hi Vizha! I need help choosing a design'+(f&&f!=='All'?' for a '+VZ.fn[f].n.toLowerCase():'')+'.');
 const HELP=f=>`<a class="kc custom" href="${askMsg(f)}" target="_blank" rel="noopener"><div class="im"><b>Not sure which one? Ask us on WhatsApp.</b><i>${AR}</i></div><h3>Help me choose</h3><p>We reply in Tamil and English</p></a>`;
 /* groups inside a category: printed = search, sort and filters; digital, website, extras = Templates / Custom design; album = styles */
@@ -926,14 +938,13 @@ const ktool=$('#ktool'),VIEWS=[['large','Large pictures','M2 2h5v12H2zM9 2h5v12H
 let curG='',view=VZ.store.get('view')||(innerWidth<601?'small':'large');
 const AF=VZ.albumFor,AS=VZ.albumStyle;
 const albums=(f,g)=>Object.keys(AF).filter(o=>f==='All'||o===f).flatMap(o=>Object.keys(AS).filter(x=>g==='all'||x===g).map(x=>({o,x})));
-/* printed cards: the home page shows the newest few. Search and filters live on printed.html */
+/* printed cards have their own page, printed.html. The home page shows the newest eight and one tag for each function */
 const PP=o=>{const u=new URLSearchParams(o);[...u].forEach(([a,b])=>{if(!b||b==='All')u.delete(a)});const s=u.toString();return 'printed.html'+(s?'?'+s:'')};
-const QUICK=['event','tradition','style','type'];
-const newest=L=>L.slice().sort((x,y)=>(y.on||0)-(x.on||0));
-const quick=f=>{const L=items('invites',f);return VZ.facets.filter(F=>QUICK.includes(F.id)&&(!F.for||F.for===f)).flatMap(F=>(F.id==='style'?F.o.filter(o=>o[0]==='retro'||o[0]==='floral'):F.o).map(o=>[F.id,o,L.filter(i=>VZ.fits(i,F.id,o)).length])).filter(x=>x[2]&&x[2]<L.length)
-  .map(([id,o,n])=>`<a href="${PP({for:f,[id]:o[0]})}">${o[1]} <i>${n}</i></a>`).join('')};
-function list(k,f,g){return k==='invites'?newest(items(k,f)):k==='album'?albums(f,g):g==='custom'?[]:items(k,f)}
-const groups=k=>k==='invites'?[['card','Cards']]:k==='album'?[['all','All styles'],...Object.entries(AS).map(([a,b])=>[a,b[0]])]:[['template','Templates'],['custom','Custom design']];
+{const P=items('invites','All'),sz=n=>n.length<=10?'s':n.length<=14?'m':'l';
+ $('#pfn').innerHTML=Object.keys(VZ.fn).filter(x=>P.some(i=>i.fn.includes(x))).map(x=>`<a class="chip ${sz(VZ.fn[x].n)}" href="${PP({for:x})}">${VZ.fn[x].n}</a>`).join('');
+ $('#pgrid').innerHTML=P.slice().sort((x,y)=>(y.on||0)-(x.on||0)).slice(0,8).map(i=>card(i)).join('');$('#pall').textContent=`${P.length} cards to choose from`}
+function list(k,f,g){return k==='album'?albums(f,g):g==='custom'?[]:items(k,f)}
+const groups=k=>k==='album'?[['all','All styles'],...Object.entries(AS).map(([a,b])=>[a,b[0]])]:[['template','Templates'],['custom','Custom design']];
 function spread({o,x}){const P=AF[o][1],I=(n,l,t,w,h,e='')=>`<img src="${im(P[n])}" alt="" loading="lazy" style="left:${l}%;top:${t}%;width:${w}%;height:${h}%;${e}">`,T=(t,l,y,e='')=>`<i style="left:${l}%;top:${y}%;${e}">${t}</i>`,U=(l,t,w)=>`<u style="left:${l}%;top:${t}%;width:${w}%"></u>`,who=o==='family'?'Our family':'Kavya & Arjun';
   return {minimal:I(0,8,17,34,60)+I(1,64,22,22,33)+U(64,64,22),
     traditional:I(0,11,14,29,72,'border-radius:50% 50% 0 0/36% 36% 0 0')+I(1,57,13,32,37)+I(2,57,54,15,32)+I(3,74,54,15,32),
@@ -942,27 +953,26 @@ function spread({o,x}){const P=AF[o][1],I=(n,l,t,w,h,e='')=>`<img src="${im(P[n]
 const albumCard=a=>`<a class="kc al" href="#start" data-o="${a.o}" data-x="${a.x}"><div class="im"><div class="bk st-${a.x}">${spread(a)}</div><span class="tba">Image to be added</span></div><h3>${AF[a.o][0]}, ${AS[a.x][0].toLowerCase()}</h3><p>${AS[a.x][1]}</p><p class="pr"><b>${VZ.catFrom('album')}</b><span>Plan this album</span></p></a>`;
 const ALBUMEND=`<div class="kend"><div><h3>Have your photographs ready?</h3><p>Tell us the occasion and how many photos you have. We shape them into a story, one spread at a time.</p></div><a class="stk stk--temple stk--maroon" href="#start" data-k="album" data-glass><span class="s"><i class="o"></i><span class="t">Plan your album</span><i class="o"></i></span></a></div>`;
 const custom=(k,f)=>{const c=VZ.cat[k].custom,w=k==='extras'?'wedding extras':k==='web'?'a website invite':'a mobile invite';return `<section class="kpan"><div><h3>${c[0]}</h3><p>${c[1]}</p><a class="hb" href="${VZ.wa(`Hi Vizha! I want a custom design for ${w}${f!=='All'?' ('+VZ.fn[f].n+')':''}.\n\nFunction date: \nWhat I have in mind: `)}" target="_blank" rel="noopener">Ask for a custom design</a></div><ol><li><span>Send your idea and function date on WhatsApp.</span></li><li><span>We reply with a price.</span></li><li><span>You check the design before it is final.</span></li></ol></section>`};
-const NOUN={invites:'printed invitation',digital:'mobile invite',web:'website design',album:'album design',extras:'extra'};
+const NOUN={digital:'mobile invite',web:'website design',album:'album design',extras:'extra'};
 function renderCat(k,f='All',g){
   const G=k==='all'?[]:groups(k);if(!G.some(x=>x[0]===g))g=G.length?G[0][0]:'';
   cur=k;curF=f;curG=g;const fn=k==='album'||f==='All'?null:VZ.fn[f],L=k==='all'?[]:list(k,f,g);
-  ktitle.textContent=fn?`${fn.n} ${k==='all'?'designs':'· '+VZ.cat[k].n.toLowerCase()}`:k==='all'?'All designs':VZ.cat[k].n;
-  kdesc.textContent=k==='all'?(fn?`${fn.ta}: cards, mobile invites and websites in one place.`:'Printed cards, mobile invites and website invites together. Pick your function to see only what suits it.'):VZ.cat[k].d;
-  $$('#ktabs button').forEach(b=>{const o=b.dataset.k===k;b.setAttribute('aria-selected',o);if(o)ktabs.scrollLeft=b.offsetLeft-ktabs.offsetLeft-60});
+  ktitle.textContent=fn?`${fn.n} ${k==='all'?'· digital and more':'· '+VZ.cat[k].n.toLowerCase()}`:k==='all'?'Digital and more':VZ.cat[k].n;
+  kdesc.textContent=k==='all'?(fn?`${fn.ta}: mobile invites, websites and extras in one place.`:'Mobile invites, website invites, albums and extras to go with your printed cards. Pick your function to see only what suits it.'):VZ.cat[k].d;
+  $$('#ktabs button').forEach(b=>{const o=b.dataset.k===k;b.setAttribute('aria-selected',o);if(o)ktabs.scrollLeft=k==='all'?0:b.offsetLeft-ktabs.offsetLeft-60});
   kgrid.className='kgrid'+(kgrid.classList.contains('swap')?' swap':'')+(k==='all'?' rows':' v-'+view)+(k==='album'?' alb':'');
   const chip=(x,n)=>`<button class="chip ${n.length<=10?'s':n.length<=14?'m':'l'}" data-f="${x}" aria-pressed="${x===f}">${n}</button>`;
-  kchips.innerHTML=k==='album'?chip('All','All')+Object.keys(AF).map(o=>chip(o,AF[o][0])).join(''):FN.filter(x=>x==='All'||(k==='all'?VZ.items.some(i=>i.k!=='web'&&i.fn.includes(x)):items(k,x).length)).map(x=>chip(x,x==='All'?'All':VZ.fn[x].n)).join('');
+  kchips.innerHTML=k==='album'?chip('All','All')+Object.keys(AF).map(o=>chip(o,AF[o][0])).join(''):FN.filter(x=>x==='All'||(k==='all'?VZ.items.some(i=>i.k!=='web'&&i.k!=='invites'&&i.fn.includes(x)):items(k,x).length)).map(x=>chip(x,x==='All'?'All':VZ.fn[x].n)).join('');
   const c=L.length;
   const vw=c?`<span class="vw" role="group" aria-label="View">${VIEWS.map(([v,n,d])=>`<button type="button" data-v="${v}" aria-label="${n}" title="${n}" aria-pressed="${v===view}"><svg width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="${d}"/></svg></button>`).join('')}</span>`:'';
   const count=`${c} ${fn?fn.n.toLowerCase()+' ':''}${NOUN[k]}${c===1?'':'s'}`;
-  ktool.innerHTML=k==='all'?'':k==='invites'?`<nav class="ftg" aria-label="Shortcuts to printed cards">${quick(f)}<a class="allf" href="${PP({for:f})}">All filters</a></nav><div class="rt" id="frt"><span role="status">${count}</span>${vw}</div>`:`<div class="grp" role="group" aria-label="${k==='album'?'Album style':'Type'}">${G.map(([a,n])=>`<button type="button" data-g="${a}" aria-pressed="${a===g}">${n}${a==='custom'?'':` (${list(k,f,a).length})`}</button>`).join('')}</div>${c?`<div class="rt"><span role="status">${c} ${fn?fn.n.toLowerCase()+' ':''}${NOUN[k]}${c>1?'s':''}</span><span class="vw" role="group" aria-label="View">${VIEWS.map(([v,n,d])=>`<button type="button" data-v="${v}" aria-label="${n}" title="${n}" aria-pressed="${v===view}"><svg width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="${d}"/></svg></button>`).join('')}</span></div>`:''}`;
+  ktool.innerHTML=k==='all'?'':`<div class="grp" role="group" aria-label="${k==='album'?'Album style':'Type'}">${G.map(([a,n])=>`<button type="button" data-g="${a}" aria-pressed="${a===g}">${n}${a==='custom'?'':` (${list(k,f,a).length})`}</button>`).join('')}</div>${c?`<div class="rt"><span role="status">${c} ${fn?fn.n.toLowerCase()+' ':''}${NOUN[k]}${c>1?'s':''}</span><span class="vw" role="group" aria-label="View">${VIEWS.map(([v,n,d])=>`<button type="button" data-v="${v}" aria-label="${n}" title="${n}" aria-pressed="${v===view}"><svg width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="${d}"/></svg></button>`).join('')}</span></div>`:''}`;
   {const u=new URLSearchParams();if(k!=='all')u.set('show',k);if(f!=='All')u.set('for',f);if(g&&G[0][0]!==g)u.set('type',g);const q=u.toString();if(q!==location.search.slice(1))history.replaceState(history.state,'',location.pathname+(q?'?'+q:'')+location.hash)}
   if(k==='all'){
-    kgrid.innerHTML=['invites','digital','web','extras'].map(c=>{const L=items(c,f);if(!L.length)return '';const show=L.slice(0,4),fill=show.length<4&&c==='web'?HELP(f):'';
+    kgrid.innerHTML=['digital','web','extras'].map(c=>{const L=items(c,f);if(!L.length)return '';const show=L.slice(0,4),fill=show.length<4&&c==='web'?HELP(f):'';
       return `<section class="krow"><div class="rh"><h3>${VZ.cat[c].n}<span>${VZ.catFrom(c)}</span></h3>${L.length>4?`<button type="button" data-all="${c}">See all ${L.length}</button>`:''}</div><div class="rg">${show.map(i=>card(i,f)).join('')}${fill}</div></section>`}).join('');return}
   if(k==='album'){kgrid.innerHTML=L.map(albumCard).join('')+ALBUMEND;return}
   if(g==='custom'){kgrid.innerHTML=custom(k,f);return}
-  if(k==='invites'){const n=view==='large'?6:8;kgrid.innerHTML=L.slice(0,n).map(i=>card(i,f)).join('')+`<div class="kend"><div><h3>${c>n?`See all ${c} ${fn?fn.n.toLowerCase()+' ':'printed '}cards`:'Looking for something else?'}</h3><p>Search, or filter by tradition, style, card type, language, shape, colour and price.</p></div><a class="hb pall" href="${PP({for:c>n?f:''})}">${c>n?'See all cards':'All printed cards'}</a></div>`;return}
   kgrid.innerHTML=L.map(i=>card(i,f)).join('')+HELP(f);
 }
 function switchCat(k,f='All',g){
@@ -984,7 +994,7 @@ function closeMenus(){setMega(false);if(H.classList.contains('menu'))$('#mbtn').
 mgb.addEventListener('click',e=>setMega(!H.classList.contains('mega'),e.detail===0));scr.addEventListener('click',()=>setMega(false));
 addEventListener('keydown',e=>{if(e.key==='Escape'&&H.classList.contains('mega'))setMega(false,true)});
 $$('.hnav a,header .wm,header .go').forEach(a=>a.addEventListener('click',()=>setMega(false)));
-kgrid.addEventListener('click',e=>{const b=e.target.closest('[data-all]');if(b){if(b.dataset.all==='invites')location.href=PP({for:curF});else openCat(b.dataset.all,curF)}else if(e.target.closest('[data-g]'))switchCat(cur,curF,e.target.closest('[data-g]').dataset.g);else{const a=e.target.closest('.al');if(a||e.target.closest('.stk,.glass-host'))pickSvc('album');if(a){$('#atype').value=AF[a.dataset.o][0];$('#astyle').value=AS[a.dataset.x][0]}}});
+kgrid.addEventListener('click',e=>{const b=e.target.closest('[data-all]');if(b)openCat(b.dataset.all,curF);else if(e.target.closest('[data-g]'))switchCat(cur,curF,e.target.closest('[data-g]').dataset.g);else{const a=e.target.closest('.al');if(a||e.target.closest('.stk,.glass-host'))pickSvc('album');if(a){$('#atype').value=AF[a.dataset.o][0];$('#astyle').value=AS[a.dataset.x][0]}}});
 /* pick up an invite the visitor already started on this device */
 {const k=VZ.store.keys().filter(x=>x.startsWith('draft:'))[0],it=k&&VZ.find('digital',k.slice(6)),w=!it&&VZ.store.get('web'),nm=d=>[d.a,d.b].filter(Boolean).join(' & ');
  if(it||w){const d=it?(VZ.store.get(k)||{}).f||{}:w;$('#resume').innerHTML=`<a class="resume" href="${it?VZ.href(it)+(VZ.store.get('with:'+it.s)?'&with='+VZ.store.get('with:'+it.s):''):'website.html'}"><img src="${it?'assets/thumbs/full-'+it.s+'.jpg':im('website')}" alt=""><div><b></b><span>${it?it.t:'Website invite'}, saved on this device</span></div>${AR}</a>`;$('#resume b').textContent='Continue '+(nm(d)||'your invite')}}
@@ -1015,7 +1025,7 @@ const navA=$$('.hnav a');function navP(){let c='';for(const a of navA){const h=a
 function onScroll(){hdr();stmtP();wideP();navP()}
 addEventListener('scroll',onScroll,{passive:true});
 addEventListener('resize',()=>{layout();onScroll()});
-layout();{const u=new URLSearchParams(location.search),k=u.get('show'),f=u.get('for');if(k==='invites'&&['q','tag','price','colour','sort'].some(x=>u.get(x))){location.replace(PP({for:f||'',q:u.get('q')||'',tag:u.get('tag')||'',price:u.get('price')||'',colour:(u.get('colour')||'').toLowerCase(),sort:u.get('sort')||''}))}renderCat(k&&VZ.cat[k]?k:'all',k==='album'?(AF[f]?f:'All'):VZ.fn[f]?f:'All',u.get('type'))}onScroll();if(location.hash==='#work')requestAnimationFrame(()=>$('#work').scrollIntoView());
+layout();{const u=new URLSearchParams(location.search),k=u.get('show'),f=u.get('for');if(k==='invites')location.replace(PP({for:f||'',q:u.get('q')||'',tag:u.get('tag')||'',price:u.get('price')||'',colour:(u.get('colour')||'').toLowerCase(),sort:u.get('sort')||''}));else renderCat(k&&VZ.cat[k]?k:'all',k==='album'?(AF[f]?f:'All'):VZ.fn[f]?f:'All',u.get('type'))}onScroll();if(location.hash==='#work')requestAnimationFrame(()=>$('#work').scrollIntoView());
 if(document.fonts)document.fonts.ready.then(layout);
 raf=requestAnimationFrame(frame);
 }
@@ -1212,7 +1222,7 @@ raf=requestAnimationFrame(frame);
   var H=document.documentElement,btn=document.getElementById('mbtn'),m=document.getElementById('menu');
   if(!btn||!m)return;
   var RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var secs=['#top','#work','#about','#love','#start'];
+  var secs=['#top','#printed','#work','#about','#love','#start'];
   function mark(){
     var cur='#top';secs.forEach(function(id){var el=document.querySelector(id);if(el&&el.getBoundingClientRect().top<innerHeight*.4)cur=id});
     m.querySelectorAll('.mlist a').forEach(function(a){a.classList.toggle('cur',a.getAttribute('href')===cur)});
