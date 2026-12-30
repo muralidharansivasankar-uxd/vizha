@@ -7,6 +7,7 @@
 <title>Vizha team</title>
 <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="assets/shop/base.css">
+<link rel="stylesheet" href="assets/shop/site.css">
 <link rel="stylesheet" href="assets/shop/website.css">
 </head>
 <body>
@@ -24,8 +25,8 @@
     var k = VZ.store.get('teamkey'), ok = await VZ.isTeam(), code = k ? VZ.codeOf(k) : '';
     $('#form').innerHTML = '<h1>' + (ok ? 'This browser is ready' : k ? 'One step left' : 'Set up your team key') + '</h1>' +
       (ok ? '<p class="hint">Open a customer’s link from WhatsApp in this browser. Digital invites get clean PNG and PDF downloads, and website invites get the final link.</p>' : k ? '<p class="hint">Add this team code to the site (teamKey in assets/shop/catalog.js). Final links and clean downloads start working after that.</p>' : '<p class="hint">The key lets only you make final website links and clean downloads. Customers can never do this, even if they copy the address.</p><button class="btn" type="button" data-x="make">Create my key</button>') +
-      (k ? '<div class="box" style="margin-top:20px"><h2>Team code</h2><p class="hint">This part is safe to share.</p><div class="lk" style="margin:0"><input class="inp" readonly id="code" aria-label="Team code"><button class="hb" type="button" data-x="copy" style="height:50px">Copy</button></div></div><div class="box"><h2>Key file</h2><p class="hint">Keep a copy somewhere private. You need it for another phone or computer, or if this browser is cleared. Anyone with this file can make final links.</p><button class="hb" type="button" data-x="save">Download key file</button></div>' : '') +
-      (ok ? '' : '<div class="box" style="margin-top:20px"><h2>Already have a key file?</h2><p class="hint">Open it here to use this browser too.</p><label class="hb" style="cursor:pointer">Choose key file<input type="file" id="kf" accept=".json" class="vh"></label></div>');
+      (k ? '<div class="box" style="margin-top:20px"><h2>Team code</h2><p class="hint">This part is safe to share.</p><div class="lk" style="margin:0"><input class="inp" readonly id="code" aria-label="Team code"><button class="btn two sm" type="button" data-x="copy">Copy</button></div></div><div class="box"><h2>Key file</h2><p class="hint">Keep a copy somewhere private. You need it for another phone or computer, or if this browser is cleared. Anyone with this file can make final links.</p><button class="btn two sm" type="button" data-x="save">Download key file</button></div>' : '') +
+      (ok ? '' : '<div class="box" style="margin-top:20px"><h2>Already have a key file?</h2><p class="hint">Open it here to use this browser too.</p><label class="btn two sm" style="cursor:pointer">Choose key file<input type="file" id="kf" accept=".json" class="vh"></label></div>');
     if (k) $('#code').value = code;
   }
   document.addEventListener('click', async function (e) {
