@@ -187,7 +187,10 @@ html.ld-hold header .wm{animation:none;opacity:0}
 .rowctl button:disabled{opacity:.3;cursor:default}
 .rowctl .prev svg{transform:scaleX(-1)}
 .bhead p{font-size:15px;max-width:340px;opacity:.75}
-.bhead{pointer-events:none}
+.bhead{pointer-events:none}.bhead .fill{height:44px;padding:0 20px;background:var(--cream);color:var(--red);box-shadow:none}.bhead .fill:hover{background:var(--lime);color:var(--ink)}
+.more{position:absolute;left:0;top:0;z-index:3;display:flex;flex-direction:column;justify-content:space-between;padding:clamp(18px,1.8vw,26px);border-radius:6px;background:var(--cream);color:var(--red);opacity:0;visibility:hidden;will-change:transform}
+.more .pl{width:clamp(56px,5vw,72px);aspect-ratio:1;border-radius:50%;background:var(--red);color:var(--cream);display:grid;place-items:center;transition:background .35s,color .35s,transform .6s var(--ease)}.more:hover .pl{background:var(--lime);color:var(--ink);transform:rotate(90deg)}
+.more b{display:block;font:400 clamp(28px,2.4vw,36px)/1.08 var(--head)}.more i{display:block;margin-top:10px;font-style:normal;font-size:14px;line-height:1.45;color:var(--ink-2)}
 .headline{pointer-events:none}.headline span{pointer-events:auto}
 /* hero flip grid: empty cells flip to show an invitation */
 #grid{position:absolute;inset:0;z-index:2;display:grid}
@@ -451,7 +454,7 @@ form.sent .done{display:block}form.sent .fields{display:none}
   .kgrid,.kgrid.v-small{grid-template-columns:repeat(2,minmax(0,1fr))}.kgrid.v-large,.kgrid.v-list,.kgrid.alb.v-large,.kgrid.alb.v-small{grid-template-columns:1fr}.ktool .grp button{padding:0 16px;height:44px}.ktool .rt{width:100%;justify-content:space-between}
   .krow .rg{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:62vw;overflow-x:auto;scroll-snap-type:x mandatory;margin-right:calc(var(--pad) * -1);padding-right:var(--pad);scrollbar-width:none}.krow .rg::-webkit-scrollbar{display:none}.krow .rg .kc{scroll-snap-align:start}.krow .rh span{display:none}.kc .pr{flex-direction:column;gap:2px}
   .ways{grid-template-columns:1fr}.intro .stmt{max-width:none}
-  .bhead p{display:none}
+  .bhead{flex-wrap:wrap;gap:14px}
   .svc p{margin-top:2px}.svc .arr{width:36px;height:36px}
   .cue{display:none}
   .row2{grid-template-columns:1fr}
@@ -560,11 +563,12 @@ function end(hwm){
     <div id="grid" aria-hidden="true"></div>
     <h1 class="headline" id="headline" aria-label="A design of love for every vizha"></h1>
     <div class="hsub" id="hsub"><p>Printed cards from ₹40, mobile invites ₹49 and website invites ₹499.</p><div><a class="hb fill" href="printed.html">See printed cards</a><a class="hb" href="#work" data-k="digital">Make my invite</a></div></div>
-    <div class="bhead" id="featured"><h2 class="t">Featured invitations</h2><p>Wedding cards, each with a matching mobile invite.</p></div>
+    <div class="bhead" id="featured"><h2 class="t"><a href="printed.html">Printed invitations</a></h2><a class="hb fill" href="printed.html" id="fall">See all cards</a></div>
     <div id="svcs"></div>
+    <a class="more" id="more" href="printed.html"><span class="pl"><svg width="26" height="26" viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M13 3v20M3 13h20"/></svg></span><span><b id="mn"></b><i>Filter by function, style and price</i></span></a>
     <canvas id="cv" aria-hidden="true"></canvas>
     <div class="cue" id="cue"><i></i>SCROLL</div>
-    <div class="rowctl" id="rowctl"><button class="prev" aria-label="Previous invitations"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 8h10M9 4l4 4-4 4"/></svg></button><button class="next" aria-label="Next invitations"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 8h10M9 4l4 4-4 4"/></svg></button><span class="bar"><i></i></span><span class="ct" id="ct">1–4 of 6</span></div>
+    <div class="rowctl" id="rowctl"><button class="prev" aria-label="Previous cards"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 8h10M9 4l4 4-4 4"/></svg></button><button class="next" aria-label="Next cards"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 8h10M9 4l4 4-4 4"/></svg></button><span class="bar"><i></i></span><span class="ct" id="ct"></span></div>
   </div>
 </section>
 
@@ -572,7 +576,7 @@ function end(hwm){
 <section class="band cream" id="printed">
   <div class="wrap">
     <div class="ktop">
-      <div><span class="label rv">What we do best</span><h2 class="t rv d1" style="margin-top:18px">Printed invitations</h2></div>
+      <div><span class="label rv">Printed invitations</span><h2 class="t rv d1" style="margin-top:18px">Cards for every function</h2></div>
       <p class="lead">Pick your function to see its cards. Choose one, tell us how many you need, and we print them.</p>
     </div>
     <nav class="kchips" id="pfn" aria-label="Printed cards by function"></nav>
@@ -724,7 +728,8 @@ $('#headline').innerHTML='A design of love for every vizha'.split(' ').map((w,i)
 /* ---------- services (bento) ---------- */
 $('#svcs').innerHTML=SVC.map(s=>`<a class="svc" href="${s.href}" aria-label="${s.t}, ${s.d}"><img src="${im(s.img)}" alt="" decoding="async">
   <div class="in"><div><h3>${s.t}</h3><p>${s.d}</p></div><span class="arr">${AR}</span></div></a>`).join('');
-const svcEls=$$('.svc');
+const svcEls=$$('.svc'),more=$('#more'),NP=VZ.items.filter(i=>i.k==='invites').length,NC=SVC.length,NT=NC+1; // six cards, then a plus tile that opens printed.html
+$('#mn').textContent=`${NP-NC} more cards`;$('#fall').textContent=`See all ${NP} cards`;
 
 const COLS=20, ROWS=30, GC=60, HZ=19;
 const BAYER=[[0,8,2,10],[12,4,14,6],[3,11,1,9],[15,7,13,5]];
@@ -800,7 +805,8 @@ function layout(){
   if(ch>avail){ch=avail;cw=ch*.8}
   rowY=Math.max(150+headH+22,(vh-(headH+22+ch+28+ctlH))/2+headH+22);
   cells=SVC.map((_,i)=>({x:rowX0+i*(cw+g),y:rowY,w:cw,h:ch}));
-  step=cw+g; maxT=Math.max(0,rowX0+6*cw+5*g-(vw-rowX0)); vis=Math.min(6,Math.round((vw-2*rowX0+g)/step));
+  step=cw+g; maxT=Math.max(0,rowX0+NT*cw+(NT-1)*g-(vw-rowX0)); vis=Math.min(NT,Math.round((vw-2*rowX0+g)/step));
+  Object.assign(more.style,{top:rowY+'px',width:cw+'px',height:ch+'px'});
   Object.assign(bhead.style,{left:rowX0+'px',right:rowX0+'px',top:(rowY-headH-22)+'px'});
   Object.assign(rowctl.style,{left:rowX0+'px',right:rowX0+'px',top:(rowY+ch+28)+'px'});
   buildGrid();
@@ -855,14 +861,15 @@ function frame(now){
     el.classList.toggle('on',reveal>=1.1);
     if(reveal<1.15&&!off)drawPiece(p,R,rot,reveal,t);
   });
-  const h2=sm(.7,.9,L);bhead.style.opacity=h2;bhead.style.transform=`translateY(${(1-h2)*18}px)`;
+  const mX=rowX0+NC*step-T;more.style.transform=`translateX(${mX}px)`;more.style.opacity=sm(.8,1,L);more.style.visibility=mX>vw+40||L<.8?'hidden':'visible';
+  const h2=sm(.7,.9,L);$$('#featured a').forEach(a=>{a.style.pointerEvents=L>.9?'auto':'none';a.style.visibility=h2>.02?'visible':'hidden'});bhead.style.opacity=h2;bhead.style.transform=`translateY(${(1-h2)*18}px)`;
   rowctl.style.opacity=sm(.85,1,L);rowctl.style.pointerEvents=L>.95?'auto':'none';
-  bar.parentElement.style.setProperty('--p',(vis/6+(1-vis/6)*H).toFixed(3));
-  const first=Math.min(6-vis,Math.round(H*(6-vis))), txt=vis===1?`${first+1} of 6`:`${first+1}–${first+vis} of 6`;
-  if(txt!==lastCt){ct.textContent=txt;lastCt=txt;$('#rowctl .prev').disabled=first===0;$('#rowctl .next').disabled=first>=6-vis}
+  bar.parentElement.style.setProperty('--p',(vis/NT+(1-vis/NT)*H).toFixed(3));
+  const first=Math.min(NT-vis,Math.round(H*(NT-vis))), a1=Math.min(first+1,NC), b1=Math.min(first+vis,NC), txt=a1===b1?`${a1} of ${NP}`:`${a1}–${b1} of ${NP}`;
+  if(txt+first!==lastCt){ct.textContent=txt;lastCt=txt+first;$('#rowctl .prev').disabled=first===0;$('#rowctl .next').disabled=first>=NT-vis}
 }
 function goRow(d){
-  const first=Math.min(6-vis,Math.round(H0()*(6-vis))), n=clamp(first+d,0,6-vis), h=(6-vis)?n/(6-vis):0;
+  const first=Math.min(NT-vis,Math.round(H0()*(NT-vis))), n=clamp(first+d,0,NT-vis), h=(NT-vis)?n/(NT-vis):0;
   const top=story.getBoundingClientRect().top+scrollY, span=story.offsetHeight-vh;
   // invert H=sm(LAND+.04,.97,P): solve smoothstep with bisection
   let lo=LAND+.04,hi=.97;for(let k=0;k<30;k++){const m=(lo+hi)/2;(sm(LAND+.04,.97,m)<h?lo=m:hi=m)}
