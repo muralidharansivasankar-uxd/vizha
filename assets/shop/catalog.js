@@ -240,6 +240,7 @@
   };
   /* the same line with the usual price crossed out, for cards on offer */
   V.priceHtml = function (i, fn) { var w = V.wasLow(i); return w ? 'From <s aria-label="usual price">' + V.rs(w) + '</s> ' + V.rs(V.lowest(i)) + ' a ' + V.unit(i) : V.priceLine(i, fn); };
+  V.freeBadge = '<span class="ofb free">Free</span>';
   V.badge = function (i) { return V.off(i) ? '<span class="ofb">' + V.off(i) + '% off</span>' : ''; };
   V.sheetLow = function () { return Math.min.apply(0, Object.keys(V.sheets).map(function (q) { return V.sheets[q]; })); };
   V.catFrom = function (k) {
@@ -261,6 +262,23 @@
   V.words = function (i) { return [i.t, i.l, i.d, V.tags(i).join(' '), (i.col || []).join(' '), i.fn.map(function (f) { return V.fn[f].n + ' ' + V.fn[f].ta; }).join(' '), i.tags && /Tamil/.test(i.tags.join()) ? 'தமிழ்' : '', i.s === 'vel-and-peacock' ? 'முருகன் மயில் வேல் god' : ''].join(' ').toLowerCase(); };
   V.line = function (i) { return i.l || i.fn.map(function (f) { return V.fn[f].n; }).join(' and '); };
   V.wa = function (text, to) { var n = to === undefined ? V.contact.whatsapp : to; return 'https://wa.me/' + String(n || '').replace(/\D/g, '') + '?text=' + encodeURIComponent(text); };
+  /* every order needs a WhatsApp number we can reply to and follow up on. Returns it as 919876543210, or '' if it is not a real number.
+     Ten digit Indian numbers work with or without 0 or 91 in front. Other countries need the + and country code */
+  V.phone = function (v) {
+    v = String(v || '').trim(); var d = v.replace(/\D/g, ''), abroad = /^(\+|00)/.test(v); if (/^00/.test(v)) d = d.slice(2);
+    var m = d.match(/^(?:91|0)?([6-9]\d{9})$/); if (m) return '91' + m[1];
+    return abroad && d.slice(0, 2) !== '91' && d.length >= 8 && d.length <= 15 ? d : '';
+  };
+  V.phoneShow = function (n) { return /^91\d{10}$/.test(n) ? '+91 ' + n.slice(2, 7) + ' ' + n.slice(7) : '+' + n; };
+  V.phoneField = function (id) { return '<div class="f wf"><label class="fl" for="' + id + '">Your WhatsApp number</label><input id="' + id + '" type="tel" inputmode="tel" autocomplete="tel" placeholder="98765 43210" required aria-describedby="e-' + id + '" value="' + (V.store.get('wa') ? V.phoneShow(V.store.get('wa')) : '') + '"><p class="er" id="e-' + id + '" role="alert" hidden></p></div>'; };
+  /* checks the number in a field, shows what is wrong and remembers a good one for the next order */
+  V.needPhone = function (id) {
+    var i = document.getElementById(id), n = V.phone(i.value), e = document.getElementById('e-' + id);
+    e.hidden = !!n; i.setAttribute('aria-invalid', !n); if (n) { V.store.set('wa', n); return n; }
+    e.textContent = i.value.trim() ? 'Check this number. It should have 10 digits, or start with + and the country code.' : 'Add your WhatsApp number so we can send it to you.';
+    var d = i.closest('details'); if (d) d.open = true; i.focus(); return '';
+  };
+  document.addEventListener('input', function (ev) { var e = ev.target.id && document.getElementById('e-' + ev.target.id); if (e && ev.target.type === 'tel' && !e.hidden && V.phone(ev.target.value)) { e.hidden = true; ev.target.removeAttribute('aria-invalid'); } });
   V.store = {
     get: function (k) { try { return JSON.parse(localStorage.getItem('vizha:' + k)); } catch (e) { return null; } },
     set: function (k, v) { try { localStorage.setItem('vizha:' + k, JSON.stringify(v)); return true; } catch (e) { return false; } },
