@@ -42,7 +42,7 @@
     $('.sh .clr').hidden = !any;
     var ask = V.wa('Hi Vizha! I need help choosing a printed card' + (f ? ' for a ' + f.n.toLowerCase() : '') + '.');
     $('#grid').className = 'grid' + (n ? '' : ' none');
-    $('#grid').innerHTML = L.map(function (i, x) { return '<a class="kc" href="' + V.href(i) + '"><div class="im"><img src="' + V.pic(i) + '" alt=""' + (x > 7 ? ' loading="lazy"' : '') + '></div><h2>' + esc(i.t) + '</h2><p class="ln">' + esc(i.l) + '</p><p class="pr">' + V.priceLine(i) + '</p></a>'; }).join('') +
+    $('#grid').innerHTML = L.map(function (i, x) { return '<a class="kc" href="' + V.href(i) + '"><div class="im"><img src="' + V.pic(i) + '" alt=""' + (x > 7 ? ' loading="lazy"' : '') + '>' + V.badge(i) + '</div><h2>' + esc(i.t) + '</h2><p class="ln">' + esc(i.l) + '</p><p class="pr">' + V.priceHtml(i) + '</p></a>'; }).join('') +
       '<div class="end"><div><h2>' + (n ? 'Not sure which one?' : 'No card matches all of that yet.') + '</h2><p>' + (n ? 'Tell us your function and what you like. We reply in Tamil and English.' : 'Remove a filter, or tell us what you want and we will suggest one.') + '</p></div><div>' + (n ? '' : '<button class="btn" type="button" data-clear>Clear all filters</button>') + '<a class="btn' + (n ? '' : ' two') + '" href="' + ask + '" target="_blank" rel="noopener">Ask on WhatsApp</a></div></div>';
   }
   function go() { write(); draw(); }

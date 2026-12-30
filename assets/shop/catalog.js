@@ -18,16 +18,15 @@
   /* ---------- 2. prices (SAMPLE FIGURES, replace with real ones) ---------- */
   V.samplePrices = true;        // set to false once the prices below are real; hides the "sample prices" note
   V.price = {
-    digital: 49,                // one mobile invite, all details on one page. Free with a printed order (see V.offer)
-    web: 499,                   // one website invite
-    album: 3999,                // album design starts from
+    digital: 9,                 // one mobile invite, all details on one page. Some are free (see V.free), and all are free with a printed order
+    web: 99,                    // one website invite
     // printed cards: price of ONE card at each quantity
     gate:    { 100: 74, 200: 62, 300: 54, 500: 48, 750: 44, 1000: 40 },
     royal:   { 100: 185, 200: 160, 300: 145, 500: 130, 750: 120, 1000: 112 },
     window:  { 100: 130, 200: 112, 300: 100, 500: 90, 750: 82, 1000: 76 },
     suite:   { 100: 110, 200: 95, 300: 85, 500: 75, 750: 69, 1000: 64 },
     divine:  { 100: 120, 200: 104, 300: 94, 500: 84, 750: 77, 1000: 72 },
-    floral:  { 100: 98, 200: 84, 300: 75, 500: 66, 750: 61, 1000: 57 },
+    floral:  { 100: 98, 200: 84, 300: 75, 500: 66, 750: 62, 1000: 59 },
     // extras
     board:   { 1: 1299, 2: 1199, 3: 1099 },
     thanks:  { 100: 12, 200: 10, 300: 8, 500: 7 },
@@ -38,10 +37,24 @@
   /* what people get when they order printed cards (SAMPLE OFFERS) */
   V.offer = {
     digital: 0,                 // mobile invite in the same theme: free
-    web: 299,                   // website invite, in place of V.price.web
-    album: 500,                 // rupees off album design
+    web: 49,                    // website invite, in place of V.price.web
+    album: 10,                  // percent off album design
     extras: 10                  // percent off matching extras added to the same order
   };
+
+  /* cards on offer: the usual price at each quantity. The offer price is the one in V.price.
+     Only list a price here if you have really sold at it. To end an offer, delete its line */
+  V.was = {
+    floral: { 100: 132, 200: 113, 300: 101, 500: 89, 750: 83, 1000: 80 }
+  };
+  V.offerName = 'Opening offer';
+  V.offerEnds = '';             // e.g. '2027-01-31'. Leave empty until there is a real last day
+
+  /* mobile invites that cost nothing: every design for these functions, and these designs for every function */
+  V.free = { fn: ['engagement'], designs: ['kumkum-garden', 'vinayagar-window'] };
+
+  /* albums: price of ONE sheet at each number of sheets. The first number is the smallest order */
+  V.sheets = { 20: 80, 40: 76, 60: 73, 100: 70 };
 
   /* sorting and filters for printed cards. A card gets the Premium tag by itself when its lowest price is this much or more */
   V.premiumFrom = 70;
@@ -63,9 +76,9 @@
   /* ---------- 4. categories ---------- */
   V.cat = {
     invites: { n: 'Printed invitations', d: 'Choose a card and how many you need. Send us your details on WhatsApp and we print them.', unit: 'card', cta: 'See prices' },
-    digital: { n: 'Digital invitations', d: 'All details on one page, in two versions. Change the names, colours and artwork yourself.', cta: 'Edit this design', custom: ['A mobile invite drawn for your family.', 'Tell us the colours, artwork and wording you have in mind, in Tamil or English. We send a price first, and a first design to check before anything is final.'] },
+    digital: { n: 'Digital invitations', d: 'All details on one page, in two versions. Change the names, colours and artwork yourself. Free for every engagement, and two designs are free for every function.', cta: 'Edit this design', custom: ['A mobile invite drawn for your family.', 'Tell us the colours, artwork and wording you have in mind, in Tamil or English. We send a price first, and a first design to check before anything is final.'] },
     web:     { n: 'Website invites', d: 'Answer a few steps and get one link with your events, maps, countdown and RSVP.', cta: 'Make it yours', custom: ['A website designed around your vizha.', 'Your photographs, your story and your events, laid out for you. Tell us what you want and we send a price before we start.'] },
-    album:   { n: 'Album design', d: 'Your edited photographs, laid out spread by spread as a story.' },
+    album:   { n: 'Album design', d: 'Every album is designed for you, from your own photographs. See the styles we work in, then choose how many sheets you need.' },
     extras:  { n: 'Wedding extras', d: 'Welcome boards, thank you cards and gift boxes that match your invitation.', cta: 'See prices', custom: ['Extras made just for your function.', 'Need another size, another item, or a theme of your own? Tell us what you need and how many. We send a price before we start.'] }
   };
 
@@ -187,11 +200,11 @@
     { id: 'language', n: 'Language', o: [['tamil', 'Tamil', ['Tamil', 'Tamil and English']], ['english', 'English', ['English', 'Tamil and English']]] },
     { id: 'shape', n: 'Shape', o: [['portrait', 'Portrait', ['Portrait', 'Tall']], ['landscape', 'Landscape', ['Landscape']], ['square', 'Square', ['Square']]] },
     { id: 'colour', n: 'Colour', o: [['ivory', 'Ivory', '#F6ECD6'], ['beige', 'Beige', '#DCC6A8'], ['gold', 'Gold', '#D0A145'], ['yellow', 'Yellow', '#EDB72F'], ['orange', 'Orange', '#D2652C'], ['pink', 'Pink', '#DC8883'], ['maroon', 'Maroon', '#7E1420'], ['purple', 'Purple', '#9A7BA0'], ['blue', 'Blue', '#7F9FC4'], ['navy', 'Navy', '#14265E'], ['green', 'Green', '#1F5A3F']] },
-    { id: 'price', n: 'Price', o: [['0-60', 'From under ₹60'], ['60-90', 'From ₹60 to ₹90'], ['90-9999', 'From above ₹90'], ['ask', 'Price on request']] }
+    { id: 'price', n: 'Price', o: [['0-60', 'From under ₹60'], ['60-90', 'From ₹60 to ₹90'], ['90-9999', 'From above ₹90'], ['offer', 'On offer'], ['ask', 'Price on request']] }
   ];
   V.fits = function (i, id, o) { // does card i belong to option o of filter id
     if (id === 'colour') return (i.col || []).indexOf(o[1]) >= 0;
-    if (id === 'price') { if (o[0] === 'ask') return !!i.ask; var r = o[0].split('-').map(Number), p = V.lowest(i); return !i.ask && p >= r[0] && p < r[1]; }
+    if (id === 'price') { if (o[0] === 'ask') return !!i.ask; if (o[0] === 'offer') return V.off(i) > 0; var r = o[0].split('-').map(Number), p = V.lowest(i); return !i.ask && p >= r[0] && p < r[1]; }
     return o[2].some(function (t) { return (i.tags || []).indexOf(t) >= 0; });
   };
 
@@ -216,14 +229,23 @@
     if (i.k === 'web') return V.price.web;
     var p = V.price[i.p]; return Math.min.apply(0, Object.keys(p).map(function (q) { return p[q]; }));
   };
-  V.priceLine = function (i) {
+  V.isFree = function (i, fn) { return i.k === 'digital' && (V.free.designs.indexOf(i.s) >= 0 || V.free.fn.indexOf(fn) >= 0); };
+  V.wasLow = function (i) { var w = !i.ask && V.was[i.p]; return w ? Math.min.apply(0, Object.keys(w).map(function (q) { return w[q]; })) : 0; };
+  V.off = function (i) { var w = V.wasLow(i); return w ? Math.round((1 - V.lowest(i) / w) * 100) : 0; };       // percent off
+  V.priceLine = function (i, fn) {
     if (i.ask) return 'Price on request';
-    if (i.k === 'digital' || i.k === 'web') return V.rs(V.lowest(i));
+    if (i.k === 'digital') return V.isFree(i, fn) ? 'Free' : V.rs(V.price.digital);
+    if (i.k === 'web') return V.rs(V.lowest(i));
     return 'From ' + V.rs(V.lowest(i)) + ' a ' + V.unit(i);
   };
+  /* the same line with the usual price crossed out, for cards on offer */
+  V.priceHtml = function (i, fn) { var w = V.wasLow(i); return w ? 'From <s aria-label="usual price">' + V.rs(w) + '</s> ' + V.rs(V.lowest(i)) + ' a ' + V.unit(i) : V.priceLine(i, fn); };
+  V.badge = function (i) { return V.off(i) ? '<span class="ofb">' + V.off(i) + '% off</span>' : ''; };
+  V.sheetLow = function () { return Math.min.apply(0, Object.keys(V.sheets).map(function (q) { return V.sheets[q]; })); };
   V.catFrom = function (k) {
-    if (k === 'album') return 'From ' + V.rs(V.price.album);
-    if (k === 'digital' || k === 'web') return V.rs(V.price[k]) + (k === 'web' ? ' a website' : ' an invite');
+    if (k === 'album') return 'From ' + V.rs(V.sheetLow()) + ' a sheet';
+    if (k === 'digital') return 'Free, or ' + V.rs(V.price.digital);
+    if (k === 'web') return V.rs(V.price.web) + ' a website';
     var L = V.items.filter(function (i) { return i.k === k; }).sort(function (a, b) { return V.lowest(a) - V.lowest(b); });
     return V.priceLine(L[0]);
   };
