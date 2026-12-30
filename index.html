@@ -283,10 +283,9 @@ html.ld-hold header .wm{animation:none;opacity:0}
 .kc.al h3{margin-top:22px}
 .tba{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:3;padding:9px 18px;border-radius:999px;background:var(--cream);color:var(--red);font-size:14px;font-weight:500;white-space:nowrap;box-shadow:0 8px 24px -8px rgba(20,2,6,.6)}
 .kc .tg{display:flex;flex-wrap:wrap;gap:5px;margin:8px 0 6px}.kc .tg i{font-style:normal;font-size:12px;line-height:1;padding:5px 9px;border-radius:999px;color:var(--ink-2);box-shadow:inset 0 0 0 1px rgba(51,9,15,.18);white-space:nowrap}.kc .tg .pm{background:var(--red);color:var(--cream);box-shadow:none}
-.flt{display:flex;flex-wrap:wrap;gap:10px;width:100%;align-items:end}.fsr{position:relative;flex:1 1 260px;color:var(--ink-2)}.fsr svg{position:absolute;left:16px;top:15px}.fsr input,.fse select{width:100%;height:48px;border:0;border-radius:10px;background:#FFFBF4;box-shadow:inset 0 0 0 1px rgba(51,9,15,.18);font:400 16px/1 var(--sans);color:var(--ink)}.fsr input{padding:0 14px 0 44px}.fse{flex:0 1 200px;font-size:13px;color:var(--ink-2)}.fse span{display:block;margin-bottom:6px}.fse select{appearance:none;-webkit-appearance:none;padding:0 34px 0 14px;font-size:15px;background:#FFFBF4 url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%2712%27 height=%278%27 fill=%27none%27 stroke=%27%2333090F%27 stroke-width=%271.6%27%3E%3Cpath d=%27M1 1.500l5 5 5-5%27/%3E%3C/svg%3E") right 14px center/11px no-repeat}.fsr input:focus-visible,.fse select:focus-visible{outline:2px solid var(--red);outline-offset:2px}
-.ftg{display:flex;flex-wrap:wrap;gap:8px;width:100%}.ftg button{height:36px;padding:0 14px;border-radius:999px;font-size:14px;font-weight:500;color:var(--ink-2);box-shadow:inset 0 0 0 1px rgba(51,9,15,.18);transition:background .25s,color .25s}.ftg button:hover{color:var(--red);box-shadow:inset 0 0 0 1px var(--red)}.ftg button[aria-pressed=true]{background:var(--red);color:var(--cream);box-shadow:none}.ktool #frt{width:100%;margin-left:0}.ktool #frt .vw{margin-left:auto}.clr{font-size:15px;font-weight:500;color:var(--red);text-decoration:underline;text-underline-offset:4px;min-height:36px}
+.ktool .ftg{display:flex;flex-wrap:wrap;gap:8px;width:100%}.ftg a{display:inline-flex;align-items:center;gap:7px;height:40px;padding:0 15px;border-radius:999px;font-size:14px;font-weight:500;color:var(--ink-2);box-shadow:inset 0 0 0 1px rgba(51,9,15,.18);white-space:nowrap;transition:color .25s,box-shadow .25s}.ftg a i{font-style:normal;font-weight:400;opacity:.75}.ftg a:hover,.ftg .allf{color:var(--red);box-shadow:inset 0 0 0 1px var(--red)}.ktool #frt{width:100%;margin-left:0}.ktool #frt .vw{margin-left:auto}.pall{height:48px;padding:0 24px;background:var(--red);color:var(--cream);box-shadow:none}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-@media (max-width:600px){.flt{display:grid;grid-template-columns:1fr 1fr}.fsr{grid-column:1/-1}.flt .fse:nth-child(2){grid-column:1/-1}.ftg{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-right:calc(var(--pad)*-1);padding-right:var(--pad)}.ftg::-webkit-scrollbar{display:none}.ftg button{flex:none;height:44px}.kc .tg i:nth-child(n+4){display:none}}
+@media (max-width:600px){.ktool .ftg{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;width:auto;max-width:calc(100% + var(--pad));margin-right:calc(var(--pad)*-1);padding:2px var(--pad) 2px 2px}.ftg::-webkit-scrollbar{display:none}.ftg a{flex:none;height:44px}}
 .kend{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;gap:28px;flex-wrap:wrap;margin-top:clamp(20px,3vw,44px);padding-top:clamp(28px,3vw,44px);border-top:1px solid rgba(51,9,15,.14)}.kend h3{font:400 clamp(26px,2.6vw,38px)/1.1 var(--head)}.kend p{margin-top:10px;color:var(--ink-2);max-width:52ch}
 /* several categories in one view */
 .kgrid.rows{display:block}
@@ -927,12 +926,13 @@ const ktool=$('#ktool'),VIEWS=[['large','Large pictures','M2 2h5v12H2zM9 2h5v12H
 let curG='',view=VZ.store.get('view')||(innerWidth<601?'small':'large');
 const AF=VZ.albumFor,AS=VZ.albumStyle;
 const albums=(f,g)=>Object.keys(AF).filter(o=>f==='All'||o===f).flatMap(o=>Object.keys(AS).filter(x=>g==='all'||x===g).map(x=>({o,x})));
-/* printed cards: search, tags, price, colour and order */
-const Z0={q:'',tag:'',band:'',col:'',sort:'new'};let Z={...Z0};
-function pick(L){const w=Z.q.trim().toLowerCase().split(/\s+/).filter(Boolean),[a,b]=(Z.band||'0-2e9').split('-').map(Number);
-  return L.filter(i=>{const p=VZ.lowest(i),t=VZ.words(i);return w.every(x=>t.includes(x))&&(!Z.tag||VZ.tags(i).includes(Z.tag))&&p>=a&&p<b&&(!Z.col||(i.col||[]).includes(Z.col))})
-   .sort((x,y)=>Z.sort==='low'?VZ.lowest(x)-VZ.lowest(y):Z.sort==='high'?(y.ask?0:VZ.lowest(y))-(x.ask?0:VZ.lowest(x)):Z.sort==='name'?x.t.localeCompare(y.t):(y.on||0)-(x.on||0))}
-function list(k,f,g){return k==='invites'?pick(items(k,f)):k==='album'?albums(f,g):g==='custom'?[]:items(k,f)}
+/* printed cards: the home page shows the newest few. Search and filters live on printed.html */
+const PP=o=>{const u=new URLSearchParams(o);[...u].forEach(([a,b])=>{if(!b||b==='All')u.delete(a)});const s=u.toString();return 'printed.html'+(s?'?'+s:'')};
+const QUICK=['event','tradition','style','type'];
+const newest=L=>L.slice().sort((x,y)=>(y.on||0)-(x.on||0));
+const quick=f=>{const L=items('invites',f);return VZ.facets.filter(F=>QUICK.includes(F.id)&&(!F.for||F.for===f)).flatMap(F=>(F.id==='style'?F.o.filter(o=>o[0]==='retro'||o[0]==='floral'):F.o).map(o=>[F.id,o,L.filter(i=>VZ.fits(i,F.id,o)).length])).filter(x=>x[2]&&x[2]<L.length)
+  .map(([id,o,n])=>`<a href="${PP({for:f,[id]:o[0]})}">${o[1]} <i>${n}</i></a>`).join('')};
+function list(k,f,g){return k==='invites'?newest(items(k,f)):k==='album'?albums(f,g):g==='custom'?[]:items(k,f)}
 const groups=k=>k==='invites'?[['card','Cards']]:k==='album'?[['all','All styles'],...Object.entries(AS).map(([a,b])=>[a,b[0]])]:[['template','Templates'],['custom','Custom design']];
 function spread({o,x}){const P=AF[o][1],I=(n,l,t,w,h,e='')=>`<img src="${im(P[n])}" alt="" loading="lazy" style="left:${l}%;top:${t}%;width:${w}%;height:${h}%;${e}">`,T=(t,l,y,e='')=>`<i style="left:${l}%;top:${y}%;${e}">${t}</i>`,U=(l,t,w)=>`<u style="left:${l}%;top:${t}%;width:${w}%"></u>`,who=o==='family'?'Our family':'Kavya & Arjun';
   return {minimal:I(0,8,17,34,60)+I(1,64,22,22,33)+U(64,64,22),
@@ -955,28 +955,16 @@ function renderCat(k,f='All',g){
   const c=L.length;
   const vw=c?`<span class="vw" role="group" aria-label="View">${VIEWS.map(([v,n,d])=>`<button type="button" data-v="${v}" aria-label="${n}" title="${n}" aria-pressed="${v===view}"><svg width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="${d}"/></svg></button>`).join('')}</span>`:'';
   const count=`${c} ${fn?fn.n.toLowerCase()+' ':''}${NOUN[k]}${c===1?'':'s'}`;
-  if(k==='invites'&&$('#fq'))filterUI(f,count,vw);else ktool.innerHTML=k==='all'?'':k==='invites'?filters(f,count,vw):`<div class="grp" role="group" aria-label="${k==='album'?'Album style':'Type'}">${G.map(([a,n])=>`<button type="button" data-g="${a}" aria-pressed="${a===g}">${n}${a==='custom'?'':` (${list(k,f,a).length})`}</button>`).join('')}</div>${c?`<div class="rt"><span role="status">${c} ${fn?fn.n.toLowerCase()+' ':''}${NOUN[k]}${c>1?'s':''}</span><span class="vw" role="group" aria-label="View">${VIEWS.map(([v,n,d])=>`<button type="button" data-v="${v}" aria-label="${n}" title="${n}" aria-pressed="${v===view}"><svg width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="${d}"/></svg></button>`).join('')}</span></div>`:''}`;
-  {const u=new URLSearchParams();if(k!=='all')u.set('show',k);if(f!=='All')u.set('for',f);if(g&&G[0][0]!==g)u.set('type',g);if(k==='invites'){if(Z.q.trim())u.set('q',Z.q.trim());if(Z.tag)u.set('tag',Z.tag);if(Z.band)u.set('price',Z.band);if(Z.col)u.set('colour',Z.col);if(Z.sort!=='new')u.set('sort',Z.sort)}const q=u.toString();if(q!==location.search.slice(1))history.replaceState(history.state,'',location.pathname+(q?'?'+q:'')+location.hash)}
+  ktool.innerHTML=k==='all'?'':k==='invites'?`<nav class="ftg" aria-label="Shortcuts to printed cards">${quick(f)}<a class="allf" href="${PP({for:f})}">All filters</a></nav><div class="rt" id="frt"><span role="status">${count}</span>${vw}</div>`:`<div class="grp" role="group" aria-label="${k==='album'?'Album style':'Type'}">${G.map(([a,n])=>`<button type="button" data-g="${a}" aria-pressed="${a===g}">${n}${a==='custom'?'':` (${list(k,f,a).length})`}</button>`).join('')}</div>${c?`<div class="rt"><span role="status">${c} ${fn?fn.n.toLowerCase()+' ':''}${NOUN[k]}${c>1?'s':''}</span><span class="vw" role="group" aria-label="View">${VIEWS.map(([v,n,d])=>`<button type="button" data-v="${v}" aria-label="${n}" title="${n}" aria-pressed="${v===view}"><svg width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="${d}"/></svg></button>`).join('')}</span></div>`:''}`;
+  {const u=new URLSearchParams();if(k!=='all')u.set('show',k);if(f!=='All')u.set('for',f);if(g&&G[0][0]!==g)u.set('type',g);const q=u.toString();if(q!==location.search.slice(1))history.replaceState(history.state,'',location.pathname+(q?'?'+q:'')+location.hash)}
   if(k==='all'){
     kgrid.innerHTML=['invites','digital','web','extras'].map(c=>{const L=items(c,f);if(!L.length)return '';const show=L.slice(0,4),fill=show.length<4&&c==='web'?HELP(f):'';
       return `<section class="krow"><div class="rh"><h3>${VZ.cat[c].n}<span>${VZ.catFrom(c)}</span></h3>${L.length>4?`<button type="button" data-all="${c}">See all ${L.length}</button>`:''}</div><div class="rg">${show.map(i=>card(i,f)).join('')}${fill}</div></section>`}).join('');return}
   if(k==='album'){kgrid.innerHTML=L.map(albumCard).join('')+ALBUMEND;return}
   if(g==='custom'){kgrid.innerHTML=custom(k,f);return}
-  if(!c&&k==='invites'){kgrid.innerHTML=`<section class="kend" style="border:0;padding-top:0"><div><h3>No card matches that yet.</h3><p>Try fewer filters, or tell us what you want and we will suggest one.</p></div><div style="display:flex;gap:10px;flex-wrap:wrap"><button class="hb fill" style="height:46px;background:var(--red);color:var(--cream)" type="button" data-clear>Show all cards</button><a class="hb" style="height:46px" href="${askMsg(f)}" target="_blank" rel="noopener">Ask on WhatsApp</a></div></section>`;return}
+  if(k==='invites'){const n=view==='large'?6:8;kgrid.innerHTML=L.slice(0,n).map(i=>card(i,f)).join('')+`<div class="kend"><div><h3>${c>n?`See all ${c} ${fn?fn.n.toLowerCase()+' ':'printed '}cards`:'Looking for something else?'}</h3><p>Search, or filter by tradition, style, card type, language, shape, colour and price.</p></div><a class="hb pall" href="${PP({for:c>n?f:''})}">${c>n?'See all cards':'All printed cards'}</a></div>`;return}
   kgrid.innerHTML=L.map(i=>card(i,f)).join('')+HELP(f);
 }
-const MAG='<svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="8" cy="8" r="5.500"/><path d="M12.200 12.200L16 16"/></svg>';
-const opts=(L,v)=>L.map(([a,b])=>`<option value="${a}"${a===v?' selected':''}>${b}</option>`).join('');
-function filters(f,count,vw){const cols=[...new Set(items('invites',f).flatMap(i=>i.col||[]))].sort();
-  return `<div class="flt"><label class="fsr"><span class="vh">Search the cards</span>${MAG}<input id="fq" type="search" placeholder="Search: Tamil, peacock, navy" value="${Z.q.replace(/[&"<]/g,'')}" autocomplete="off"></label>
-   <label class="fse"><span>Sort by</span><select data-z="sort">${opts(VZ.sorts,Z.sort)}</select></label><label class="fse"><span>Price</span><select data-z="band">${opts(VZ.bands,Z.band)}</select></label><label class="fse"><span>Colour</span><select data-z="col">${opts([['','Any colour'],...cols.map(x=>[x,x])],Z.col)}</select></label></div>
-   <div class="rt" id="frt">${frt(count,vw)}</div>`}
-const frt=(count,vw)=>`<span role="status">${count}${Z.tag?` with “${Z.tag.replace(/[&"<]/g,'')}”`:''}</span>${Z.q||Z.tag||Z.band||Z.col?'<button type="button" class="clr" data-clear>Clear filters</button>':''}${vw}`;
-function filterUI(f,count,vw){$('#frt').innerHTML=frt(count,vw);$$('#ktool select').forEach(x=>{x.value=Z[x.dataset.z]});if(document.activeElement!==$('#fq'))$('#fq').value=Z.q}
-const refilter=()=>renderCat('invites',curF,curG);
-function clearZ(){Z={...Z0,sort:Z.sort};refilter()}
-ktool.addEventListener('input',e=>{if(e.target.id==='fq'){Z.q=e.target.value;refilter()}});
-ktool.addEventListener('change',e=>{const z=e.target.dataset.z;if(z){Z[z]=e.target.value;refilter()}});
 function switchCat(k,f='All',g){
   if(k!==cur&&g===undefined)g='';if(g===undefined)g=curG;
   if(k===cur&&f===curF&&g===curG)return;
@@ -986,9 +974,9 @@ function switchCat(k,f='All',g){
 }
 function openCat(k,f='All'){switchCat(k,f);$('#work').scrollIntoView({behavior:RM?'auto':'smooth'})}
 ktabs.addEventListener('click',e=>{const b=e.target.closest('button');if(b)switchCat(b.dataset.k,curF)});
-ktool.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if('clear' in b.dataset){clearZ();$('#fq').focus();return}if(b.dataset.g)switchCat(cur,curF,b.dataset.g);if(b.dataset.v){view=b.dataset.v;VZ.store.set('view',view);renderCat(cur,curF,curG);ktool.querySelector(`[data-v=${view}]`).focus()}});
+ktool.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.g)switchCat(cur,curF,b.dataset.g);if(b.dataset.v){view=b.dataset.v;VZ.store.set('view',view);renderCat(cur,curF,curG);ktool.querySelector(`[data-v=${view}]`).focus()}});
 kchips.addEventListener('click',e=>{const b=e.target.closest('.chip');if(b)switchCat(cur,b.dataset.f)});
-$$('.srow,.footer a[data-k],header a[data-k],.hsub a[data-k]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();const m=document.documentElement.classList.contains('menu');closeMenus();setTimeout(()=>openCat(a.dataset.k),m&&!RM?500:0)}));
+$$('.srow,.footer a[data-k],header a[data-k],.hsub a[data-k]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();if(a.dataset.k==='invites'){location.href='printed.html';return}const m=document.documentElement.classList.contains('menu');closeMenus();setTimeout(()=>openCat(a.dataset.k),m&&!RM?500:0)}));
 /* mega menu */
 const H=document.documentElement,mgb=$('#mgb'),mega=$('#mega'),scr=document.createElement('div');scr.className='scrimm';document.body.append(scr);
 function setMega(o,focus){H.classList.toggle('mega',o);mgb.setAttribute('aria-expanded',o);mega.inert=!o;mega.setAttribute('aria-hidden',!o);if(!o){peek.classList.remove('show');if(focus)mgb.focus()}else if(focus)setTimeout(()=>mega.querySelector('.srow').focus(),60)}
@@ -996,7 +984,7 @@ function closeMenus(){setMega(false);if(H.classList.contains('menu'))$('#mbtn').
 mgb.addEventListener('click',e=>setMega(!H.classList.contains('mega'),e.detail===0));scr.addEventListener('click',()=>setMega(false));
 addEventListener('keydown',e=>{if(e.key==='Escape'&&H.classList.contains('mega'))setMega(false,true)});
 $$('.hnav a,header .wm,header .go').forEach(a=>a.addEventListener('click',()=>setMega(false)));
-kgrid.addEventListener('click',e=>{if(e.target.closest('[data-clear]')){clearZ();return}const b=e.target.closest('[data-all]');if(b)openCat(b.dataset.all,curF);else if(e.target.closest('[data-g]'))switchCat(cur,curF,e.target.closest('[data-g]').dataset.g);else{const a=e.target.closest('.al');if(a||e.target.closest('.stk,.glass-host'))pickSvc('album');if(a){$('#atype').value=AF[a.dataset.o][0];$('#astyle').value=AS[a.dataset.x][0]}}});
+kgrid.addEventListener('click',e=>{const b=e.target.closest('[data-all]');if(b){if(b.dataset.all==='invites')location.href=PP({for:curF});else openCat(b.dataset.all,curF)}else if(e.target.closest('[data-g]'))switchCat(cur,curF,e.target.closest('[data-g]').dataset.g);else{const a=e.target.closest('.al');if(a||e.target.closest('.stk,.glass-host'))pickSvc('album');if(a){$('#atype').value=AF[a.dataset.o][0];$('#astyle').value=AS[a.dataset.x][0]}}});
 /* pick up an invite the visitor already started on this device */
 {const k=VZ.store.keys().filter(x=>x.startsWith('draft:'))[0],it=k&&VZ.find('digital',k.slice(6)),w=!it&&VZ.store.get('web'),nm=d=>[d.a,d.b].filter(Boolean).join(' & ');
  if(it||w){const d=it?(VZ.store.get(k)||{}).f||{}:w;$('#resume').innerHTML=`<a class="resume" href="${it?VZ.href(it)+(VZ.store.get('with:'+it.s)?'&with='+VZ.store.get('with:'+it.s):''):'website.html'}"><img src="${it?'assets/thumbs/full-'+it.s+'.jpg':im('website')}" alt=""><div><b></b><span>${it?it.t:'Website invite'}, saved on this device</span></div>${AR}</a>`;$('#resume b').textContent='Continue '+(nm(d)||'your invite')}}
@@ -1027,7 +1015,7 @@ const navA=$$('.hnav a');function navP(){let c='';for(const a of navA){const h=a
 function onScroll(){hdr();stmtP();wideP();navP()}
 addEventListener('scroll',onScroll,{passive:true});
 addEventListener('resize',()=>{layout();onScroll()});
-layout();{const u=new URLSearchParams(location.search),k=u.get('show'),f=u.get('for');Z.q=u.get('q')||'';Z.tag=u.get('tag')||'';if(VZ.bands.some(x=>x[0]===u.get('price')))Z.band=u.get('price');Z.col=u.get('colour')||'';if(VZ.sorts.some(x=>x[0]===u.get('sort')))Z.sort=u.get('sort');renderCat(k&&VZ.cat[k]?k:'all',k==='album'?(AF[f]?f:'All'):VZ.fn[f]?f:'All',u.get('type'))}onScroll();if(location.hash==='#work')requestAnimationFrame(()=>$('#work').scrollIntoView());
+layout();{const u=new URLSearchParams(location.search),k=u.get('show'),f=u.get('for');if(k==='invites'&&['q','tag','price','colour','sort'].some(x=>u.get(x))){location.replace(PP({for:f||'',q:u.get('q')||'',tag:u.get('tag')||'',price:u.get('price')||'',colour:(u.get('colour')||'').toLowerCase(),sort:u.get('sort')||''}))}renderCat(k&&VZ.cat[k]?k:'all',k==='album'?(AF[f]?f:'All'):VZ.fn[f]?f:'All',u.get('type'))}onScroll();if(location.hash==='#work')requestAnimationFrame(()=>$('#work').scrollIntoView());
 if(document.fonts)document.fonts.ready.then(layout);
 raf=requestAnimationFrame(frame);
 }

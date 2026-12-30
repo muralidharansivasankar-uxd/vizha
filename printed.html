@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Printed invitations | Vizha</title>
+<meta property="og:image" content="https://vizha-eight.vercel.app/assets/share.jpg">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<meta name="description" content="Printed invitation cards for South Indian functions. Filter by function, tradition, style, card type, language, shape, colour and price.">
+<link rel="stylesheet" href="assets/shop/base.css">
+<link rel="stylesheet" href="assets/shop/printed.css">
+</head>
+<body>
+<a class="skip" href="#grid">Skip to the cards</a>
+<header class="top"><a class="wm" href="index.html" aria-label="Vizha home">VIZHA</a><div class="acts"><a class="hb" href="index.html#work">All designs</a></div></header>
+<main class="pw">
+  <div class="ph"><div><span class="label">Printed invitations</span><h1 id="h"></h1></div><p id="sub"></p></div>
+  <div class="kchips" id="fn" role="group" aria-label="Function"></div>
+  <div class="lay">
+    <aside id="side" aria-label="Filters">
+      <div class="sh"><h2>Filters</h2><button type="button" class="clr" data-clear hidden>Clear all</button><button type="button" class="x" data-close aria-label="Close filters"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 3l12 12M15 3L3 15"/></svg></button></div>
+      <div id="fac"></div>
+      <div class="sf"><button type="button" class="btn wide" data-close id="go"></button></div>
+    </aside>
+    <section class="res" aria-label="Cards">
+      <div class="bar">
+        <label class="fsr"><span class="vh">Search the cards</span><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="8" cy="8" r="5.500"/><path d="M12.200 12.200L16 16"/></svg><input id="q" type="search" placeholder="Search: Tamil, peacock, nikah" autocomplete="off"></label>
+        <button type="button" class="fb" id="fb" aria-expanded="false" aria-controls="side"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 5h8M14 5h2M2 13h2M8 13h8"/><circle cx="12" cy="5" r="2"/><circle cx="6" cy="13" r="2"/></svg><span id="fbt">Filters</span></button>
+        <label class="fse"><span class="vh">Sort by</span><select id="sort"></select></label>
+      </div>
+      <div class="on"><span id="n" role="status"></span><div id="app"></div></div>
+      <div class="grid" id="grid" tabindex="-1"></div>
+      <p class="sample" id="sample">Sample prices for this preview.</p>
+    </section>
+  </div>
+</main>
+<div class="scr" data-close></div>
+<script src="assets/shop/catalog.js"></script>
+<script src="assets/shop/printed.js"></script>
+</body>
+</html>
