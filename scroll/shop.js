@@ -23,7 +23,7 @@ async function orderLink() {
 
 V.ready.then(async loaded => {
   if (loaded || V.guest) return;
-  if (framed) { openB.style.display = 'none'; openB.hidden = true; return; }
+  if (framed) { openB.style.display = 'none'; openB.hidden = true; root.style.scrollbarWidth = 'none'; return; }
   document.body.insertAdjacentHTML('beforeend', `<a id="vz-back" href="${page}"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.500 4l-6 6 6 6"/></svg>Vizha</a>`);
   const back = document.getElementById('vz-back'), see = () => back.classList.toggle('off', scrollY > innerHeight * .4); addEventListener('scroll', see, {passive: true}); see(); // only on the opening screen, so it never covers the words
   const m = /^#d=(.+)/.exec(location.hash); if (m) try { const d = await VZ.unpack(m[1]); setTimeout(() => { V.data = V.clean(d); V.render(); }, 400); history.replaceState(null, '', location.pathname); } catch {}
