@@ -51,7 +51,7 @@ const make = {
   wear(o) { const l = items(o, 'name', 'text'); return l.length ? [{at: [305, 309], fx: 'fan', hold: .8, h: `${h2(o.heading)}${p(o.text)}<ul class="sw">${l.map(x => `<li><span>${['c1', 'c2', 'c3'].map(k => x[k]).filter(c => /^#[0-9a-f]{6}$/i.test(c || '')).map(c => `<i style="--k2:${c}"></i>`).join('')}</span><div><b>${esc(x.name)}</b>${esc(x.text)}</div></li>`).join('')}</ul>`}] : []; },
   gallery(o) { const l = items(o, 'photo', 'text'); return l.length ? [{at: [328, 340], fx: 'strip', hold: .5 + l.length * .42, h: `${h2(o.heading)}<div class="strip">${l.map(x => `<figure>${frame(x.photo, x.text)}${has(x.text) ? `<figcaption>${esc(x.text)}</figcaption>` : ''}</figure>`).join('')}</div>`}] : []; },
   live(o) { return [{at: [341, 342], fx: 'rise', h: h2(o.heading) + p(o.text, 'big') + btns(a(web(o.link), 'Watch the live video'))}]; },
-  info(o) { const l = items(o, 'title', 'text'), s = rest(l.length, [[343, 344.5], [346, 347.5], [349, 350.5]]); return l.map((x, i) => ({at: s[i], fx: 'rise', h: `${p(o.heading, 'top')}${h2(x.title, 'sm')}${p(x.text, 'big')}`})); },
+  info(o) { const l = items(o, 'title', 'text'), s = rest(l.length, [[342.5, 344.8], [345.6, 347.8], [348.6, 350.8]]); return l.map((x, i) => ({at: s[i], fx: 'rise', h: `${p(o.heading, 'top')}${h2(x.title, 'sm')}${p(x.text, 'big')}`})); },
   gifts(o) { return has(o.text) ? [{at: [351, 352], fx: 'rise', h: h2(o.heading) + p(o.text, 'big')}] : []; },
   contact(o) { const l = items(o, 'name', 'phone'); return l.length ? [{at: [353, 355.5], fx: 'rise', hold: .7, h: `${h2(o.heading)}<div class="ppl">${l.map(x => `<div><b>${esc(x.name)}</b>${has(x.role) ? `<span>${esc(x.role)}</span>` : ''}${has(x.phone) ? `<a class="b" href="tel:${esc(x.phone.replace(/[^\d+]/g, ''))}">${esc(x.phone)}</a>` : ''}</div>`).join('')}</div>`}] : []; },
   bye(o, d) { return [{at: [372, 379], fx: 'rise', hold: .9, h: `${p(o.heading, 'big')}<h2><span>${esc(d.couple.one)}${has(d.couple.one) && has(d.couple.two) ? ' &amp;' : ''}</span><span>${esc(d.couple.two)}</span></h2>${p(o.text, 'big')}${p(o.tag)}`}]; }
@@ -72,9 +72,9 @@ function tickCount() { const c = $('count'), t = day(V.data.couple.date); if (!c
 setInterval(tickCount, 1000);
 /* where each stop rests, for step.js. In the photo strip every photo gets a stop, with the photo in the middle */
 V.stops = () => V.beats.flatMap((b, i) => {
-  if (b.y0 === undefined) return []; if (!i) return [{id: b.id, y: 0}]; if (b.id !== 'gallery') return [{id: b.id, y: b.y0 + (b.y1 - b.y0) * .3}];
-  const W = $('stage').clientWidth, H = $('stage').clientHeight, s = b.el.querySelector('.strip'), nx = V.beats[i + 1], from = b.y0 - b.go * .3, len = b.y1 - b.y0 + b.go * .3 + (nx ? Math.min(nx.go * .45, H * .4) : 1) * .4, z = s.scrollWidth - W * .36, l = [];
-  for (const f of s.children) { const y = Math.max(b.y0, Math.min(b.y1, from + len * (W * .62 + f.offsetLeft + f.offsetWidth / 2 - W / 2) / z)); if (!l.length || y - l[l.length - 1].y > H * .08) l.push({id: b.id, y}); } return l; });
+  if (b.y0 === undefined) return []; if (!i) return [{id: b.id, y: 0}]; if (b.id !== 'gallery') return [{id: b.id, y: b.y0 + (b.y1 - b.y0) * .35}];
+  const W = $('stage').clientWidth, H = $('stage').clientHeight, s = b.sp, nx = V.beats[i + 1], from = b.y0 - b.go * .3, len = b.y1 - b.y0 + b.go * .3 + (nx ? Math.min(nx.go * .45, H * .4) : 1) * .4, z = b.sw - W * .36, l = [];
+  for (const f of s.children) { const y = Math.max(b.y0, Math.min(b.y1, from + len * (W * (V.wide ? .42 : .62) + f.offsetLeft + f.offsetWidth / 2 - W / 2) / z)); if (!l.length || y - l[l.length - 1].y > H * .08) l.push({id: b.id, y}); } return l; });
 V.go = id => { const b = V.beats.find(b => b.id === id); if (b && b.y0 !== undefined) scrollTo({top: b.i || b.id !== 'couple' ? (b.y0 + (b.y1 - b.y0) * .3) : 0, behavior: 'auto'}); };
 $('sound').onclick = () => { const src = V.data.couple.music; if (!V.tune) { V.tune = new Audio(src); V.tune.loop = true; V.tune.dataset.s = src.length; } if (V.tune.paused) V.tune.play().then(() => $('sound').textContent = 'Music off', () => {}); else { V.tune.pause(); $('sound').textContent = 'Music on'; } };
 

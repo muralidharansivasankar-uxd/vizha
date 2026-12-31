@@ -20,7 +20,7 @@ function load(k) {
 function want(i) {
   const s = S[set]; if (i < 0 || i >= N || s.m.has(i) || !s.b[i]) return; s.m.set(i, null);
   Promise.all([createImageBitmap(s.b[i]), createImageBitmap(s.d[i])]).then(x => s.m.set(i, x), () => s.m.delete(i));
-  if (s.m.size > 16) for (const [j, x] of s.m) if (x && Math.abs(j - cur) > 11) { x.forEach(q => q.close()); s.m.delete(j); }
+  if (s.m.size > 20) for (const [j, x] of s.m) if (x && Math.abs(j - cur) > 13) { x.forEach(q => q.close()); s.m.delete(j); }
 }
 const got = i => S[set].m.get(i);
 function nearest(i) { const s = S[set]; if (got(i)) return i; let b = -1; const c = shot(i); for (const [j, x] of s.m) if (x && (b < 0 || Math.abs(j - i) + (shot(j) !== c) * 99 < Math.abs(b - i) + (shot(b) !== c) * 99)) b = j; return b; }
@@ -84,13 +84,13 @@ const lerp = (a, b, t) => Array.isArray(a) ? a.map((q, i) => q + (b[i] - q) * t)
 const hex = s => s.match(/\w\w/g).map(q => Math.pow(parseInt(q, 16) / 255, 1.25)), PET = [[27, 34, 48, 58, 26, 'ff8fbc ffd9e6 f0447f ffb0d0 fff0f0', 0, 'fff2d8', '9fb4d8'], [66, 70, 144, 149, 40, 'ff8fbc e8306f ffd257 fff3e6 ff9a2a', 0, 'ffcf94', '8a5a52'], [153, 158, 164, 169, 110, 'ffc21f ff9a2a ffe07a ffb300 ff7f1f', 0, 'fff2d0', 'a8b4c4'], [168, 172, 177, 181, 80, '4fae5b 8ccf4e 2f8a4a c2d64a 6bbf59', 1, 'ffdf9a', 'b08a5a'], [183, 186, 191, 195, 90, 'ff5c9f ffe07a ffffff b596ec 35c6c0', 0, 'fff8e4', 'a4c4bc'], [195, 199, 205, 208, 30, 'ff9ad0 e9c4ff ffd27a ff6fae ffffff', 0, 'ffb070', '4a3a80'], [206, 211, 217, 224, 115, 'e8306f ffd257 fff3e6 ff9cc4 ff9a2a', 0, 'ffe0b0', 'b88a9a'], [224, 229, 254, 261, 34, 'ffb0d0 fff0f0 ffd9e6 ff8fbc ffffff', 0, 'fff2d8', 'a8b8d0'], [263, 266, 314, 319, 30, 'fff3e6 ffd257 ffe9c8 ff9a2a fff3e6', 0, 'ffb868', '5a3440'], [358, 367, 382, 392, 60, 'ff8fbc e8306f ffd257 fff3e6 ff9cc4', 0, 'ffb27a', '4a3a78']].map(q => ({w: q.slice(0, 4), n: q[4], c: new Float32Array(q[5].split(' ').flatMap(hex)), leaf: q[6], lc: hex(q[7]), am: hex(q[8])}));
 function texture(i) {
   const k = set + i, had = tex.get(k); if (had) { had.n = performance.now(); return had; }
-  let e; if (tex.size >= 6) { let ok; for (const [q, x] of tex) if (!ok || x.n < tex.get(ok).n) ok = q; e = tex.get(ok); tex.delete(ok); } else e = {t: gl.createTexture(), d: gl.createTexture()};
-  e.w = got(i)[0].width; e.h = got(i)[0].height; got(i).forEach((im, j) => { gl.activeTexture(gl.TEXTURE5); gl.bindTexture(gl.TEXTURE_2D, j ? e.d : e.t); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, im); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.MIRRORED_REPEAT); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.MIRRORED_REPEAT); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, j ? gl.LINEAR_MIPMAP_LINEAR : gl.LINEAR); if (j) gl.generateMipmap(gl.TEXTURE_2D); });
+  let e; if (tex.size >= 8) { let ok; for (const [q, x] of tex) if (!ok || x.n < tex.get(ok).n) ok = q; e = tex.get(ok); tex.delete(ok); } else e = {t: gl.createTexture(), d: gl.createTexture()};
+  e.w = got(i)[0].width; e.h = got(i)[0].height; got(i).forEach((im, j) => { gl.activeTexture(gl.TEXTURE5); gl.bindTexture(gl.TEXTURE_2D, j ? e.d : e.t); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, im); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.MIRRORED_REPEAT); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.MIRRORED_REPEAT); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, j ? gl.LINEAR_MIPMAP_LINEAR : gl.LINEAR); if (j) gl.generateMipmap(gl.TEXTURE_2D); });
   e.n = performance.now(); tex.set(k, e); return e;
 }
 let px = 0, py = 0, sx = 0, sw = 0; addEventListener('pointermove', e => { if (e.pointerType === 'mouse') { px = e.clientX / innerWidth - .5; py = e.clientY / innerHeight - .5; } }, {passive: true});
 function draw(t, dt) {
-  const base = Math.floor(cur), K = KEEP[set]; let at = 0; K.forEach((x, q) => { if (Math.abs(x - cur) + (shot(x) !== shot(cur)) * 99 < Math.abs(K[at] - cur) + (shot(K[at]) !== shot(cur)) * 99) at = q; }); for (const j of [0, 1, -1, 2, 3, -2, 4, 5, 6]) if (K[at + j] !== undefined) want(K[at + j]);
+  const base = Math.floor(cur), K = KEEP[set]; let at = 0; K.forEach((x, q) => { if (Math.abs(x - cur) + (shot(x) !== shot(cur)) * 99 < Math.abs(K[at] - cur) + (shot(K[at]) !== shot(cur)) * 99) at = q; }); for (const j of vel < 0 ? [0, -1, 1, -2, -3, 2, -4, -5, -6] : [0, 1, -1, 2, 3, -2, 4, 5, 6]) if (K[at + j] !== undefined) want(K[at + j]);
   const s = S[set]; if (!s.b[K[at]]) { let o = -1; s.b.forEach((x, q) => { if (x && (o < 0 || Math.abs(q - cur) + (shot(q) !== shot(cur)) * 99 < Math.abs(o - cur) + (shot(o) !== shot(cur)) * 99)) o = q; }); if (o >= 0) want(o); }
   let i = nearest(K[at]); if (i < 0) return; $('poster').hidden = true; const fr = cur - base;
   const iw = set === 'p' ? 792 : 1280, ih = set === 'p' ? 1408 : 720, z = Math.max(W / iw, H / ih); let fl = 0; for (const c of CUT) fl = Math.max(fl, 1 - Math.abs(cur - c - .5) / 5.5); fl = Math.pow(cl(fl), 1.5) * 1.05;
@@ -101,6 +101,8 @@ function draw(t, dt) {
   gl.uniform1f(u.t, t % 1000); gl.uniform1f(u.live, k); gl.uniform1f(u.full, light ? 0 : 1); gl.uniform1f(u.flash, fl); gl.uniform1f(u.con, con); gl.uniform1f(u.sat, sat); gl.uniform1f(u.vig, vig * .7); gl.uniform3fv(u.lo, lo); gl.uniform3fv(u.hi, hi); tri();
   fall = (fall - vel / H * dt * .16) % 1000; if (k) for (const e of PET) { const a = cl((cur - e.w[0]) / (e.w[1] - e.w[0])) * (1 - cl((cur - e.w[2]) / (e.w[3] - e.w[2]))); if (a < .02) continue; u = pass(prog.petal, null, ['DA', A.d]); gl.enable(gl.BLEND); gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA); const b = V.box;
     gl.uniform1f(u.t, t % 5000); gl.uniform1f(u.fall, fall); gl.uniform1f(u.wind, Math.sin(t * .3) * .03 + sx * .05); gl.uniform1f(u.amt, a); gl.uniform1f(u.leaf, e.leaf); gl.uniform1f(u.asp, W / H); gl.uniform3fv(u.col, e.c); gl.uniform4f(u.box, b ? b.l : 0, b ? b.t : 0, b ? b.r : 0, b ? b.b : 0); gl.uniform1f(u.boxo, b ? b.o : 0); gl.uniform2f(u.res, W, H); gl.uniform2f(u.fit, fx, fy); gl.uniform2f(u.L, Ls[0], Ls[1]); gl.uniform3fv(u.lc, e.lc.map(q => q * 1.25)); gl.uniform3fv(u.amb, e.am.map(q => q * 1.15 + .12)); gl.uniform1f(u.rough, .42); gl.drawArraysInstanced(gl.TRIANGLES, 0, prog.n, Math.round(e.n * (W > H ? 1.3 : 1) * (light ? .5 : 1))); gl.disable(gl.BLEND); }
+  /* hand the next frames to the graphics chip before they are needed, one at a time */
+  const way = vel < 0 ? -1 : 1; for (const j of [way, -way, 2 * way]) { const f = K[at + j]; if (f !== undefined && got(f) && !tex.has(set + f)) { texture(f); break; } }
 }
 /* slower phones get simpler depth and fewer petals. The picture itself is never made softer */
 let light = false, n60 = 0, sum = 0; const pace = d => { if (d > .4 || document.hidden || light) return; sum += d; if (++n60 < 90) return; if (sum / n60 > .034) light = true; n60 = sum = 0; };
@@ -112,13 +114,19 @@ V.layout = () => {
   const st = $('stage'); W = st.clientWidth; H = st.clientHeight; const w2 = W > H; if (w2 !== V.wide) return V.render();
   set = w2 ? 'l' : 'p'; document.body.classList.toggle('wide', w2); 
   fit(); const frac = road.dataset.h ? scrollY / +road.dataset.h : 0; let y = 0; M = [];
-  V.beats.forEach((b, i) => { const pr = V.beats[i - 1]; if (pr) { const same = pr.id === b.id, df = Math.abs(b.at[0] - pr.at[1]); b.go = H * cl(.3 + df * .055, .55, 2.6); } else b.go = 0; b.ya = y; y += b.go; b.y0 = y; M.push([y, b.at[0]]); y += b.hold * H; b.y1 = y; M.push([y, b.at[1]]); });
+  V.beats.forEach((b, i) => { const pr = V.beats[i - 1]; if (pr) { const same = pr.id === b.id, df = Math.abs(b.at[0] - pr.at[1]); b.go = H * cl(.28 + df * .052, .5, 2.4); } else b.go = 0; b.ya = y; y += b.go; b.y0 = y; M.push([y, b.at[0]]); y += b.hold * H; b.y1 = y; M.push([y, b.at[1]]); });
   road.style.height = y + H + 'px'; road.dataset.h = y; if (frac && Math.abs(scrollY / y - frac) > .001) scrollTo(0, frac * y);
   for (const b of V.beats) { const e = b.el; e.style.fontSize = ''; e.classList.remove('long'); const heads = [...e.querySelectorAll('h1,h2')]; for (const q of heads) q.style.fontSize = ''; for (const x of e.children) x.style.transform = ''; b.kids = [...e.children].filter(x => !x.classList.contains('strip')); let k = 1, n = 0; e.style.setProperty('--k', 1); const over = () => [...e.children].some(q => q.offsetTop < -2 || q.offsetTop + q.offsetHeight > e.clientHeight + 2); while (over() && n++ < 24) e.style.setProperty('--k', (k *= .97).toFixed(3)); b.sp = e.querySelector('.strip');
     for (const q of heads) for (let g = 0; g < 2 && q.scrollWidth > q.clientWidth + 1; g++) { if (!g && b.k === 'names' && q.clientWidth / q.scrollWidth < .75) e.classList.add('long'); if (q.scrollWidth > q.clientWidth + 1) q.style.fontSize = parseFloat(getComputedStyle(q).fontSize) * q.clientWidth / q.scrollWidth * .98 + 'px'; } }
-  load(set); paint(true);
+  for (const b of V.beats) { const e = b.el, k = b.kids, l = e.offsetLeft, tp = e.offsetTop, w = k.length ? Math.min(e.offsetWidth, Math.max(...k.map(q => q.offsetWidth))) : 0; b.area = k.length ? {l: l + (e.offsetWidth - w) / 2, r: l + (e.offsetWidth + w) / 2, t: tp + k[0].offsetTop, b: tp + k[k.length - 1].offsetTop + k[k.length - 1].offsetHeight} : null; b.sw = b.sp ? b.sp.scrollWidth : 0; }
+  pacing(); load(set); paint(true);
 };
-const frameAt = y => { if (!M.length || y <= M[0][0]) return M.length ? M[0][1] : 0; for (let i = 1; i < M.length; i++) if (y <= M[i][0]) { const [y0, f0] = M[i - 1], [y1, f1] = M[i]; return f0 + (f1 - f0) * (y - y0) / (y1 - y0 || 1); } return M[M.length - 1][1]; };
+/* scroll to film frame: one smooth curve through all the stops, so the camera never stops dead or jumps to a new speed */
+let T1 = [];
+function pacing() {
+  const n = M.length, d = []; for (let i = 0; i < n - 1; i++) d.push((M[i + 1][1] - M[i][1]) / (M[i + 1][0] - M[i][0] || 1)); T1 = M.map((_, i) => !i ? d[0] : i === n - 1 ? d[n - 2] : d[i - 1] * d[i] <= 0 ? 0 : 2 * d[i - 1] * d[i] / (d[i - 1] + d[i]));
+}
+const frameAt = y => { if (!M.length || y <= M[0][0]) return M.length ? M[0][1] : 0; for (let i = 1; i < M.length; i++) if (y <= M[i][0]) { const [y0, f0] = M[i - 1], [y1, f1] = M[i], h = y1 - y0 || 1, t = (y - y0) / h, a = t * t, b = a * t; return (2 * b - 3 * a + 1) * f0 + (b - 2 * a + t) * h * T1[i - 1] + (3 * a - 2 * b) * f1 + (b - a) * h * T1[i]; } return M[M.length - 1][1]; };
 /* how the lines of a beat arrive and leave: u runs 0 to 1 on the way in, v on the way out */
 const FX = {
   rise: (u, v, i) => `translate3d(0,${(1 - u) * (46 + i * 22) - v * (50 + i * 8)}px,0)`,
@@ -137,20 +145,20 @@ function paint(force) {
     if (on !== b.on || force) { b.on = on; e.style.visibility = on ? 'visible' : 'hidden'; } if (!on) return; if (u0 > .5 && v0 < .5) nowId = b.id;
     const n = b.kids.length; e.style.setProperty('--o', (u0 * (1 - v0)).toFixed(3));
     b.kids.forEach((c, j) => { const u = ss(j / (n + 2), (j + 3) / (n + 2), u0), v = ss((n - 1 - j) / (n + 3) * .6, 1, v0); c.style.opacity = (u * (1 - v)).toFixed(3); c.style.transform = calm ? 'none' : FX[b.fx](u, v, j); });
-    if (b.kids.length) { const o = u0 * (1 - v0), k = b.kids, l = e.offsetLeft, tp = e.offsetTop, w = Math.min(e.offsetWidth, Math.max(...k.map(q => q.offsetWidth))); if (!V.box || o > V.box.o) V.box = {l: l + (e.offsetWidth - w) / 2, r: l + (e.offsetWidth + w) / 2, t: tp + k[0].offsetTop, b: tp + k[k.length - 1].offsetTop + k[k.length - 1].offsetHeight, o}; }
-    if (b.sp) { const t = cl((sy - (b.y0 - gi * .3)) / (b.y1 - b.y0 + gi * .3 + go * .4)), a = W * .62, z = b.sp.scrollWidth - W * .36; b.sp.style.transform = `translate3d(${a - t * z}px,0,0)`; b.sp.style.opacity = (u0 * (1 - v0)).toFixed(3); [...b.sp.children].forEach((c, j) => { c.style.rotate = calm ? '0deg' : Math.sin(sy / H * 2.2 + j * 1.7) * 1.8 + 'deg'; }); }
+    if (b.kids.length) { const o = u0 * (1 - v0); if (b.area && (!V.box || o > V.box.o)) V.box = {...b.area, o}; }
+    if (b.sp) { const t = cl((sy - (b.y0 - gi * .3)) / (b.y1 - b.y0 + gi * .3 + go * .4)), a = W * (V.wide ? .42 : .62), z = b.sw - W * .36; b.sp.style.transform = `translate3d(${a - t * z}px,0,0)`; b.sp.style.opacity = (u0 * (1 - v0)).toFixed(3); [...b.sp.children].forEach((c, j) => { c.style.rotate = calm ? '0deg' : Math.sin(sy / H * 2.2 + j * 1.7) * 1.8 + 'deg'; }); }
   });
 }
 V.frameAt = frameAt;
 let last = 0, py0 = 0;
 /* when the scroll rests, the camera glides onto the nearest rendered frame, so what people stop to look at is never a bent picture */
-let rest = 0;
+let rest = 0, idle = 0, was = -1;
 function settle(dt) {
-  let o = 0; if (Math.abs(vel) < H * .06) { let b = 1e9; for (const x of KEEP[set]) if (shot(x) === shot(to) && Math.abs(x - to) < Math.abs(b - to)) b = x; if (Math.abs(b - to) < 3) o = b - to; }
-  rest += (o - rest) * (1 - Math.exp(-dt * 3.5)); if (Math.abs(o - rest) < .004) rest = o;
+  idle = Math.abs(to - was) < .002 ? idle + dt : 0; was = to; let o = rest; if (!idle) o = 0; else if (idle > .3) { o = 0; let b = 1e9; for (const x of KEEP[set]) if (shot(x) === shot(to) && Math.abs(x - to) < Math.abs(b - to)) b = x; if (Math.abs(b - to) < 3) o = b - to; }
+  rest += (o - rest) * (1 - Math.exp(-dt * (idle ? 3 : 1.6))); if (Math.abs(o - rest) < .004) rest = o;
 }
 function tick(ms) {
-  pace((ms - last) / 1000); const dt = Math.min(.05, (ms - last) / 1000) || .016; last = ms; const y = cl(-road.getBoundingClientRect().top, 0, 1e7); sy = calm || Math.abs(y - sy) > H * 4 ? y : sy + (y - sy) * (1 - Math.exp(-dt * 8)); if (Math.abs(y - sy) < .3) sy = y;
+  pace((ms - last) / 1000); const dt = Math.min(.05, (ms - last) / 1000) || .016; last = ms; const y = cl(-road.getBoundingClientRect().top, 0, 1e7); sy = calm || Math.abs(y - sy) > H * 4 ? y : sy + (y - sy) * (1 - Math.exp(-dt * 9.5)); if (Math.abs(y - sy) < .3) sy = y;
   vel += ((sy - py0) / dt - vel) * Math.min(1, dt * 9); py0 = sy; to = frameAt(sy); settle(dt); cur = calm ? Math.round(to) : cl(to + rest, 0, N - 1); V.cur = cur; draw(ms / 1000, dt); paint(); if (!calm) V.air(cur, ms / 1000, dt, vel); requestAnimationFrame(tick);
 }
 V.render(); new ResizeObserver(() => { const s = $('stage'); if (s.clientWidth !== W || s.clientHeight !== H) V.layout(); }).observe($('stage'));

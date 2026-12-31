@@ -37,8 +37,10 @@ addEventListener('keydown', e => {
   if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault(); move(e.key === 'ArrowRight' ? 1 : -1); } else if (/^(Arrow(Up|Down)|Page|Home|End| $)/.test(e.key)) stop();
 });
 
+let kept = null, asked = 0; addEventListener('resize', () => { kept = null; }); /* measured twice a second, not on every frame */
 function look() {
-  const s = V.stops(); if (!s.length) return requestAnimationFrame(look);
+  const nowT = performance.now(); if (!kept || !kept.length || nowT - asked > 500) { kept = V.stops(); asked = nowT; }
+  const s = kept; if (!s.length) return requestAnimationFrame(look);
   const u = [...new Set(s.map(x => x.id))]; if (u.join() !== ids.join()) { ids = u; at = -1; list.innerHTML = ids.map(i => `<button type="button" data-go="${i}">${NAME[i]}</button>`).join(''); rail.innerHTML = ids.map(i => `<button type="button" data-go="${i}" aria-label="${NAME[i]}"><span>${NAME[i]}</span></button>`).join(''); bar.querySelector('.dots').innerHTML = ids.map(() => '<i></i>').join(''); }
   const y = scrollY, k = now(s, y + innerHeight * .38), n = ids.indexOf(s[k].id), start = y < 40, sig = n * 2 + start;
   if (sig !== at) { at = sig; mid.firstChild.textContent = start ? 'Scroll, or tap next' : NAME[ids[n]]; mid.setAttribute('aria-label', `${NAME[ids[n]]}, ${n + 1} of ${ids.length}. All sections`);
