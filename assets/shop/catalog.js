@@ -64,7 +64,7 @@
   V.cat = {
     invites: { n: 'Printed invitations', d: 'Choose a card and how many you need. Send us your details on WhatsApp and we print them.', unit: 'card', cta: 'See prices' },
     digital: { n: 'Digital invitations', d: 'All details on one page, in two versions. Change the names, colours and artwork yourself.', cta: 'Edit this design', custom: ['A mobile invite drawn for your family.', 'Tell us the colours, artwork and wording you have in mind, in Tamil or English. We send a price first, and a first design to check before anything is final.'] },
-    web:     { n: 'Website invites', d: 'Answer a few steps and get one link with your events, maps, countdown and RSVP.', cta: 'Make it yours', custom: ['A website designed around your vizha.', 'Your photographs, your story and your events, laid out for you. Tell us what you want and we send a price before we start.'] },
+    web:     { n: 'Website invites', d: 'A full invitation website on one link, with your events, maps and countdown. Scroll through a design, then make it yours.', cta: 'Make it yours', custom: ['A website designed around your vizha.', 'Your photographs, your story and your events, laid out for you. Tell us what you want and we send a price before we start.'] },
     album:   { n: 'Album design', d: 'Your edited photographs, laid out spread by spread as a story.' },
     extras:  { n: 'Wedding extras', d: 'Welcome boards, thank you cards and gift boxes that match your invitation.', cta: 'See prices', custom: ['Extras made just for your function.', 'Need another size, another item, or a theme of your own? Tell us what you need and how many. We send a price before we start.'] }
   };
@@ -167,7 +167,12 @@
     { k: 'digital', s: 'emerald-gopuram', t: 'Emerald gopuram', fn: ['wedding', 'engagement'], tags: ['Royal', 'Temple', 'Floral'] },
     { k: 'digital', s: 'peacock-and-kolam', t: 'Peacock and kolam', fn: ['wedding', 'engagement', 'kaathani', 'valaikappu', 'manjal'], tags: ['Illustrated', 'Peacock', 'Marigold'] },
 
-    // One example website for now. It works for every function; add more here as they are designed.
+    // Scroll websites. live: 1 means the finished invitation is in scroll/<s>/ and opens from theme.html
+    { k: 'web', live: 1, s: 'temple-tank', t: 'Temple tank at dusk', l: 'A walk from dusk to sky lanterns', fn: ['wedding'], im: ['web-temple-tank.webp'], tags: ['3D scroll', 'Temple', 'Painted', 'Maps', 'Countdown'],
+      d: 'Guests scroll from a lamp-lit temple tank, through the gopuram at sunrise and a pillared hall, to a night sky of lanterns. The light changes for every function.' },
+    { k: 'web', live: 1, s: 'painted-courtyard', t: 'Painted courtyard', l: 'Bright flowers and a painted mandapam', fn: ['wedding'], im: ['web-painted-courtyard.webp'], tags: ['3D scroll', 'Colourful', 'Floral', 'Maps', 'Countdown'],
+      d: 'A ring of roses, jasmine and marigolds opens around the names, then the view rises to a colourful mandapam and steps inside. Every section has its own bright colour.' },
+    // Answer a few steps and get a simple website. It works for every function
     { k: 'web', s: 'kovil-sunrise', t: 'Kovil sunrise', l: 'Works for every function', fn: ['wedding', 'engagement', 'valaikappu', 'housewarming', 'birthday', 'naming', 'kaathani', 'manjal'], im: ['website.webp'], tags: ['Events', 'Maps', 'Countdown', 'RSVP'] },
 
     { k: 'extras', s: 'welcome-board', t: 'Welcome board set', l: 'Entrance board and table signs', fn: ['wedding', 'engagement'], im: ['tba-board.webp'], tba: 1, p: 'board', unit: 'set', d: 'An entrance welcome board with matching table signs.' },
@@ -228,7 +233,7 @@
     return V.priceLine(L[0]);
   };
   V.href = function (i) {
-    return i.k === 'digital' ? 'studio.html?t=' + i.s : i.k === 'web' ? 'website.html?t=' + i.s : 'card.html?c=' + i.s;
+    return i.k === 'digital' ? 'studio.html?t=' + i.s : i.k === 'web' ? (i.live ? 'theme.html?t=' : 'website.html?t=') + i.s : 'card.html?c=' + i.s;
   };
   V.pic = function (i) { return i.k === 'invites' ? 'assets/s/' + i.s + '.webp' : i.im ? 'assets/s/' + i.im[0] : 'assets/thumbs/' + i.k + '-' + i.s + '.jpg'; };
   V.big = function (i, n) { return (i.k === 'invites' ? 'assets/cards/' : 'assets/s/') + i.im[n || 0]; };

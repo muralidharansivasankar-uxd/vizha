@@ -1,0 +1,230 @@
+{
+ "show": {
+  "live": false,
+  "gifts": false
+ },
+ "couple": {
+  "one": "Nila",
+  "two": "Kavin",
+  "top": "With our families’ blessings",
+  "bottom": "are getting married",
+  "intro": "Join us for the wedding on",
+  "date": "2027-03-12",
+  "time": "Muhurtham, 9:00 to 10:30 am",
+  "place": "Thamarai Mahal, Coimbatore",
+  "music": ""
+ },
+ "families": {
+  "bless": "With the blessings of Sri Vinayagar",
+  "message": "With joy in our hearts, we invite you and your family to the wedding of our children. Please come and bless them.",
+  "brideName": "Nila Senthil",
+  "brideParents": "Thiru. Senthil Kumar\nThirumathi. Kavitha Senthil",
+  "brideMore": "Granddaughter of Thiru. Ramasamy and Thirumathi. Saroja, Pollachi",
+  "groomName": "Kavin Prakash",
+  "groomParents": "Thiru. Prakash Raj\nThirumathi. Meena Prakash",
+  "groomMore": "Grandson of Thiru. Velusamy and Thirumathi. Kamala, Erode"
+ },
+ "story": {
+  "heading": "How we got here",
+  "items": [
+   {
+    "title": "We met",
+    "text": "Two seats left on the evening bus to Coimbatore, and we took both.",
+    "photo": ""
+   },
+   {
+    "title": "We said yes",
+    "text": "One long walk at Marudhamalai, one nervous question, one quick answer.",
+    "photo": ""
+   },
+   {
+    "title": "Our families met",
+    "text": "Filter coffee, twelve cousins and a date fixed before lunch.",
+    "photo": ""
+   }
+  ]
+ },
+ "events": {
+  "heading": "Come for every function",
+  "items": [
+   {
+    "name": "Nalangu",
+    "date": "2027-03-10",
+    "time": "10:00 am onwards",
+    "place": "Bride’s home, Race Course",
+    "map": "",
+    "note": "Turmeric will fly. Wear something you can wash.",
+    "art": "haldi"
+   },
+   {
+    "name": "Mehendi",
+    "date": "2027-03-10",
+    "time": "4:00 pm onwards",
+    "place": "Bride’s home, Race Course",
+    "map": "",
+    "note": "Henna, chaat and old songs.",
+    "art": "mehendi"
+   },
+   {
+    "name": "Sangeet",
+    "date": "2027-03-11",
+    "time": "11:00 am onwards",
+    "place": "Thamarai Mahal, lawn",
+    "map": "",
+    "note": "Both families dance. Yours can too.",
+    "art": "music"
+   },
+   {
+    "name": "Reception",
+    "date": "2027-03-11",
+    "time": "6:30 pm onwards",
+    "place": "Thamarai Mahal, main hall",
+    "map": "",
+    "note": "Dinner from 7:30 pm.",
+    "art": "reception"
+   },
+   {
+    "name": "Muhurtham",
+    "date": "2027-03-12",
+    "time": "9:00 to 10:30 am",
+    "place": "Thamarai Mahal, main hall",
+    "map": "",
+    "note": "Breakfast from 7:00 am, wedding lunch after.",
+    "art": "wedding"
+   }
+  ]
+ },
+ "countdown": {
+  "heading": "Days to go"
+ },
+ "venue": {
+  "heading": "Find your way",
+  "name": "Thamarai Mahal",
+  "address": "12 Lotus Garden Road,\nCoimbatore, Tamil Nadu",
+  "map": "",
+  "train": "Coimbatore Junction, 20 minutes by road",
+  "bus": "Gandhipuram bus stand, 15 minutes by road",
+  "air": "Coimbatore International Airport, 35 minutes by road",
+  "parking": "Free parking inside the hall for 150 cars",
+  "stay": "Rooms are kept for guests from outside Coimbatore. Call us and we will book one for you.",
+  "photo": ""
+ },
+ "feast": {
+  "heading": "Eat well, please",
+  "text": "A full vegetarian meal on a banana leaf. Come hungry and stay for payasam.",
+  "items": [
+   {
+    "title": "Reception dinner, 7:30 pm",
+    "text": "Idiyappam, parotta, vegetable kurma, bisi bele bath, curd rice, gulab jamun"
+   },
+   {
+    "title": "Wedding breakfast, 7:00 am",
+    "text": "Ghee pongal, idli, medu vadai, sambar, three chutneys, kesari, filter coffee"
+   },
+   {
+    "title": "Wedding lunch, 11:30 am",
+    "text": "Rice, sambar, rasam, kootu, poriyal, avial, appalam, vadai, payasam"
+   }
+  ]
+ },
+ "wear": {
+  "heading": "Colours to wear",
+  "text": "Only if you like. Come in whatever makes you happy.",
+  "items": [
+   {
+    "name": "Nalangu",
+    "text": "Turmeric yellow and leaf green",
+    "c1": "#FFC21F",
+    "c2": "#FF9A1F",
+    "c3": "#4FAE5B"
+   },
+   {
+    "name": "Reception",
+    "text": "Lilac, violet and silver",
+    "c1": "#B596EC",
+    "c2": "#7A58C8",
+    "c3": "#D9DCE6"
+   },
+   {
+    "name": "Muhurtham",
+    "text": "Kanchipuram reds, rose and gold",
+    "c1": "#C2185B",
+    "c2": "#E8453C",
+    "c3": "#E9A83A"
+   }
+  ]
+ },
+ "gallery": {
+  "heading": "The two of us",
+  "items": [
+   {
+    "photo": "",
+    "text": "Engagement day"
+   },
+   {
+    "photo": "",
+    "text": "First Pongal together"
+   },
+   {
+    "photo": "",
+    "text": "Ooty, in the rain"
+   },
+   {
+    "photo": "",
+    "text": "With both families"
+   }
+  ]
+ },
+ "live": {
+  "heading": "Watch it live",
+  "text": "Far away? Join us online from 8:45 am on the wedding day.",
+  "link": ""
+ },
+ "info": {
+  "heading": "Good to know",
+  "items": [
+   {
+    "title": "Can we bring the children?",
+    "text": "Yes, please do. There is a play corner next to the dining hall."
+   },
+   {
+    "title": "Is there a place to rest?",
+    "text": "Yes. The family room on the ground floor is open for elders and mothers with babies."
+   },
+   {
+    "title": "Is the hall easy for wheelchairs?",
+    "text": "Yes. Use the ramp near the car park. The dining hall is on the ground floor."
+   }
+  ]
+ },
+ "gifts": {
+  "heading": "About gifts",
+  "text": "Your presence is the best gift. No boxed gifts, please."
+ },
+ "rsvp": {
+  "heading": "Will you come?",
+  "text": "Tell us so we can keep a leaf ready for you.",
+  "phone": "+91 00000 00000",
+  "by": "2027-03-01"
+ },
+ "contact": {
+  "heading": "Call us any time",
+  "items": [
+   {
+    "name": "Senthil Kumar",
+    "role": "Father of the bride",
+    "phone": "+91 00000 00000"
+   },
+   {
+    "name": "Prakash Raj",
+    "role": "Father of the groom",
+    "phone": "+91 00000 00000"
+   }
+  ]
+ },
+ "bye": {
+  "heading": "With love,",
+  "text": "We can’t wait to see you.",
+  "tag": "#NilaKavin2027"
+ }
+}

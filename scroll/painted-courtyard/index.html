@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en" data-vizha="painted-courtyard" data-pack="12">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Painted courtyard, website invitation | Vizha</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="top">
+  <div class="road" id="roadA">
+    <div class="stage" id="filmA">
+      <picture class="poster"><source media="(min-aspect-ratio:1/1)" srcset="still/l001.webp"><img src="still/p001.webp" alt="A ring of roses, jasmine and marigolds on a patterned aqua courtyard floor, seen from above"></picture>
+      <canvas class="film" role="img" aria-label="A flower kolam blooms, the view sweeps down to a painted temple mandapam, then walks inside to a flower swing"></canvas>
+      <canvas class="petals" aria-hidden="true"></canvas>
+      <section class="names" id="names"></section>
+      <section class="sky" id="date"></section>
+    </div>
+  </div>
+  <div id="content"></div>
+  <div class="road" id="roadB">
+    <div class="stage night" id="filmB">
+      <canvas class="film" role="img" aria-label="The same mandapam in the evening, with lit lamps, sky lanterns and fireworks"></canvas>
+      <div class="names" aria-hidden="true"></div>
+      <section class="sky" id="bye"></section>
+    </div>
+  </div>
+</main>
+<nav id="step" aria-label="Move through the invitation"></nav>
+<nav id="rail" aria-label="Sections"></nav>
+<button id="sound" type="button" hidden></button>
+<button id="open" type="button" aria-label="Customise" hidden><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 15 .8-3.4L12.2 3.2a1.8 1.8 0 0 1 2.6 2.6L6.4 14.2z"/></svg><span>Customise</span></button>
+<aside id="edit" aria-label="Customise this invitation" hidden></aside>
+<script src="details.js"></script>
+<script src="page.js"></script>
+<script src="film.js"></script>
+<script src="step.js"></script>
+<script src="editor.js"></script>
+<script src="../../assets/shop/catalog.js"></script>
+<script src="../shop.js"></script>
+</body>
+</html>
