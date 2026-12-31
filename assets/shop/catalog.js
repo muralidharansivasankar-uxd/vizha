@@ -69,9 +69,9 @@
   /* customer reviews, up to three. The ones marked sample: 1 are filler to show the layout, and the line under the heading says so.
      When a real review comes in, change q, n, city and fn, and remove sample: 1. The line changes by itself once all are real */
   V.reviews = [
-    { sample: 1, fn: 'Wedding', q: 'Card super-ah vandhuchu. Relatives ellarum enga print panneenga nu kettaanga.', n: 'Customer name', city: 'Coimbatore' },
-    { sample: 1, fn: 'Housewarming', q: 'Tamil wording ellam correct-ah pannitaanga. Amma ku romba happy.', n: 'Customer name', city: 'Coimbatore' },
-    { sample: 1, fn: 'Engagement', q: 'We just sent the names on WhatsApp. Invite ready aana udane family group la share pannitom.', n: 'Customer name', city: 'Madurai' }
+    { sample: 1, fn: 'Wedding', q: 'Card super-ah vandhuchu. Relatives ellarum enga print panneenga nu kettaanga.', n: 'Divya S', city: 'Coimbatore' },
+    { sample: 1, fn: 'Housewarming', q: 'Tamil wording ellam correct-ah pannitaanga. Amma ku romba happy.', n: 'Senthil Kumar', city: 'Coimbatore' },
+    { sample: 1, fn: 'Engagement', q: 'We just sent the names on WhatsApp. Invite ready aana udane family group la share pannitom.', n: 'Nandhini R', city: 'Madurai' }
   ];
 
   /* ---------- 3. functions ---------- */
