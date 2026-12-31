@@ -40,7 +40,10 @@
   async function boot() {
     var h = location.hash.slice(1);
     if (h.indexOf('d=') === 0) { try { doc = fat(await VZ.unpack(h.slice(2))); slug = doc.t; item = VZ.find('digital', slug); history.replaceState(null, '', location.pathname + '?t=' + slug); } catch (e) { toast('That link looks incomplete, so here is the original design'); } }
-    if (!doc) { var dr = VZ.store.get('draft:' + slug); if (dr && dr.v === 2 && VZT.list[dr.t]) { doc = dr; page = dr.pi === 1 ? 1 : 0; } }
+    if (!doc) { var dr = VZ.store.get('draft:' + slug), fn = q.get('fn');
+      // opened for another function than the saved one: keep that version aside, and bring back this function's own version if there is one
+      if (dr && fn && item.fn.indexOf(fn) >= 0 && dr.kind !== fn) { VZ.store.set('draft:' + slug + ':' + dr.kind, dr); dr = VZ.store.get('draft:' + slug + ':' + fn); }
+      if (dr && dr.v === 2 && VZT.list[dr.t]) { doc = dr; page = dr.pi === 1 ? 1 : 0; } }
     OWNER = await VZ.isTeam();
     if (!doc) doc = fresh(slug, q.get('fn') && item.fn.indexOf(q.get('fn')) >= 0 ? q.get('fn') : null, q.get('lang'));
     if (D.sizes[q.get('size')]) doc.size = q.get('size');
@@ -228,7 +231,7 @@
     if (t.id === 'anyc') typed(function () { e.c = t.value; });
   });
   pane.addEventListener('change', function (ev) {
-    if (ev.target.id === 'kind') { var v = ev.target.value; act(function () { switchTo(slug, v); }); paneUI(true); }
+    if (ev.target.id === 'kind') { var v = ev.target.value; act(function () { switchTo(slug, v); }); paneUI(true); var u = new URLSearchParams(location.search); u.set('fn', v); history.replaceState(null, '', location.pathname + '?' + u); }
     if (ev.target.id === 'ph' && ev.target.files[0]) addPhoto(ev.target.files[0]);
   });
   function ensureQR() { doc.pages.forEach(function (P) { if (!P.els.some(function (e) { return e.k === 'qr'; })) P.els.push({ id: nid(), k: 'qr', x: 540, y: 1600, w: 170 }); }); }
