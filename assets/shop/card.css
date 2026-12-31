@@ -58,5 +58,5 @@ details.dt+details.dt{border-top:0;margin-top:-20px}
 /* phones: picture, name, price and quantity first; the tags come after the order box */
 @media (max-width:900px){.pd{padding-top:14px;gap:22px}.big.tall{aspect-ratio:auto;height:min(118vw,50dvh)}.ths{margin-top:10px}.ths button{width:56px;height:56px}.inf{display:flex;flex-direction:column}.inf>*{order:3}.inf>.label{order:0}.inf h1{order:0;margin:8px 0 6px}.inf .fr{order:1;margin:0 0 14px}.inf .buy{order:2}.inf .ds{margin-top:24px}}
 /* website invite: the whole phone, with space all round */
-.of .ofp{position:absolute;left:0;top:0;width:168px;height:100%;display:grid;place-items:center;background:url(../tx/beige.webp) center/cover}.of .ofp img{position:static;width:auto;height:min(78%,190px);filter:drop-shadow(0 8px 12px rgba(51,9,15,.32))}
+.of .ofp{position:absolute;left:0;top:0;width:168px;height:100%;display:grid;place-items:center;background:url(../tx/beige.webp) center/cover}.of .ofp img{position:static;width:76px;height:auto;filter:drop-shadow(0 8px 12px rgba(51,9,15,.32))}
 @media (max-width:480px){.of .ofp{width:112px}.of .ofp img{height:auto;width:66px}}
