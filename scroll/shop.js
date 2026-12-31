@@ -4,7 +4,8 @@
 const root = document.documentElement, slug = root.dataset.vizha, item = VZ.find('web', slug), box = document.getElementById('edit'), openB = document.getElementById('open'), framed = self !== top;
 const page = new URL('../../theme.html?t=' + slug, location.href).href;
 const css = document.createElement('style'); css.textContent = `
-#vz-back{position:fixed;z-index:21;left:14px;top:max(14px,env(safe-area-inset-top,0px));display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px 0 13px;border-radius:99px;background:var(--plum);color:var(--cream);text-decoration:none;font:600 16px/1 "General Sans",system-ui,sans-serif}
+#vz-back{position:fixed;z-index:21;left:14px;top:max(14px,env(safe-area-inset-top,0px));display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px 0 13px;border-radius:99px;background:var(--plum);color:var(--cream);text-decoration:none;font:600 16px/1 "General Sans",system-ui,sans-serif;transition:opacity .25s,visibility .25s}
+#vz-back.off{opacity:0;visibility:hidden}
 #vz-back svg{width:18px;height:18px}
 body:has(#vz-back) #sound{top:calc(max(14px,env(safe-area-inset-top,0px)) + 54px)}
 #edit .vz-o{display:grid;gap:8px;background:#fff3d6;border-radius:18px;padding:16px;margin-bottom:18px;font-size:15px;line-height:1.45}
@@ -24,6 +25,7 @@ V.ready.then(async loaded => {
   if (loaded || V.guest) return;
   if (framed) { openB.style.display = 'none'; openB.hidden = true; return; }
   document.body.insertAdjacentHTML('beforeend', `<a id="vz-back" href="${page}"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.500 4l-6 6 6 6"/></svg>Vizha</a>`);
+  const back = document.getElementById('vz-back'), see = () => back.classList.toggle('off', scrollY > innerHeight * .4); addEventListener('scroll', see, {passive: true}); see(); // only on the opening screen, so it never covers the words
   const m = /^#d=(.+)/.exec(location.hash); if (m) try { const d = await VZ.unpack(m[1]); setTimeout(() => { V.data = V.clean(d); V.render(); }, 400); history.replaceState(null, '', location.pathname); } catch {}
   const r = V.render; V.render = () => { r(); document.body.classList.toggle('vz-mk', own()); }; setTimeout(() => document.body.classList.toggle('vz-mk', own()), 900);
   new MutationObserver(() => { const t = box.querySelector('.tools'); if (!t || box.querySelector('.vz-o')) return;
