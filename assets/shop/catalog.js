@@ -193,7 +193,12 @@
     { k: 'digital', s: 'emerald-gopuram', t: 'Emerald gopuram', fn: ['wedding', 'engagement'], tags: ['Royal', 'Temple', 'Floral'] },
     { k: 'digital', s: 'peacock-and-kolam', t: 'Peacock and kolam', fn: ['wedding', 'engagement', 'kaathani', 'valaikappu', 'manjal'], tags: ['Illustrated', 'Peacock', 'Marigold'] },
 
-    // One example website for now. It works for every function; add more here as they are designed.
+    // Scroll websites. live: 1 means the finished invitation is in scroll/<s>/ and opens from theme.html
+    { k: 'web', live: 1, s: 'temple-tank', t: 'Temple tank at dusk', l: 'A walk from dusk to sky lanterns', fn: ['wedding'], im: ['web-temple-tank.webp'], tags: ['3D scroll', 'Temple', 'Painted', 'Maps', 'Countdown'],
+      d: 'Guests scroll from a lamp-lit temple tank, through the gopuram at sunrise and a pillared hall, to a night sky of lanterns. The light changes for every function.' },
+    { k: 'web', live: 1, s: 'painted-courtyard', t: 'Painted courtyard', l: 'Bright flowers and a painted mandapam', fn: ['wedding'], im: ['web-painted-courtyard.webp'], tags: ['3D scroll', 'Colourful', 'Floral', 'Maps', 'Countdown'],
+      d: 'A ring of roses, jasmine and marigolds opens around the names, then the view rises to a colourful mandapam and steps inside. Every section has its own bright colour.' },
+    // Answer a few steps and get a simple website. It works for every function
     { k: 'web', s: 'kovil-sunrise', t: 'Kovil sunrise', l: 'Works for every function', fn: ['wedding', 'engagement', 'valaikappu', 'housewarming', 'birthday', 'naming', 'kaathani', 'manjal'], im: ['website.webp'], tags: ['Events', 'Maps', 'Countdown', 'RSVP'] },
 
     { k: 'extras', s: 'welcome-board', t: 'Welcome board set', l: 'Entrance board and table signs', fn: ['wedding', 'engagement'], im: ['tba-board.webp'], tba: 1, p: 'board', unit: 'set', d: 'An entrance welcome board with matching table signs.' },
@@ -264,7 +269,7 @@
     return V.priceLine(L[0]);
   };
   V.href = function (i) {
-    return i.k === 'digital' ? 'studio.html?t=' + i.s : i.k === 'web' ? 'website.html?t=' + i.s : 'card.html?c=' + i.s;
+    return i.k === 'digital' ? 'studio.html?t=' + i.s : i.k === 'web' ? (i.live ? 'theme.html?t=' : 'website.html?t=') + i.s : 'card.html?c=' + i.s;
   };
   /* mobile invite pictures: one for each function the design suits, made with that function's own words */
   var infn = function (i, fn) { return i.fn.indexOf(fn) >= 0 ? fn : i.fn[0]; };

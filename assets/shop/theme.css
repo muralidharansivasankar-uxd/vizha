@@ -1,0 +1,10 @@
+/* Page for one scroll website: details on one side, the real invitation running on the other */
+.th{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr)}
+.th .acts2{display:flex;flex-wrap:wrap;gap:12px;margin:0 0 14px}
+.th .ls{margin:26px 0 0;border-top:1px solid var(--line)}.th .ls li{padding:13px 0;border-bottom:1px solid var(--line)}.th .ls li span:first-child{color:var(--ink-2)}.th .ls li span+span{white-space:normal;text-align:right;font-weight:500}
+.th .ol{margin-top:26px}
+.cov{display:none;position:relative;border-radius:8px;overflow:hidden}.cov img{width:100%;aspect-ratio:4/5;object-fit:cover}
+.th .ph .hint{margin-top:14px;text-align:center}
+.oth .og{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media (max-width:960px){.th{grid-template-columns:minmax(0,1fr)}.cov{display:block;order:-1}.th .acts2 .btn{flex:1 1 100%}}
+@media (max-width:600px){.oth .og{grid-template-columns:1fr 1fr}}

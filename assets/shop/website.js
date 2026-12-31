@@ -1,6 +1,6 @@
 /* Website invite, step by step. Live preview on the right, one link at the end. */
 (function () {
-  var $ = function (s) { return document.querySelector(s); }, q = new URLSearchParams(location.search), item = VZ.find('web', q.get('t')) || VZ.items.filter(function (i) { return i.k === 'web'; })[0];
+  var $ = function (s) { return document.querySelector(s); }, q = new URLSearchParams(location.search), item = VZ.find('web', q.get('t')) || VZ.items.filter(function (i) { return i.k === 'web' && !i.live; })[0];
   var WITH = VZ.withCard(q.get('with')), PR = WITH ? VZ.offer.web : VZ.price.web;
   var OWNER = false; // true only in the Vizha team's own browser (team.html)
   var STEPS = ['Names', 'Family', 'Events', 'Look', 'Order'], step = 0, W, opened = false, ready = false;
