@@ -142,8 +142,6 @@ html.ld-hold header .wm{animation:none;opacity:0}
 @keyframes word{to{opacity:1;transform:none;filter:none}}
 .hsub{position:absolute;z-index:6;left:0;right:0;top:calc(46% + 42px);padding:0 24px;text-align:center;font-size:16px;line-height:1.45;opacity:0;animation:fadeIn .9s 1.2s var(--ease) forwards}.hsub p{opacity:.88;text-wrap:balance}.hsub div{display:flex;justify-content:center;gap:10px;margin-top:16px}html.ld .hsub{animation-play-state:paused}
 @media (max-width:700px){.hsub{top:calc(46% + 56px);font-size:15px}}@media (max-width:360px){.hsub{top:calc(46% + 80px)}html,body{overflow-x:clip}}@media (max-height:640px){.hsub p{display:none}.hsub div{margin-top:0}}
-.hcs{--hh:min(25vh,230px);position:absolute;z-index:4;left:50%;top:calc(46% - 76px - var(--hh));height:var(--hh);width:0;pointer-events:none}.hcs img{position:absolute;left:0;top:0;height:100%;width:auto;max-width:none;border-radius:2px;box-shadow:0 1px 1px rgba(20,4,2,.4),0 14px 26px -8px rgba(20,2,6,.65);transform:translate(calc(-50% + var(--x)),var(--y,0)) rotate(var(--r));animation:hc 1s var(--ease) both}.hcs img:nth-child(1){--x:calc(var(--hh)*-.62);--y:5%;--r:-10deg;animation-delay:.75s}.hcs img:nth-child(2){--x:calc(var(--hh)*.62);--y:5%;--r:10deg;animation-delay:.9s}.hcs img:nth-child(3){--x:0px;--r:-1.5deg;animation-delay:.6s}@keyframes hc{from{opacity:0;transform:translate(-50%,40px) rotate(0)}}html.ld .hcs img{animation-play-state:paused}
-@media (max-width:700px){.hcs{--hh:min(24vh,43vw);top:calc(46% - 74px - var(--hh))}}@media (max-width:360px){.hcs{top:calc(46% - 98px - var(--hh))}}@media (max-height:640px){.hcs{display:none}}
 .skip{position:fixed;left:12px;top:-60px;z-index:300;background:var(--cream);color:var(--red);padding:12px 18px;border-radius:8px;font-weight:500}.skip:focus{top:12px}
 .cue{position:absolute;z-index:5;right:clamp(18px,2.2vw,30px);bottom:clamp(18px,4vh,34px);font-size:12px;letter-spacing:.12em;opacity:.7;display:flex;align-items:center;gap:10px}
 .cue i{width:1px;height:34px;background:rgba(251,241,228,.25);position:relative;overflow:hidden}
@@ -569,7 +567,6 @@ function end(hwm){
   <div id="stage">
     <div id="grid" aria-hidden="true"></div>
     <h1 class="headline" id="headline" aria-label="A design of love for every vizha"></h1>
-    <div class="hcs" id="hcs" aria-hidden="true"><img src="assets/fn/c/lily-garden.webp" alt=""><img src="assets/fn/c/rose-arch.webp" alt=""><img src="assets/fn/c/temple-car.webp" alt=""></div>
     <div class="hsub" id="hsub"><p id="hpr"></p><div><a class="btn sm" href="printed.html">See printed cards</a><a class="btn two sm" href="#work" data-k="digital">Make my invite</a></div></div>
     <div class="bhead" id="featured"><h2 class="t"><a href="printed.html">Printed invitations</a></h2><a class="btn sm" href="printed.html" id="fall">See all cards</a></div>
     <div id="svcs"></div>
@@ -796,7 +793,7 @@ function px(x,y,t){
 let seed=11; const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
 const meta=Array.from({length:GC*ROWS},(_,j)=>{const y=Math.floor(j/GC);return {th:.14+.5*rnd()+.3*(y/(ROWS-1)),born:(ROWS-1-y)/(ROWS-1)*.75+rnd()*.45}});
 
-const story=$('#story'),stage=$('#stage'),cv=$('#cv'),ctx=cv.getContext('2d'),bhead=$('.bhead'),hl=$('#headline'),cue=$('#cue'),hsub=$('#hsub'),hcs=$('#hcs');
+const story=$('#story'),stage=$('#stage'),cv=$('#cv'),ctx=cv.getContext('2d'),bhead=$('.bhead'),hl=$('#headline'),cue=$('#cue'),hsub=$('#hsub');
 const DELAY=[.06,0,.04,.1,.08,.12], ROT=[-.06,.04,-.03,.07,-.05,.06];
 const rowctl=$('#rowctl'),bar=$('#rowctl .bar i'),ct=$('#ct');
 const LAND=.6; // story progress where the cards have landed; after it the row scrolls sideways
@@ -853,7 +850,7 @@ function frame(now){
   const r=story.getBoundingClientRect(),tp=clamp(-r.top/(story.offsetHeight-vh));
   P=RM?tp:P+(tp-P)*.1;if(Math.abs(tp-P)<1e-4)P=tp;
   const t=(now-start)/1000, L=clamp(P/LAND), H=sm(LAND+.04,.97,P), T=H*maxT;
-  hl.style.opacity=1-sm(0,.14,L);hl.style.transform=`translateY(calc(-50% - ${L*160}px))`;hcs.style.opacity=1-sm(0,.12,L);hcs.style.transform=`translateY(${-L*220}px)`;cue.style.opacity=1-sm(0,.06,L);if(L>.004){hsub.style.animation='none';const o=1-sm(0,.1,L);hsub.style.opacity=o;hsub.style.visibility=o<.03?'hidden':'visible';hsub.style.transform=`translateY(${-L*160}px)`}else if(hsub.style.animation){hsub.style.opacity=1;hsub.style.visibility='visible';hsub.style.transform='none'}
+  hl.style.opacity=1-sm(0,.14,L);hl.style.transform=`translateY(calc(-50% - ${L*160}px))`;cue.style.opacity=1-sm(0,.06,L);if(L>.004){hsub.style.animation='none';const o=1-sm(0,.1,L);hsub.style.opacity=o;hsub.style.visibility=o<.03?'hidden':'visible';hsub.style.transform=`translateY(${-L*160}px)`}else if(hsub.style.animation){hsub.style.opacity=1;hsub.style.visibility='visible';hsub.style.transform='none'}
   const go=1-sm(0,.08,L);grid.style.opacity=go;grid.style.visibility=go<=0?'hidden':'visible';
   ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,vw,vh);
   const split=eio(sm(.04,.18,L)), fr=1-sm(0,.07,L);
