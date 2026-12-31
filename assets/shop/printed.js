@@ -34,7 +34,7 @@
   function draw() {
     var L = all.filter(function (i) { return match(i); }).sort(order), n = L.length, k = chosen(), f = S.fn && V.fn[S.fn], any = k || S.tag || S.q.trim(), say = n + (n === 1 ? ' card' : ' cards');
     $('#h').textContent = f ? f.n + ' cards' : 'All printed cards'; D.title = (f ? f.n + ' cards' : 'Printed invitations') + ' | Vizha';
-    $('#sub').textContent = (f ? f.ta + '. ' : '') + V.cat.invites.d;
+    $('#sub').textContent = (f ? f.ta + '. ' : '') + V.cat.invites.d + ' Delivery in about ' + V.delivery.days + ', anywhere in India.';
     $('#fn').innerHTML = [''].concat(Object.keys(V.fn).filter(function (x) { return all.some(function (i) { return i.fn.indexOf(x) >= 0; }); })).map(function (x) { var t = x ? V.fn[x].n : 'All'; return '<button type="button" class="chip ' + (t.length <= 10 ? 's' : t.length <= 14 ? 'm' : 'l') + '" data-fn="' + x + '" aria-pressed="' + (x === S.fn) + '">' + t + '</button>'; }).join('');
     side(); $('#n').textContent = say; $('#go').textContent = n ? 'Show ' + say : 'No cards match'; $('#fbt').textContent = k ? 'Filters (' + k + ')' : 'Filters'; $('#fb').classList.toggle('two', !k);
     var X = '<svg width="10" height="10" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M1 1l8 8M9 1L1 9"/></svg>', pill = function (g, v, t) { return '<button type="button" data-rm="' + g + '" data-v="' + esc(v) + '" aria-label="Remove ' + esc(t) + '">' + esc(t) + X + '</button>'; };

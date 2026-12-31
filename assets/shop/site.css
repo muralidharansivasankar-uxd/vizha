@@ -32,6 +32,7 @@ html.menu header{--b2h:var(--b2hd)!important;--b2:var(--b2d)!important;--b2c:#FB
 .ofb.free{padding:8px 15px;color:#fff;box-shadow:inset 0 0 5px 1px rgba(255,214,235,.6),0 5px 14px -4px rgba(190,30,90,.65)}
 .fr-t{color:transparent!important;-webkit-background-clip:text;background-clip:text}
 @keyframes frm{to{background-position:-300% 0}}@media (prefers-reduced-motion:reduce){.ofb.free,.fr-t{animation:none}}
+.pn{font-size:13px;line-height:1.4;margin-top:6px;color:var(--ink-2)}.pn a{text-decoration:underline;text-underline-offset:3px}
 .er{color:#B3261E;font-size:14px;line-height:1.4;margin-top:8px}.er[hidden]{display:none}.f input[type=tel][aria-invalid=true]{box-shadow:inset 0 0 0 1.5px #B3261E}
 s{text-decoration-thickness:1px;opacity:.7;font-weight:400}
 

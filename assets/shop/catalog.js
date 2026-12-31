@@ -7,7 +7,7 @@
 
   /* ---------- 1. contact ---------- */
   V.contact = {
-    whatsapp: '',               // e.g. '919876543210' (country code, no + or spaces). Empty = WhatsApp asks who to send to
+    whatsapp: '919659490703',   // e.g. '919876543210' (country code, no + or spaces). Empty = WhatsApp asks who to send to
     email: 'hello@vizha.in',
     instagram: ''               // e.g. 'https://www.instagram.com/yourpage/'
   };
@@ -62,6 +62,13 @@
   V.premiumFrom = 70;
   V.sorts = [['new', 'Newest first'], ['low', 'Price: low to high'], ['high', 'Price: high to low'], ['name', 'Name: A to Z']];
   V.bands = [['', 'Any price'], ['0-60', 'From under ₹60'], ['60-90', 'From ₹60 to ₹90'], ['90-9999', 'From above ₹90']]; // compares the "From" price shown on each card
+
+  /* delivery, shown on every card page, in the questions and in the terms */
+  V.delivery = { days: '7 to 10 working days', area: 'We send by courier anywhere in India', cost: 'The courier charge depends on your PIN code. We tell you before you pay.' };
+
+  /* real words from real customers, up to three. While this is empty the home page shows what we promise instead.
+     Example: { q: 'What they said', n: 'Their name', city: 'Coimbatore', fn: 'Wedding' } */
+  V.reviews = [];
 
   /* ---------- 3. functions ---------- */
   V.fn = {
@@ -255,7 +262,10 @@
   V.href = function (i) {
     return i.k === 'digital' ? 'studio.html?t=' + i.s : i.k === 'web' ? 'website.html?t=' + i.s : 'card.html?c=' + i.s;
   };
-  V.pic = function (i) { return i.k === 'invites' ? 'assets/s/' + i.s + '.webp' : i.im ? 'assets/s/' + i.im[0] : 'assets/thumbs/' + i.k + '-' + i.s + '.jpg'; };
+  /* mobile invite pictures: one for each function the design suits, made with that function's own words */
+  var infn = function (i, fn) { return i.fn.indexOf(fn) >= 0 ? fn : i.fn[0]; };
+  V.mini = function (i, fn) { return 'assets/thumbs/full-' + i.s + '-' + infn(i, fn) + '.webp'; };
+  V.pic = function (i, fn) { return i.k === 'invites' ? 'assets/s/' + i.s + '.webp' : i.im ? 'assets/s/' + i.im[0] : 'assets/thumbs/' + i.k + '-' + i.s + '-' + infn(i, fn) + '.webp'; };
   V.big = function (i, n) { return (i.k === 'invites' ? 'assets/cards/' : 'assets/s/') + i.im[n || 0]; };
   V.more = MORE;
   V.premium = function (i) { return i.k === 'invites' && !i.ask && V.lowest(i) >= V.premiumFrom; };
@@ -272,7 +282,7 @@
     return abroad && d.slice(0, 2) !== '91' && d.length >= 8 && d.length <= 15 ? d : '';
   };
   V.phoneShow = function (n) { return /^91\d{10}$/.test(n) ? '+91 ' + n.slice(2, 7) + ' ' + n.slice(7) : '+' + n; };
-  V.phoneField = function (id) { return '<div class="f wf"><label class="fl" for="' + id + '">Your WhatsApp number</label><input id="' + id + '" type="tel" inputmode="tel" autocomplete="tel" placeholder="98765 43210" required aria-describedby="e-' + id + '" value="' + (V.store.get('wa') ? V.phoneShow(V.store.get('wa')) : '') + '"><p class="er" id="e-' + id + '" role="alert" hidden></p></div>'; };
+  V.phoneField = function (id) { return '<div class="f wf"><label class="fl" for="' + id + '">Your WhatsApp number</label><input id="' + id + '" type="tel" inputmode="tel" autocomplete="tel" placeholder="98765 43210" required aria-describedby="e-' + id + '" value="' + (V.store.get('wa') ? V.phoneShow(V.store.get('wa')) : '') + '"><p class="er" id="e-' + id + '" role="alert" hidden></p><p class="pn">Only for this order. <a href="privacy.html" target="_blank">Privacy</a></p></div>'; };
   /* checks the number in a field, shows what is wrong and remembers a good one for the next order */
   V.needPhone = function (id) {
     var i = document.getElementById(id), n = V.phone(i.value), e = document.getElementById('e-' + id);

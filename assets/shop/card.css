@@ -54,3 +54,6 @@ details.dt+details.dt{border-top:0;margin-top:-20px}
 .ls .fi{align-items:center;margin-top:6px;padding:13px 0 0;border-top:1px solid var(--line);font-size:16px;font-weight:500}.ls .fi .ofb{margin:0}
 .fmi .ofb.in{margin:0 0 12px}.fmi p:last-child{margin-bottom:0}.how li .ftn{opacity:1;margin-top:12px;line-height:1.9}.ftn .ofb.in{margin:0 6px 0 0}
 @media (max-width:480px){.of{padding:18px 16px 14px calc(112px + 16px)}.of img{width:112px}}
+.dv{margin:-4px 0 20px;padding:13px 16px;border-radius:10px;background:#FFFBF4;font-size:15px;line-height:1.5;color:var(--ink-2)}.dv b{font-weight:500;color:var(--ink)}
+/* phones: picture, name, price and quantity first; the tags come after the order box */
+@media (max-width:900px){.pd{padding-top:14px;gap:22px}.big.tall{aspect-ratio:auto;height:min(118vw,50dvh)}.ths{margin-top:10px}.ths button{width:56px;height:56px}.inf{display:flex;flex-direction:column}.inf>*{order:3}.inf>.label{order:0}.inf h1{order:0;margin:8px 0 6px}.inf .fr{order:1;margin:0 0 14px}.inf .buy{order:2}.inf .ds{margin-top:24px}}

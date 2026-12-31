@@ -35,9 +35,9 @@
   }
   function side(K, o) { // version 1
     var y = o.top, w = o.w || 860, ink = 'ink', ac = 'accent', nf = o.nf || 'deepam', no = o.no || {}, L = [tx(K.h, 540, y, w * .8, 76, 48, 'cormorant', ink, { b: 1 }), tx('{msg}', 540, y + 108, w * .84, 124, 39, 'cormorant', ink, { lh: 1.28 })];
-    if (K.two) { var c = w / 4 + 12, n = w / 2 - 70; L.push(tx('{a}', 540 - c, y + 254, n + 20, 130, o.ns || 104, nf, ac, no), tx('&', 540, y + 258, 90, 80, 62, 'cormorant', 'gold'), tx('{b}', 540 + c, y + 254, n + 20, 130, o.ns || 104, nf, ac, no), tx('{ha}', 540 - c, y + 360 + (nf === 'vibes' ? 22 : 0), n + 20, 88, 31, 'sans', ink, { lh: 1.35 }), tx('{hb}', 540 + c, y + 360 + (nf === 'vibes' ? 22 : 0), n + 20, 88, 31, 'sans', ink, { lh: 1.35 })); }
-    else L.push(tx('{a}', 540, y + 252, w, 140, (o.ns || 104) * 1.2, nf, ac, no), tx('{ha}', 540, y + 360, w, 88, 33, 'sans', ink, { lh: 1.35 }));
-    return where(L, y + (nf === 'vibes' ? 458 : 442), w, ink, ac, o);
+    if (K.two) { var c = w / 4 + 12, n = w / 2 - 70; L.push(tx('{a}', 540 - c, y + 254, n - 14, 130, o.ns || 104, nf, ac, no), tx('&', 540, y + 258, 90, 80, 62, 'cormorant', 'gold'), tx('{b}', 540 + c, y + 254, n - 14, 130, o.ns || 104, nf, ac, no), tx('{ha}', 540 - c, y + 360 + (nf === 'vibes' ? 22 : 0), n + 20, 88, 31, 'sans', ink, { lh: 1.35 }), tx('{hb}', 540 + c, y + 360 + (nf === 'vibes' ? 22 : 0), n + 20, 88, 31, 'sans', ink, { lh: 1.35 })); }
+    else L.push(tx('{a}', 540, y + 252, w, 140, (o.ns || 104) * 1.2, nf, ac, no), tx('{ha}', 540, y + 360 + (nf === 'vibes' ? 34 : nf === 'cormorant' ? 10 : 0), w, 88, 33, 'sans', ink, { lh: 1.35 }));
+    return where(L, y + (nf === 'vibes' ? (K.two ? 458 : 470) : 442), w, ink, ac, o);
   }
   function stack(K, o) { // version 2
     var y = o.top, w = o.w || 760, ink = 'ink', ac = 'accent', nf = o.nf || 'deepam', no = o.no || {}, ns = o.ns || 104, L = [tx(K.h, 540, y, w, 76, 48, 'cormorant', ink, { b: 1 }), tx('{msg}', 540, y + 112, w, 128, 40, 'cormorant', ink, { lh: 1.28 })], e;

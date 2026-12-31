@@ -149,7 +149,7 @@
     var s = D.text(doc, e), ta = D.isTa(s), fid = e.f, F = D.font(fid);
     if (ta && !F.ta) F = D.font(F.id === 'sans' ? 'catamaran' : 'arima');
     if (e.up && !ta) s = s.toUpperCase();
-    var size = e.s * (ta ? (e.f === 'vibes' ? .62 : e.f === 'sans' ? .94 : .82) : 1), lh = e.lh || (ta ? 1.42 : 1.22), lines, w, min = size * .45;
+    var size = e.s * (ta ? (e.f === 'vibes' ? .62 : e.f === 'sans' ? .94 : .82) : 1), lh = e.lh || (ta ? 1.42 : 1.22), lines, w, min = size * .32;
     for (;;) {
       ctx.font = F.w[e.b ? 1 : 0] + ' ' + size + 'px ' + F.css + ',"Arima Tamil","General Sans",serif';
       if ('letterSpacing' in ctx) ctx.letterSpacing = (ta ? 0 : (e.ls || 0) * size) + 'px';

@@ -142,6 +142,8 @@ html.ld-hold header .wm{animation:none;opacity:0}
 @keyframes word{to{opacity:1;transform:none;filter:none}}
 .hsub{position:absolute;z-index:6;left:0;right:0;top:calc(46% + 42px);padding:0 24px;text-align:center;font-size:16px;line-height:1.45;opacity:0;animation:fadeIn .9s 1.2s var(--ease) forwards}.hsub p{opacity:.88;text-wrap:balance}.hsub div{display:flex;justify-content:center;gap:10px;margin-top:16px}html.ld .hsub{animation-play-state:paused}
 @media (max-width:700px){.hsub{top:calc(46% + 56px);font-size:15px}}@media (max-width:360px){.hsub{top:calc(46% + 80px)}html,body{overflow-x:clip}}@media (max-height:640px){.hsub p{display:none}.hsub div{margin-top:0}}
+.hcs{--hh:min(25vh,230px);position:absolute;z-index:4;left:50%;top:calc(46% - 76px - var(--hh));height:var(--hh);width:0;pointer-events:none}.hcs img{position:absolute;left:0;top:0;height:100%;width:auto;max-width:none;border-radius:2px;box-shadow:0 1px 1px rgba(20,4,2,.4),0 14px 26px -8px rgba(20,2,6,.65);transform:translate(calc(-50% + var(--x)),var(--y,0)) rotate(var(--r));animation:hc 1s var(--ease) both}.hcs img:nth-child(1){--x:calc(var(--hh)*-.62);--y:5%;--r:-10deg;animation-delay:.75s}.hcs img:nth-child(2){--x:calc(var(--hh)*.62);--y:5%;--r:10deg;animation-delay:.9s}.hcs img:nth-child(3){--x:0px;--r:-1.5deg;animation-delay:.6s}@keyframes hc{from{opacity:0;transform:translate(-50%,40px) rotate(0)}}html.ld .hcs img{animation-play-state:paused}
+@media (max-width:700px){.hcs{--hh:min(24vh,43vw);top:calc(46% - 74px - var(--hh))}}@media (max-width:360px){.hcs{top:calc(46% - 98px - var(--hh))}}@media (max-height:640px){.hcs{display:none}}
 .skip{position:fixed;left:12px;top:-60px;z-index:300;background:var(--cream);color:var(--red);padding:12px 18px;border-radius:8px;font-weight:500}.skip:focus{top:12px}
 .cue{position:absolute;z-index:5;right:clamp(18px,2.2vw,30px);bottom:clamp(18px,4vh,34px);font-size:12px;letter-spacing:.12em;opacity:.7;display:flex;align-items:center;gap:10px}
 .cue i{width:1px;height:34px;background:rgba(251,241,228,.25);position:relative;overflow:hidden}
@@ -455,7 +457,10 @@ form.sent .done{display:block}form.sent .fields{display:none}
 @media (max-width:600px){
   .kgrid,.kgrid.v-small{grid-template-columns:repeat(2,minmax(0,1fr))}.kgrid.v-large,.kgrid.v-list,.kgrid.alb.v-large,.kgrid.alb.v-small{grid-template-columns:1fr}.ktool .grp button{padding:0 16px;height:44px}.ktool .rt{width:100%;justify-content:space-between}
   .krow .rg{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:62vw;overflow-x:auto;scroll-snap-type:x mandatory;margin-right:calc(var(--pad) * -1);padding-right:var(--pad);scrollbar-width:none}.krow .rg::-webkit-scrollbar{display:none}.krow .rg .kc{scroll-snap-align:start}.krow .rh span{display:none}.kc .pr{flex-direction:column;gap:2px}
-  .ways{grid-template-columns:1fr}.intro .stmt{max-width:none}
+  #story{height:300vh}.band{padding-top:60px;padding-bottom:60px}.krow.ki{display:none}.krow.ki+.krow{margin-top:0}.wide{height:210px;margin-top:40px}
+  .ways{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;margin:36px calc(var(--pad)*-1) 0;padding:24px var(--pad) 4px;scrollbar-width:none}.ways::-webkit-scrollbar,.love .cards::-webkit-scrollbar{display:none}.ways>div{flex:0 0 68vw;scroll-snap-align:start;scroll-margin-left:var(--pad)}
+  .love .cards{display:flex!important;max-width:none!important;width:100vw;margin-inline:calc(50% - 50vw);margin-top:34px;padding:16px 9vw 44px;gap:16px!important;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}.love .card{flex:0 0 78vw;scroll-snap-align:center}
+  .faq .wrap{gap:22px!important}.enq{gap:30px!important}.contact{margin-top:18px!important;gap:0!important}.contact a{padding:12px 0!important}.intro .stmt{max-width:none}
   .bhead{flex-wrap:wrap;gap:14px}
   .svc p{margin-top:2px}.svc .arr{width:36px;height:36px}
   .cue{display:none}
@@ -564,6 +569,7 @@ function end(hwm){
   <div id="stage">
     <div id="grid" aria-hidden="true"></div>
     <h1 class="headline" id="headline" aria-label="A design of love for every vizha"></h1>
+    <div class="hcs" id="hcs" aria-hidden="true"><img src="assets/fn/c/lily-garden.webp" alt=""><img src="assets/fn/c/rose-arch.webp" alt=""><img src="assets/fn/c/temple-car.webp" alt=""></div>
     <div class="hsub" id="hsub"><p id="hpr"></p><div><a class="btn sm" href="printed.html">See printed cards</a><a class="btn two sm" href="#work" data-k="digital">Make my invite</a></div></div>
     <div class="bhead" id="featured"><h2 class="t"><a href="printed.html">Printed invitations</a></h2><a class="btn sm" href="printed.html" id="fall">See all cards</a></div>
     <div id="svcs"></div>
@@ -622,15 +628,10 @@ function end(hwm){
   <canvas aria-hidden="true"></canvas>
   <div class="scrim" aria-hidden="true"></div>
   <div class="in-col">
-    <p class="pill fade" style="transition-delay:.32s">Loved by families</p>
+    <p class="pill fade" style="transition-delay:.32s" id="lvp"></p>
     <h2 data-split="85" data-delay="480" data-y="26">Invitations people keep</h2>
-    <p class="sub" data-split="22" data-delay="1150" data-y="14">Kind words from the families we have made vizhas for.</p>
-    <div class="cards">
-    <figure class="card fade" style="transition-delay:1.65s"><svg class="orn" viewBox="0 0 44 28" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round" aria-hidden="true"><path d="M22 2c5 6 6 13 0 21-6-8-5-15 0-21z"/><path d="M22 23C14 22 9 16 9 8c6 1 9 4 10.500 8M22 23c8-1 13-7 13-15-6 1-9 4-10.500 8"/><path d="M22 23C13 25 5 22 2 15c4-1 7-.5 9.500 1M22 23c9 2 17-1 20-8-4-1-7-.5-9.500 1"/></svg><span class="fnn">Wedding</span><blockquote><p>“We sent one link and the whole family knew exactly where to be. Aunties stopped calling to ask for directions.”</p></blockquote><figcaption class="who"><b>Client name</b><small>Chennai</small></figcaption></figure>
-    <figure class="card fade" style="transition-delay:1.8s"><svg class="orn" viewBox="0 0 44 28" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round" aria-hidden="true"><path d="M22 2c5 6 6 13 0 21-6-8-5-15 0-21z"/><path d="M22 23C14 22 9 16 9 8c6 1 9 4 10.500 8M22 23c8-1 13-7 13-15-6 1-9 4-10.500 8"/><path d="M22 23C13 25 5 22 2 15c4-1 7-.5 9.500 1M22 23c9 2 17-1 20-8-4-1-7-.5-9.500 1"/></svg><span class="fnn">Housewarming</span><blockquote><p>“The invitation looked like our family, not a template. People kept the printed card long after the function.”</p></blockquote><figcaption class="who"><b>Client name</b><small>Madurai</small></figcaption></figure>
-    <figure class="card fade" style="transition-delay:1.95s"><svg class="orn" viewBox="0 0 44 28" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round" aria-hidden="true"><path d="M22 2c5 6 6 13 0 21-6-8-5-15 0-21z"/><path d="M22 23C14 22 9 16 9 8c6 1 9 4 10.500 8M22 23c8-1 13-7 13-15-6 1-9 4-10.500 8"/><path d="M22 23C13 25 5 22 2 15c4-1 7-.5 9.500 1M22 23c9 2 17-1 20-8-4-1-7-.5-9.500 1"/></svg><span class="fnn">Engagement</span><blockquote><p>“Every detail matched, from the card to the WhatsApp invite to the entrance board. Nothing felt stitched together.”</p></blockquote><figcaption class="who"><b>Client name</b><small>Coimbatore</small></figcaption></figure>
-    </div>
-    <span class="ph fade" style="transition-delay:2.1s">Placeholder, replace with real client feedback</span>
+    <p class="sub" data-split="22" data-delay="1150" data-y="14" id="lvs"></p>
+    <div class="cards" id="lvc"></div>
   </div>
 </section>
 
@@ -673,7 +674,7 @@ function end(hwm){
           <label><input type="checkbox" name="ex"><span>Welcome board</span></label><label><input type="checkbox" name="ex"><span>Thank you cards</span></label><label><input type="checkbox" name="ex"><span>Gift boxes and tags</span></label><label><input type="checkbox" name="ex"><span>Event graphics</span></label></div></fieldset></div></div>
         <div class="row2">
           <div class="f"><label class="fl" for="nm">Your name</label><input id="nm" autocomplete="name" aria-describedby="e-nm"><p class="er" id="e-nm" role="alert" hidden>Add your name so we know who is asking.</p></div>
-          <div class="f"><label class="fl" for="wa">WhatsApp number</label><input id="wa" type="tel" autocomplete="tel" placeholder="98765 43210" aria-describedby="e-wa"><p class="er" id="e-wa" role="alert" hidden></p></div>
+          <div class="f"><label class="fl" for="wa">WhatsApp number</label><input id="wa" type="tel" autocomplete="tel" placeholder="98765 43210" aria-describedby="e-wa"><p class="er" id="e-wa" role="alert" hidden></p><p class="pn">Only for this order. <a href="privacy.html" target="_blank">Privacy</a></p></div>
           <div class="f"><label class="fl" for="dt">Function date</label><input id="dt" type="date"></div>
           <div class="f"><label class="fl" for="loc">City</label><input id="loc" placeholder="e.g. Coimbatore"></div>
         </div>
@@ -706,7 +707,7 @@ function end(hwm){
     <nav class="col col--menu" aria-label="What we create"><h3 class="col__title">What we create</h3><ul class="col__list">
       <li><a href="#work" data-k="invites">Printed invitations</a></li><li><a href="#work" data-k="digital">Digital invitations</a></li><li><a href="#work" data-k="album">Album design</a></li><li><a href="#work" data-k="web">Website invites</a></li><li><a href="#work" data-k="extras">Wedding extras</a></li></ul></nav>
     <nav class="col" aria-label="Explore"><h3 class="col__title">Explore</h3><ul class="col__list">
-      <li><a href="#work" data-k="all">All designs</a></li><li><a href="#about">The studio</a></li><li><a href="#love">Kind words</a></li><li><a href="#start">Talk to us</a></li><li><a href="#">Terms and conditions</a></li><li><a href="#">Privacy policy</a></li></ul></nav>
+      <li><a href="#work" data-k="all">All designs</a></li><li><a href="#about">The studio</a></li><li><a href="#love">Kind words</a></li><li><a href="#start">Talk to us</a></li><li><a href="terms.html">Terms and conditions</a></li><li><a href="privacy.html">Privacy policy</a></li></ul></nav>
     <nav class="col" aria-label="Get in touch"><h3 class="col__title">Get in touch</h3><ul class="col__list">
       <li><a href="#" data-to="wa">WhatsApp</a></li><li><a href="#" data-to="em">Email</a></li><li><a href="#" data-to="ig">Instagram</a></li></ul></nav>
   </div>
@@ -795,7 +796,7 @@ function px(x,y,t){
 let seed=11; const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
 const meta=Array.from({length:GC*ROWS},(_,j)=>{const y=Math.floor(j/GC);return {th:.14+.5*rnd()+.3*(y/(ROWS-1)),born:(ROWS-1-y)/(ROWS-1)*.75+rnd()*.45}});
 
-const story=$('#story'),stage=$('#stage'),cv=$('#cv'),ctx=cv.getContext('2d'),bhead=$('.bhead'),hl=$('#headline'),cue=$('#cue'),hsub=$('#hsub');
+const story=$('#story'),stage=$('#stage'),cv=$('#cv'),ctx=cv.getContext('2d'),bhead=$('.bhead'),hl=$('#headline'),cue=$('#cue'),hsub=$('#hsub'),hcs=$('#hcs');
 const DELAY=[.06,0,.04,.1,.08,.12], ROT=[-.06,.04,-.03,.07,-.05,.06];
 const rowctl=$('#rowctl'),bar=$('#rowctl .bar i'),ct=$('#ct');
 const LAND=.6; // story progress where the cards have landed; after it the row scrolls sideways
@@ -852,7 +853,7 @@ function frame(now){
   const r=story.getBoundingClientRect(),tp=clamp(-r.top/(story.offsetHeight-vh));
   P=RM?tp:P+(tp-P)*.1;if(Math.abs(tp-P)<1e-4)P=tp;
   const t=(now-start)/1000, L=clamp(P/LAND), H=sm(LAND+.04,.97,P), T=H*maxT;
-  hl.style.opacity=1-sm(0,.14,L);hl.style.transform=`translateY(calc(-50% - ${L*160}px))`;cue.style.opacity=1-sm(0,.06,L);if(L>.004){hsub.style.animation='none';const o=1-sm(0,.1,L);hsub.style.opacity=o;hsub.style.visibility=o<.03?'hidden':'visible';hsub.style.transform=`translateY(${-L*160}px)`}else if(hsub.style.animation){hsub.style.opacity=1;hsub.style.visibility='visible';hsub.style.transform='none'}
+  hl.style.opacity=1-sm(0,.14,L);hl.style.transform=`translateY(calc(-50% - ${L*160}px))`;hcs.style.opacity=1-sm(0,.12,L);hcs.style.transform=`translateY(${-L*220}px)`;cue.style.opacity=1-sm(0,.06,L);if(L>.004){hsub.style.animation='none';const o=1-sm(0,.1,L);hsub.style.opacity=o;hsub.style.visibility=o<.03?'hidden':'visible';hsub.style.transform=`translateY(${-L*160}px)`}else if(hsub.style.animation){hsub.style.opacity=1;hsub.style.visibility='visible';hsub.style.transform='none'}
   const go=1-sm(0,.08,L);grid.style.opacity=go;grid.style.visibility=go<=0?'hidden':'visible';
   ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,vw,vh);
   const split=eio(sm(.04,.18,L)), fr=1-sm(0,.07,L);
@@ -946,7 +947,7 @@ ktabs.innerHTML=TABS.map(([k,n])=>`<button role="tab" data-k="${k}">${n}</button
 let cur='all',curF='All';
 const items=(k,f)=>VZ.items.filter(i=>i.k===k&&(f==='All'||i.fn.includes(f)));
 function card(i,f){const c=VZ.cat[i.k],h=VZ.href(i)+(f&&f!=='All'&&(i.k==='digital'||i.k==='web')?'&fn='+f:''),tag=f&&f!=='All'?VZ.fn[f].n:VZ.fn[i.fn[0]].n;
-  return `<a class="kc" href="${h}"><div class="im"><img src="${VZ.pic(i)}" alt="${i.t}, ${VZ.line(i)}" loading="lazy">${VZ.isFree(i,f)?VZ.freeBadge:VZ.badge(i)}<span class="cta">${AR}</span></div><h3>${i.t}</h3><p class="pr"><b${VZ.isFree(i,f)?' class="fr-t"':''}>${VZ.priceHtml(i,f)}</b><span>${i.ask?'See this card':c.cta}</span></p></a>`}
+  return `<a class="kc" href="${h}"><div class="im"><img src="${VZ.pic(i,f)}" alt="${i.t}, ${VZ.line(i)}" loading="lazy">${VZ.isFree(i,f)?VZ.freeBadge:VZ.badge(i)}<span class="cta">${AR}</span></div><h3>${i.t}</h3><p class="pr"><b${VZ.isFree(i,f)?' class="fr-t"':''}>${VZ.priceHtml(i,f)}</b><span>${i.ask?'See this card':c.cta}</span></p></a>`}
 const askMsg=f=>VZ.wa('Hi Vizha! I need help choosing a design'+(f&&f!=='All'?' for a '+VZ.fn[f].n.toLowerCase():'')+'.');
 const HELP=f=>`<a class="kc custom" href="${askMsg(f)}" target="_blank" rel="noopener"><div class="im"><b>Not sure which one? Ask us on WhatsApp.</b><i>${AR}</i></div><h3>Help me choose</h3><p>We reply in Tamil and English</p></a>`;
 /* groups inside a category: printed = search, sort and filters; digital, website, extras = Templates / Custom design; album = styles */
@@ -1007,7 +1008,7 @@ function renderCat(k,f='All',g){
   {const u=new URLSearchParams();if(k!=='all')u.set('show',k);if(f!=='All')u.set('for',f);if(g&&G[0][0]!==g)u.set('type',g);const q=u.toString();if(q!==location.search.slice(1))history.replaceState(history.state,'',location.pathname+(q?'?'+q:'')+location.hash)}
   if(k==='all'){
     kgrid.innerHTML=['invites','digital','web','extras'].map(c=>{const L=list(c,f);if(!L.length)return '';const show=L.slice(0,4),fill=show.length<4&&c==='web'?HELP(f):'';
-      return `<section class="krow"><div class="rh"><h3>${VZ.cat[c].n}<span>${VZ.catFrom(c)}</span></h3>${L.length>4?`<button type="button" data-all="${c}">See all ${L.length}</button>`:''}</div><div class="rg">${show.map(i=>card(i,f)).join('')}${fill}</div></section>`}).join('');return}
+      return `<section class="krow${c==='invites'&&f==='All'?' ki':''}"><div class="rh"><h3>${VZ.cat[c].n}<span>${VZ.catFrom(c)}</span></h3>${L.length>4?`<button type="button" data-all="${c}">See all ${L.length}</button>`:''}</div><div class="rg">${show.map(i=>card(i,f)).join('')}${fill}</div></section>`}).join('');return}
   if(k==='album'){kgrid.innerHTML=L.map(albumCard).join('')+`<section class="shr">${sheetBox()}</section>`;return}
   if(g==='custom'){kgrid.innerHTML=custom(k,f);return}
   if(k==='invites'){const n=view==='large'?6:8;kgrid.innerHTML=L.slice(0,n).map(i=>card(i,f)).join('')+`<div class="kend"><div><h3>${c>n?`${c-n} more ${fn?fn.n.toLowerCase()+' ':''}cards`:'See every printed card'}</h3><p>Search and filter by tradition, style, card type, language, shape, colour and price.</p></div><a class="btn" href="${PP({for:c>n?f:''})}">See all printed cards</a></div>`;return}
@@ -1035,17 +1036,26 @@ $$('.hnav a,header .wm,header .go').forEach(a=>a.addEventListener('click',()=>se
 kgrid.addEventListener('click',e=>{const b=e.target.closest('[data-all]');if(b){if(b.dataset.all==='invites')location.href=PP({for:curF});else openCat(b.dataset.all,curF)}else if(e.target.closest('[data-g]'))switchCat(cur,curF,e.target.closest('[data-g]').dataset.g);else{const a=e.target.closest('.al');const s=e.target.closest('[data-sh]');if(s){SH=+s.dataset.sh;$('.shr').innerHTML=sheetBox();$(`[data-sh="${SH}"]`).focus()}if(a){e.preventDefault();openAlbum(a.dataset)}if(e.target.closest('[data-plan]'))planAlbum(curF,curG)}});
 /* pick up an invite the visitor already started on this device */
 {const k=VZ.store.keys().filter(x=>x.startsWith('draft:'))[0],it=k&&VZ.find('digital',k.slice(6)),w=!it&&VZ.store.get('web'),nm=d=>[d.a,d.b].filter(Boolean).join(' & ');
- if(it||w){const d=it?(VZ.store.get(k)||{}).f||{}:w;$('#resume').innerHTML=`<a class="resume" href="${it?VZ.href(it)+(VZ.store.get('with:'+it.s)?'&with='+VZ.store.get('with:'+it.s):''):'website.html'}"><img src="${it?'assets/thumbs/full-'+it.s+'.jpg':im('website')}" alt=""><div><b></b><span>${it?it.t:'Website invite'}, saved on this device</span></div>${AR}</a>`;$('#resume b').textContent='Continue '+(nm(d)||'your invite')}}
+ if(it||w){const d=it?(VZ.store.get(k)||{}).f||{}:w;$('#resume').innerHTML=`<a class="resume" href="${it?VZ.href(it)+(VZ.store.get('with:'+it.s)?'&with='+VZ.store.get('with:'+it.s):''):'website.html'}"><img src="${it?VZ.mini(it,((VZ.store.get(k)||{}).kind)):im('website')}" alt=""><div><b></b><span>${it?it.t:'Website invite'}, saved on this device</span></div>${AR}</a>`;$('#resume b').textContent='Continue '+(nm(d)||'your invite')}}
+/* real reviews from VZ.reviews, or our own promises until there are some */
+{const R=VZ.reviews,on=R.length>0,O='<svg class="orn" viewBox="0 0 44 28" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round" aria-hidden="true"><path d="M22 2c5 6 6 13 0 21-6-8-5-15 0-21z"/><path d="M22 23C14 22 9 16 9 8c6 1 9 4 10.500 8M22 23c8-1 13-7 13-15-6 1-9 4-10.500 8"/><path d="M22 23C13 25 5 22 2 15c4-1 7-.5 9.500 1M22 23c9 2 17-1 20-8-4-1-7-.5-9.500 1"/></svg>';
+$('#lvp').textContent=on?'Loved by families':'Our promise';$('#lvs').textContent=on?'Kind words from the families we have made vizhas for.':'Three things we tell every family before they order.';
+const L=on?R.slice(0,3).map(r=>[r.fn,'“'+r.q+'”',r.n,r.city]):[['Before we print','Design-a first WhatsApp-la anuppuvom. Neenga ok sonna thaan print.'],['Tamil or English','Wording theriyala na kavala padaatheenga. Chat pannunga, sernthu ready pannidalam.'],['Changes','Oru per, oru date maathanuma? Print panna munnadi sollunga, maathi tharom.']];
+$('#lvc').innerHTML=L.map((r,i)=>`<figure class="card fade" style="transition-delay:${1.65+i*.15}s">${O}<span class="fnn"></span><blockquote><p${on?'':' lang="ta-Latn"'}></p></blockquote><figcaption class="who"><b></b><small></small></figcaption></figure>`).join('');
+$$('#lvc .card').forEach((c,i)=>{const r=L[i];c.querySelector('.fnn').textContent=r[0];c.querySelector('p').textContent=r[1];c.querySelector('.who b').textContent=r[2]||'Vizha team';c.querySelector('small').textContent=r[3]||''});
+if(!on)$$('a[href="#love"]').forEach(a=>a.textContent='Our promise');$('#love').setAttribute('aria-label',on?'Testimonials':'Our promise')}
 {const R=VZ.rs,fr=VZ.items.filter(i=>i.k==='digital'&&VZ.free.designs.includes(i.s)).map(i=>i.t).join(' and '),q0=Object.keys(VZ.sheets)[0];
 $('#faqs').innerHTML=[['Will I see the card before it is printed?','Yes. We send you the finished design on WhatsApp. Nothing is printed until you approve it.'],
  ['Can the card be in Tamil and English?','Yes. You can have Tamil, English or both. We finish the wording with you on WhatsApp.'],
  ['How many cards do I need to order?','Our price list starts at 100 cards, and the price of each card comes down as you order more. Need fewer? Ask us on WhatsApp.'],
+ ['How long does delivery take, and where do you deliver?',`About ${VZ.delivery.days} after you approve the design. ${VZ.delivery.area}. ${VZ.delivery.cost}`],
  ['Is the mobile invite really free?',`Yes, in three cases: with any printed order, for every engagement, and for ${fr} in any function they suit. Every other mobile invite is ${R(VZ.price.digital)}.`],
  ['Can I change the pictures or colours on a card?','Yes. Every word and picture inside can be changed or removed. Tell us what you want when you order.'],
  ['How is an album priced?',`By the sheet, from ${q0} sheets. The rate starts at ${R(VZ.sheets[q0])} a sheet and comes down to ${R(VZ.sheetLow())}. Size, cover and box are priced with you.`]].map(([a,b],i)=>`<details${i?'':' open'}><summary>${a}</summary><p>${b}</p></details>`).join('')}
 if(!VZ.samplePrices)$('#sample').remove();
 $$('[data-to]').forEach(a=>{const t=a.dataset.to,c=VZ.contact;if(t==='wa'){a.href=VZ.wa('Hi Vizha! I need an invitation for my function.');a.target='_blank';a.rel='noopener'}if(t==='em')a.href='mailto:'+c.email;if(t==='ig'&&c.instagram){a.href=c.instagram;a.target='_blank';a.rel='noopener'}});
-if(VZ.contact.whatsapp)$('#wan').textContent='+'+VZ.contact.whatsapp;
+if(VZ.contact.whatsapp)$('#wan').textContent=VZ.phoneShow(VZ.contact.whatsapp);
+if(!VZ.contact.instagram)$$('[data-to=ig]').forEach(a=>(a.closest('li')||a).remove());
 
 /* ---------- enquiry form ---------- */
 const OPTS=CREATE.map(c=>[c.k,c.n]);
