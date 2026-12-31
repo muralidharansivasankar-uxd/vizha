@@ -198,9 +198,6 @@ html.ld-hold header .wm{animation:none;opacity:0}
 .ways h3{font-size:20px;font-weight:500;letter-spacing:-.01em}
 .ways p{font-size:15px;color:var(--ink-2);margin-top:6px;max-width:32ch}
 .ways .k{font-size:13px;font-weight:500;color:var(--red);margin-bottom:14px;display:block}
-.wide{margin-top:clamp(56px,7vw,96px);height:clamp(260px,38vw,520px);border-radius:8px;overflow:hidden;position:relative;clip-path:inset(12% 8% 12% 8% round 8px);transition:clip-path 1.4s var(--ease)}
-.wide.in{clip-path:inset(0 0 0 0 round 8px)}
-.wide div{position:absolute;inset:-8% 0;background:url(assets/temple-painting.jpg) 70% 60%/cover;will-change:transform}
 
 /* ---------- what we create ---------- */
 .styles .top{display:flex;justify-content:space-between;align-items:end;gap:30px;flex-wrap:wrap}
@@ -456,7 +453,7 @@ form.sent .done{display:block}form.sent .fields{display:none}
 @media (max-width:600px){
   .kgrid,.kgrid.v-small{grid-template-columns:repeat(2,minmax(0,1fr))}.kgrid.v-large,.kgrid.v-list,.kgrid.alb.v-large,.kgrid.alb.v-small{grid-template-columns:1fr}.ktool .grp button{padding:0 16px;height:44px}.ktool .rt{width:100%;justify-content:space-between}
   .krow .rg{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:62vw;overflow-x:auto;scroll-snap-type:x mandatory;margin-right:calc(var(--pad) * -1);padding-right:var(--pad);scrollbar-width:none}.krow .rg::-webkit-scrollbar{display:none}.krow .rg .kc{scroll-snap-align:start}.krow .rh span{display:none}.kc .pr{flex-direction:column;gap:2px}
-  #story{height:300vh}.band{padding-top:60px;padding-bottom:60px}.krow.ki{display:none}.krow.ki+.krow{margin-top:0}.wide{height:210px;margin-top:40px}
+  #story{height:300vh}.band{padding-top:60px;padding-bottom:60px}.krow.ki{display:none}.krow.ki+.krow{margin-top:0}
   .ways{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;margin:36px calc(var(--pad)*-1) 0;padding:24px var(--pad) 4px;scrollbar-width:none}.ways::-webkit-scrollbar,.love .cards::-webkit-scrollbar{display:none}.ways>div{flex:0 0 68vw;scroll-snap-align:start;scroll-margin-left:var(--pad)}
   .love .cards{display:flex!important;max-width:none!important;width:100vw;margin-inline:calc(50% - 50vw);margin-top:34px;padding:16px 9vw 44px;gap:16px!important;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}.love .card{flex:0 0 78vw;scroll-snap-align:center}
   .faq .wrap{gap:22px!important}.enq{gap:30px!important}.contact{margin-top:18px!important;gap:0!important}.contact a{padding:12px 0!important}.intro .stmt{max-width:none}
@@ -617,7 +614,6 @@ function end(hwm){
       <div class="rv d1"><span class="k">Digital invitations</span><h3>Edit it yourself</h3><p>Change the words, colours, artwork and photo, in Tamil or English.</p></div>
       <div class="rv d2"><span class="k">Website invites</span><h3>Five short steps</h3><p>One link with your events, maps, countdown and RSVP, greeting each guest by name.</p></div>
     </div>
-    <div class="wide rv" id="wide"><div></div></div>
   </div>
 </section>
 
@@ -922,8 +918,6 @@ const stmt=$('#stmt'), HL=['celebration.','function,','paint','story.'];
 stmt.innerHTML=stmt.textContent.split(' ').map(w=>`<span class="w${HL.includes(w)?' hl':''}">${w}</span>`).join(' ');
 const sw=$$('#stmt .w');
 function stmtP(){const r=stmt.getBoundingClientRect(),p=clamp((innerHeight*.85-r.top)/(r.height+innerHeight*.35));const n=Math.round(p*sw.length);sw.forEach((w,i)=>w.classList.toggle('on',i<n))}
-const wide=$('#wide div');
-function wideP(){const r=wide.parentElement.getBoundingClientRect();wide.style.transform=`translateY(${(r.top/innerHeight-.5)*-50}px)`}
 
 /* ---------- what we create + cursor peek ---------- */
 $$('.slist').forEach(L=>L.innerHTML=CREATE.map((c,i)=>`<a class="srow" href="#work" data-k="${c.k}" data-i="${i}"><img class="thumb" src="${im(c.i)}" alt=""><h3>${c.n}</h3>
@@ -1075,7 +1069,7 @@ const rio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.tar
 $$('.rv').forEach(el=>rio.observe(el));
 
 const navA=$$('.hnav a');function navP(){let c='';for(const a of navA){const h=a.getAttribute('href'),el=$(h);if(el&&el.getBoundingClientRect().top<innerHeight*.4)c=h}navA.forEach(a=>a.classList.toggle('cur',a.getAttribute('href')===c))}
-function onScroll(){hdr();stmtP();wideP();navP()}
+function onScroll(){hdr();stmtP();navP()}
 addEventListener('scroll',onScroll,{passive:true});
 addEventListener('resize',()=>{layout();onScroll()});
 layout();{const u=new URLSearchParams(location.search),k=u.get('show'),f=u.get('for');if(k==='invites')location.replace(PP({for:f||'',q:u.get('q')||'',tag:u.get('tag')||'',price:u.get('price')||'',colour:(u.get('colour')||'').toLowerCase(),sort:u.get('sort')||''}));else renderCat(k&&VZ.cat[k]?k:'all',k==='album'?(AF[f]?f:'All'):VZ.fn[f]?f:'All',u.get('type'))}onScroll();if(/^#(work|printed|about|love|start)$/.test(location.hash))requestAnimationFrame(()=>$(location.hash).scrollIntoView());
