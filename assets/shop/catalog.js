@@ -13,7 +13,7 @@
   };
 
   /* the public team code from team.html. Final website links and clean downloads only work once this is filled in */
-  V.teamKey = '';
+  V.teamKey = 'BC0zTNM5eB1WG2uw_i9pqVa5CsWuEySbuzXEEGeKBoXhVDM0Xsc4j3_neNg4YE9qyqztwxy0snobYGrbmE35nAc';
 
   /* ---------- 2. prices (SAMPLE FIGURES, replace with real ones) ---------- */
   V.samplePrices = true;        // set to false once the prices below are real; hides the "sample prices" note
