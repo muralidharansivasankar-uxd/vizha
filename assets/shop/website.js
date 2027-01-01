@@ -41,14 +41,14 @@
         '<div class="box"><h2>Website link</h2><p class="hint">Opens for every guest, with no preview marks.</p><div class="lk"><input class="inp" id="lnk" readonly aria-label="Final website link"><button class="btn two sm" type="button" data-x="copy">Copy</button></div><a class="btn two sm" id="try" target="_blank" rel="noopener" href="#">Open the website</a></div>' +
         '<div class="box"><h2>Guest name page</h2><p class="hint">Send this too. The family adds their guests’ names there and gets a “Dear …” link for each one.</p><div class="lk" style="margin:0"><input class="inp" id="glk" readonly aria-label="Guest name page link"><button class="btn two sm" type="button" data-x="copyg">Copy</button></div></div>';
       return '<h1>Order your website</h1><p class="hint">Check everything in the preview once more. We send the working link after payment.</p>' + warn +
-        '<div class="box"><h2>' + item.t + ', ' + VZ.rs(PR) + '</h2><ol class="ol"><li>Send us your website on WhatsApp.</li><li>We check it with you and share the payment details.</li><li>You get the final link, and a page to greet each guest by name.</li></ol></div>' +
+        '<div class="box"><h2>' + VZ.name(item, W.kind) + ', ' + VZ.rs(PR) + '</h2><ol class="ol"><li>Send us your website on WhatsApp.</li><li>We check it with you and share the payment details.</li><li>You get the final link, and a page to greet each guest by name.</li></ol></div>' +
         VZ.phoneField('o-wa') + '<a class="btn wide" id="ord" target="_blank" rel="noopener" href="#">Order on WhatsApp, ' + VZ.rs(PR) + '</a>';
     }];
   async function link(edit) { var w = clean(); if (edit) { w.smp = W.smp; return new URL('website.html?t=' + item.s + '#', location.href).href + await VZ.pack(w); } return new URL('invite.html#', location.href).href + await VZ.sign(await VZ.pack(w)); }
   async function share() {
     if (OWNER) { var u = await link(); if (step !== 4) return; $('#lnk').value = u; $('#try').href = u; $('#glk').value = u.replace('invite.html', 'guests.html'); return; }
     var ed = await link(1); if (step !== 4) return; var f = W.ev[0] || {};
-    var msg = function (n) { return VZ.wa('Hi Vizha! I want to order this website invite.\n\nDesign: ' + item.t + ' (' + VZ.fn[W.kind].n + ')\nPrice: ' + VZ.rs(PR) + (WITH ? ', with my printed cards, ' + WITH.t : '') + '\nName: ' + W.a + (K().two ? ' & ' + W.b : '') + '\nWhatsApp: ' + VZ.phoneShow(n) + '\nMain event: ' + [f.n, VZ.date(f.d), VZ.time(f.t)].filter(Boolean).join(', ') + '\n\nFor the Vizha team: ' + ed); };
+    var msg = function (n) { return VZ.wa('Hi Vizha! I want to order this website invite.\n\nDesign: ' + VZ.name(item, W.kind) + '\nPrice: ' + VZ.rs(PR) + (WITH ? ', with my printed cards, ' + WITH.t : '') + '\nName: ' + W.a + (K().two ? ' & ' + W.b : '') + '\nWhatsApp: ' + VZ.phoneShow(n) + '\nMain event: ' + [f.n, VZ.date(f.d), VZ.time(f.t)].filter(Boolean).join(', ') + '\n\nFor the Vizha team: ' + ed); };
     $('#ord').addEventListener('click', function (e) { var n = VZ.needPhone('o-wa'); if (n) this.href = msg(n); else e.preventDefault(); });
   }
   function show(focus) {

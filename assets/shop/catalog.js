@@ -92,13 +92,15 @@
   };
 
   /* ---------- 4. categories ---------- */
+  /* the menu: k category, i picture in assets/s/, t small label. The line in the menu is m in V.cat */
+  V.create = [{ k: 'invites', i: 'kumkum-garden', t: ['Tamil and English'] }, { k: 'digital', i: 'digital', t: ['Free with printed cards'] }, { k: 'video', i: 'video-oonjal', t: ['Your names inside'] }, { k: 'web', i: 'website', t: ['One link to share'] }, { k: 'album', i: 'album', t: ['From your photos'] }, { k: 'extras', i: 'extras', t: ['Match your card'] }];
   V.cat = {
-    invites: { n: 'Printed invitations', d: 'Choose a card and how many you need. Send us your details on WhatsApp and we print them.', unit: 'card', cta: 'See prices' },
-    digital: { n: 'Digital invitations', d: 'All details on one page, in two versions. Change the names, colours and artwork yourself. Free for every engagement, and two designs are free for every function.', cta: 'Edit this design', custom: ['A mobile invite drawn for your family.', 'Tell us the colours, artwork and wording you have in mind, in Tamil or English. We send a price first, and a first design to check before anything is final.'] },
-    web:     { n: 'Website invites', d: 'Answer a few steps and get one link with your events, maps, countdown and RSVP.', cta: 'Make it yours', custom: ['A website designed around your vizha.', 'Your photographs, your story and your events, laid out for you. Tell us what you want and we send a price before we start.'] },
-    video:   { n: 'Video invitations', d: 'Type your names, date and venue, and watch them move inside the video. Order it and we send the full HD video for WhatsApp and Instagram.', cta: 'Put your names in', custom: ['A video made for your family.', 'Your own photos, your likeness or a story of your own. Tell us what you have in mind. We send a price first, and a first look to check before anything is final.'] },
-    album:   { n: 'Album design', d: 'Every album is designed for you, from your own photographs. See the styles we work in, then choose how many sheets you need.' },
-    extras:  { n: 'Wedding extras', d: 'Welcome boards, thank you cards and gift boxes that match your invitation.', cta: 'See prices', custom: ['Extras made just for your function.', 'Need another size, another item, or a theme of your own? Tell us what you need and how many. We send a price before we start.'] }
+    invites: { n: 'Printed invitations', m: 'Choose a card and how many. We print them.', d: 'Choose a card and how many you need. Send us your details on WhatsApp and we print them.', unit: 'card', cta: 'See prices' },
+    digital: { n: 'Digital invitations', m: 'Change the words, colours and artwork yourself.', d: 'All details on one page, in two versions. Change the names, colours and artwork yourself. Free for every engagement, and two designs are free for every function.', cta: 'Edit this design', custom: ['A mobile invite drawn for your family.', 'Tell us the colours, artwork and wording you have in mind, in Tamil or English. We send a price first, and a first design to check before anything is final.'] },
+    web:     { n: 'Website invites', m: 'One link with events, maps, countdown and RSVP.', d: 'Answer a few steps and get one link with your events, maps, countdown and RSVP.', cta: 'Make it yours', custom: ['A website designed around your vizha.', 'Your photographs, your story and your events, laid out for you. Tell us what you want and we send a price before we start.'] },
+    video:   { n: 'Video invitations', m: 'See your own names moving inside the video.', d: 'Type your names, date and venue, and watch them move inside the video. Order it and we send the full HD video for WhatsApp and Instagram.', cta: 'Put your names in', custom: ['A video made for your family.', 'Your own photos, your likeness or a story of your own. Tell us what you have in mind. We send a price first, and a first look to check before anything is final.'] },
+    album:   { n: 'Album design', m: 'Designed for you, from your photographs.', d: 'Every album is designed for you, from your own photographs. See the styles we work in, then choose how many sheets you need.' },
+    extras:  { n: 'Wedding extras', m: 'Boards, thank you cards and gift boxes to match.', d: 'Welcome boards, thank you cards and gift boxes that match your invitation.', cta: 'See prices', custom: ['Extras made just for your function.', 'Need another size, another item, or a theme of your own? Tell us what you need and how many. We send a price before we start.'] }
   };
 
   /* ---------- 5. designs ----------
@@ -208,13 +210,13 @@
     { k: 'digital', s: 'peacock-and-kolam', t: 'Peacock and kolam', fn: ['wedding', 'engagement', 'kaathani', 'valaikappu', 'manjal'], tags: ['Illustrated', 'Peacock', 'Marigold'] },
 
     // Video invites. The words are drawn live in video.html, and each one has files in assets/video/
-    { k: 'video', s: 'vidiyal', t: 'Vidiyal', l: 'Wedding, from starry night to sunrise', fn: ['wedding'], im: ['video-vidiyal.webp'], tags: ['Video', 'Temple tank', 'Gopuram', 'Lotus', 'Muhurtham', 'Hindu', '31 seconds'],
+    { k: 'video', s: 'vidiyal', t: 'Vidiyal', l: 'From starry night to sunrise', fn: ['wedding'], im: ['video-vidiyal.webp'], tags: ['Video', 'Temple tank', 'Gopuram', 'Lotus', 'Muhurtham', 'Hindu', '31 seconds'],
       d: 'A wedding day from a starry night to sunrise over a temple tank. A lotus opens for the muhurtham, and sky lanterns rise at the end. 31 seconds with music.' },
-    { k: 'video', s: 'oonjal', t: 'Oonjal', l: 'Engagement on a flower swing', fn: ['engagement'], im: ['video-oonjal.webp'], tags: ['Video', 'Oonjal', 'Swing', 'Pillaiyar', 'Lamps', 'Rings', 'Nichayathartham', 'Hindu', '31 seconds'],
+    { k: 'video', s: 'oonjal', t: 'Oonjal', l: 'On a flower swing', fn: ['engagement'], im: ['video-oonjal.webp'], tags: ['Video', 'Oonjal', 'Swing', 'Pillaiyar', 'Lamps', 'Rings', 'Nichayathartham', 'Hindu', '31 seconds'],
       d: 'A wall of oil lamps lights up, a kolam draws itself, and each letter of your name hangs on a flower string. 31 seconds with music.' },
-    { k: 'video', s: 'vaanam', t: 'Vaanam', l: 'First birthday in the clouds', fn: ['birthday'], im: ['video-vaanam.webp'], tags: ['Video', 'Kids', 'Balloons', 'Elephant', 'Rainbow', 'Clouds', 'Girl', 'Boy', 'Any religion', '31 seconds'],
+    { k: 'video', s: 'vaanam', t: 'Vaanam', l: 'Balloons in the clouds', fn: ['birthday'], im: ['video-vaanam.webp'], tags: ['Video', 'Kids', 'Balloons', 'Elephant', 'Rainbow', 'Clouds', 'Girl', 'Boy', 'Any religion', '31 seconds'],
       d: 'Balloons carry your child’s name into the sky, with a baby elephant and a house in the clouds. Choose a girl or a boy. 31 seconds with music.' },
-    { k: 'video', s: 'pudhumanai', t: 'Pudhumanai', l: 'House warming with pongal pot', fn: ['housewarming'], im: ['video-pudhumanai.webp'], tags: ['Video', 'Pillaiyar', 'Milk boiling', 'Kolam', 'Kalasam', 'Grihapravesam', 'Hindu', '21 seconds'],
+    { k: 'video', s: 'pudhumanai', t: 'Pudhumanai', l: 'Milk boiling in a pongal pot', fn: ['housewarming'], im: ['video-pudhumanai.webp'], tags: ['Video', 'Pillaiyar', 'Milk boiling', 'Kolam', 'Kalasam', 'Grihapravesam', 'Hindu', '21 seconds'],
       d: 'Pillaiyar, a pot of milk boiling over and a sunlit doorway, in turmeric yellow. 21 seconds with music.' },
 
     // Scroll websites. live: 1 means the finished invitation is in scroll/<s>/ and opens from theme.html
@@ -303,6 +305,8 @@
   };
   /* mobile invite pictures: one for each function the design suits, made with that function's own words */
   var infn = function (i, fn) { return i.fn.indexOf(fn) >= 0 ? fn : i.fn[0]; };
+  /* the name people see: function first, then the theme, such as Engagement: Oonjal. Printed cards and extras keep the theme name alone */
+  V.name = function (i, fn) { return i.k === 'digital' || i.k === 'video' || i.k === 'web' ? V.fn[infn(i, fn)].n + ': ' + i.t : i.t; };
   V.mini = function (i, fn) { return 'assets/thumbs/full-' + i.s + '-' + infn(i, fn) + '.webp'; };
   V.pic = function (i, fn) { return i.k === 'invites' ? 'assets/s/' + i.s + '.webp' : i.im ? 'assets/s/' + i.im[0] : 'assets/thumbs/' + i.k + '-' + i.s + '-' + infn(i, fn) + '.webp'; };
   V.big = function (i, n) { return (i.k === 'invites' ? 'assets/cards/' : 'assets/s/') + i.im[n || 0]; };

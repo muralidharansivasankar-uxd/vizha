@@ -18,7 +18,7 @@ const words = v => { const o = JSON.parse(JSON.stringify(v, (k, x) => typeof x =
 const own = () => Object.keys(INVITE.sample).some(k => k !== 'show' && JSON.stringify(V.data[k]) !== JSON.stringify(INVITE.sample[k]));
 async function orderLink() {
   const c = V.data.couple, w = words(V.data), any = Object.keys(w).length, link = any ? location.href.replace(/[?#].*/, '') + '#d=' + await VZ.pack(w) : '';
-  return VZ.wa(`Hi Vizha! I want to order this website invite.\n\nDesign: ${item.t}\nPrice: ${VZ.rs(VZ.price.web)}\nNames: ${[c.one, c.two].filter(Boolean).join(' & ')}\nDate: ${VZ.date(c.date)}\n\nI will send my photos and details file in this chat.${link ? `\n\nFor the Vizha team: ${link}` : ''}`);
+  return VZ.wa(`Hi Vizha! I want to order this website invite.\n\nDesign: ${VZ.name(item)}\nPrice: ${VZ.rs(VZ.price.web)}\nNames: ${[c.one, c.two].filter(Boolean).join(' & ')}\nDate: ${VZ.date(c.date)}\n\nI will send my photos and details file in this chat.${link ? `\n\nFor the Vizha team: ${link}` : ''}`);
 }
 
 V.ready.then(async loaded => {

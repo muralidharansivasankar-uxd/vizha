@@ -130,9 +130,9 @@
 
   /* ---------- page ---------- */
   var esc = function (t) { return String(t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }, PR = V.rs(V.price.video);
-  document.title = it.t + ', video invitation | Vizha';
+  document.title = V.name(it) + ', video invitation | Vizha';
   function form() {
-    var h = '<p class="label">Video invitation</p><h1>' + it.t + '</h1><p class="hint">' + it.d + '</p><p class="pr1"><b>' + PR + '</b><s aria-label="regular price">' + V.rs(V.regular.video) + '</s>' + V.badge(it) + '</p><p class="hint">' + V.offerName + '. ' + V.rs(V.regular.video) + ' after the offer.</p><div id="team"></div>';
+    var h = '<p class="label">Video invitation</p><h1>' + V.name(it) + '</h1><p class="hint">' + it.d + '</p><p class="pr1"><b>' + PR + '</b><s aria-label="regular price">' + V.rs(V.regular.video) + '</s>' + V.badge(it) + '</p><p class="hint">' + V.offerName + '. ' + V.rs(V.regular.video) + ' after the offer.</p><div id="team"></div>';
     D.scenes.forEach(function (n, s) {
       var F = D.fields.filter(function (f) { return f[3] === s; }); h += '<h2 class="g"><span>' + n + '</span><button type="button" data-go="' + s + '">Show this scene</button></h2>';
       if (D.child && s === 1) h += '<div class="seg" role="group" aria-label="Picture"><button type="button" data-ch="girl" aria-pressed="' + (child === 'girl') + '">Girl</button><button type="button" data-ch="boy" aria-pressed="' + (child === 'boy') + '">Boy</button></div>';
@@ -143,7 +143,7 @@
   }
   form();
   $('#vp').innerHTML = '<div class="scn" id="scn"><video id="vid" playsinline muted loop preload="auto" poster="assets/video/' + it.s + '.webp" disablepictureinpicture controlslist="nodownload"></video><canvas id="cv" width="' + W0 + '" height="' + H0 + '" aria-hidden="true"></canvas><button class="pl" type="button" id="pl" aria-label="Play the video"><i><svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg></i></button></div><div class="vc"><button class="btn two sm" type="button" id="snd" aria-pressed="false">Sound on</button><input type="range" id="bar" min="0" max="31" step="0.04" value="0" aria-label="Place in the video"></div>';
-  $('#oth').innerHTML = '<div class="in"><h2>Other videos</h2><div class="og">' + L.filter(function (i) { return i !== it; }).map(function (i) { return '<a href="' + V.href(i) + '"><img src="' + V.big(i) + '" alt="" loading="lazy"><b>' + i.t + '</b><span>' + V.line(i) + '</span></a>'; }).join('') + '</div></div>';
+  $('#oth').innerHTML = '<div class="in"><h2>Other videos</h2><div class="og">' + L.filter(function (i) { return i !== it; }).map(function (i) { return '<a href="' + V.href(i) + '"><img src="' + V.big(i) + '" alt="" loading="lazy"><b>' + V.name(i) + '</b><span>' + V.line(i) + '</span></a>'; }).join('') + '</div></div>';
   var vid = $('#vid'), scn = $('#scn'), bar = $('#bar'); cv = $('#cv'); cx = cv.getContext('2d'); V.guard($('#vp'));
   function show(t) { paint(cx, t === undefined ? vid.currentTime : t, 1, true); if (document.activeElement !== bar || !vid.paused) bar.value = vid.currentTime; }
   var want = 0; // where to go once a newly chosen video has loaded
@@ -169,7 +169,7 @@
   bar.oninput = function () { seekTo(+bar.value); };
 
   /* what the Mac tool reads. The labels must stay the same as in Details.txt */
-  function details() { return '# VIZHA VIDEO: ' + it.t + '. Save this as Details.txt in the video’s folder, then double-click "Make video.command"\n\n' + (D.child ? 'Child = ' + child + '\n' : '') + D.fields.map(function (f) { return f[1] + ' = ' + data[f[0]]; }).join('\n') + '\n'; }
+  function details() { return '# VIZHA VIDEO: ' + V.name(it) + '. Save this as Details.txt in the video’s folder, then double-click "Make video.command"\n\n' + (D.child ? 'Child = ' + child + '\n' : '') + D.fields.map(function (f) { return f[1] + ' = ' + data[f[0]]; }).join('\n') + '\n'; }
   $('#form').addEventListener('click', async function (e) {
     var b = e.target.closest('button'); if (!b) return;
     if (b.dataset.go) { still(+b.dataset.go); if (innerWidth <= 960) return; }
@@ -177,7 +177,7 @@
     if (b.id === 'go') {
       var n = V.needPhone('v-wa'); if (!n) return; var w = window.open('', '_blank'), o = save(), link = location.href.replace(/[?#].*/, '') + '?t=' + it.s + '#d=' + await V.pack(o);
       var same = D.fields.filter(function (f) { return f[2] && data[f[0]] === f[2] && /^(bride_name|groom_name|child_name|family|age|day|date|month_year|time|pot_time|lunch|reception_line|venue_name|venue_place|closing_date)$/.test(f[0]); }).map(function (f) { return f[1]; });
-      var u = V.wa('Hi Vizha! I want to order this video invite.\n\nDesign: ' + it.t + '\nPrice: ' + PR + '\n\n' + (D.child ? 'Picture: ' + child + '\n' : '') + D.fields.filter(function (f) { return data[f[0]]; }).map(function (f) { return f[1] + ': ' + data[f[0]]; }).join('\n') + (same.length ? '\n\nStill the sample words, please check: ' + same.join(', ') : '') + '\n\nMy WhatsApp: ' + V.phoneShow(n) + '\n\nFor the Vizha team: ' + link);
+      var u = V.wa('Hi Vizha! I want to order this video invite.\n\nDesign: ' + V.name(it) + '\nPrice: ' + PR + '\n\n' + (D.child ? 'Picture: ' + child + '\n' : '') + D.fields.filter(function (f) { return data[f[0]]; }).map(function (f) { return f[1] + ': ' + data[f[0]]; }).join('\n') + (same.length ? '\n\nStill the sample words, please check: ' + same.join(', ') : '') + '\n\nMy WhatsApp: ' + V.phoneShow(n) + '\n\nFor the Vizha team: ' + link);
       if (w) { w.opener = null; w.location = u; } else location.href = u;
     }
     if (b.id === 't-file') { var a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([details()], { type: 'text/plain' })); a.download = 'Details.txt'; a.click(); toast('Details.txt downloaded'); }

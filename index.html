@@ -15,6 +15,7 @@
 <link rel="preload" href="assets/fonts/Flaviotte.woff2" as="font" type="font/woff2" crossorigin>
 <script>try{if(!sessionStorage.vz)document.documentElement.classList.add('ld','ld-hold');sessionStorage.vz=1}catch(e){}</script>
 <link rel="stylesheet" href="assets/shop/site.css">
+<link rel="stylesheet" href="assets/shop/menu.css">
 <style>
 @font-face{font-family:"Vizha Deepam";src:url(assets/fonts/VizhaDeepam-Variable.woff2) format("woff2");font-weight:300 700;font-style:normal;font-display:swap}
 @font-face{font-family:"Arima Tamil";src:url(assets/fonts/arima-tamil-400.woff2) format("woff2");font-weight:400;font-display:swap;unicode-range:U+0964-0965,U+0B80-0BFF,U+200C-200D,U+25CC}
@@ -67,56 +68,9 @@ html.menu header{color:var(--cream)!important;height:76px}
 html.menu header::before{opacity:0!important}
 header .wm{font:400 clamp(22px,1.9vw,27px)/1 var(--logo);letter-spacing:.16em;white-space:nowrap;opacity:0;animation:fadeIn 1.2s .2s var(--ease) forwards}
 header .acts{display:flex;align-items:center;gap:8px}
-#mbtn .lb{display:grid;overflow:hidden;height:1.2em;line-height:1.2em}
-#mbtn .lb span{grid-area:1/1;transition:transform .55s var(--ease)}
-#mbtn .lb span+span{transform:translateY(110%)}
-/* header links + mega menu */
-.hnav{display:flex;align-items:center;gap:clamp(18px,2.2vw,34px);margin:0 auto}
-.hnav a,.hnav button{display:inline-flex;align-items:center;gap:8px;height:40px;font-size:15px;font-weight:500;white-space:nowrap;position:relative}
-.hnav a::after,.hnav button::after{content:"";position:absolute;left:0;right:0;bottom:7px;height:1px;background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform .45s var(--ease)}
-.hnav a:hover::after,.hnav button:hover::after,.hnav a.cur::after,.hnav [aria-expanded=true]::after{transform:none}
-.hnav svg{transition:transform .4s var(--ease)}.hnav [aria-expanded=true] svg{transform:scaleY(-1)}
-#mbtn{display:none}
-#mega{position:fixed;inset:0;z-index:56;height:100vh;height:100dvh;overflow:hidden;padding:clamp(76px,10.5vh,112px) var(--pad) clamp(14px,3vh,36px);color:var(--cream);visibility:hidden;clip-path:inset(0 0 100% 0);transition:clip-path .6s cubic-bezier(.7,0,.2,1),visibility 0s .6s}
-html.mega{overflow:hidden}html.mega #mega{visibility:visible;clip-path:inset(0);transition:clip-path .75s cubic-bezier(.7,0,.2,1)}
-html.mega header{color:var(--cream)!important;height:76px}html.mega header::before{opacity:0!important}
-/* always exactly one screen: the five rows share whatever height is left */
-#mega .wrap{height:100%;display:flex;flex-direction:column;min-height:0}
-#mega .top{flex:none;flex-wrap:nowrap}#mega .top .lead{flex:0 1 330px;font-size:15px}
-#mega h2.t{margin-top:clamp(4px,1.2vh,14px);font-size:clamp(26px,min(3.7vw,6.2vh),54px);text-wrap:nowrap}
-#mega .slist{flex:1;min-height:0;margin-top:clamp(12px,3vh,40px);display:grid;grid-template-rows:repeat(5,minmax(0,1fr))}
-#mega .srow{padding:0;min-height:0}#mega .srow:last-child{border-bottom:0}
-#mega .srow h3{font-size:clamp(22px,min(3.05vw,5.1vh),50px)}#mega .stags{margin-top:clamp(4px,.9vh,10px)}#mega .srow p{line-height:1.4;font-size:clamp(13px,1.9vh,15px)}
-#mega .srow .go{width:clamp(36px,5.6vh,48px);height:clamp(36px,5.6vh,48px)}
-@media (max-height:640px){#mega .top .lead{display:none}#mega .srow p{display:none}#mega .stags{margin-top:0}}
-.scrimm{position:fixed;inset:0;z-index:54;background:rgba(34,5,10,.5);opacity:0;visibility:hidden;transition:opacity .4s,visibility 0s .4s}html.mega .scrimm{opacity:1;visibility:visible;transition:opacity .4s}
-#peek{z-index:70}
-#menu .mfive .slist{margin:0}
-#menu .mlist{margin-top:26px!important}
-@media (max-width:1040px){.hnav{display:none}#mbtn{display:inline-flex}#mega,.scrimm{display:none}}
-html.menu #mbtn .lb span:first-child{transform:translateY(-110%)}
-html.menu #mbtn .lb span+span{transform:none}
 @media (max-width:560px){header .acts .go{display:none}}
 @keyframes fadeIn{from{opacity:0}to{opacity:1}}
 
-/* ---------- full-screen menu (minimal) ---------- */
-html.menu{overflow:hidden}
-#menu{position:fixed;inset:0;z-index:55;display:flex;flex-direction:column;justify-content:space-between;padding:84px var(--pad) 0;color:var(--cream);overflow:hidden auto;
-  background:#22050A;opacity:0;visibility:hidden;clip-path:inset(0 0 100% 0);
-  transition:clip-path .9s cubic-bezier(.7,0,.2,1) .15s,opacity .4s ease .5s,visibility 0s 1.05s}
-html.menu #menu{opacity:1;visibility:visible;clip-path:inset(0);transition:clip-path 1.05s cubic-bezier(.7,0,.2,1),opacity .2s ease}
-#menu ul{list-style:none;padding:0;margin:0}
-.mk{display:block;overflow:hidden;padding-bottom:.08em}
-.mi{display:block;opacity:0;transform:translateY(60%);transition:opacity .35s ease,transform .5s cubic-bezier(.5,0,.75,0)}
-html.menu .mi{opacity:1;transform:none;transition:opacity .9s ease calc(.45s + var(--d,0) * 70ms),transform 1.2s cubic-bezier(.16,1,.3,1) calc(.4s + var(--d,0) * 70ms)}
-.mlist a{display:inline-block;padding:.12em 0;font:400 clamp(26px,3.4vw,40px)/1.15 var(--head);transition:opacity .5s ease,color .5s ease}
-.mlist:hover a{opacity:.32}
-.mlist a:hover,.mlist a:focus-visible{opacity:1;color:var(--cream)}
-.mlist a.cur{color:var(--gold)}
-.mfoot{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px 28px;margin-top:30px;padding:20px 0 24px;border-top:1px solid rgba(251,241,228,.1);
-  font:400 12px/1.4 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:rgba(251,241,228,.5)}
-.mfoot nav{display:flex;gap:26px}
-.mfoot a{color:rgba(251,241,228,.78);transition:color .3s}.mfoot a:hover{color:var(--gold)}
 
 
 /* ---------- page loader: minimal — wordmark + counter, wordmark hands off to header ---------- */
@@ -199,23 +153,6 @@ html.ld-hold header .wm{animation:none;opacity:0}
 .ways p{font-size:15px;color:var(--ink-2);margin-top:6px;max-width:32ch}
 .ways .k{font-size:13px;font-weight:500;color:var(--red);margin-bottom:14px;display:block}
 
-/* ---------- what we create ---------- */
-.styles .top{display:flex;justify-content:space-between;align-items:end;gap:30px;flex-wrap:wrap}
-.slist{margin-top:clamp(40px,5vw,72px);border-top:1px solid rgba(251,241,228,.2)}
-.srow{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) auto;align-items:center;gap:24px;padding:clamp(18px,2.2vw,30px) 0;border-bottom:1px solid rgba(251,241,228,.2);position:relative;cursor:pointer}
-.srow h3{font-size:clamp(28px,3.8vw,58px);font-weight:400;letter-spacing:-.03em;line-height:1;transition:transform .6s var(--ease),color .4s}
-.srow p{font-size:15px;opacity:.7;max-width:38ch;transition:opacity .4s}
-.stags{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
-.stags span{font-size:12px;font-weight:500;padding:3px 10px;border-radius:999px;box-shadow:inset 0 0 0 1px rgba(251,241,228,.35)}
-.srow .go{width:48px;height:48px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(251,241,228,.35);display:grid;place-items:center;transition:all .45s var(--ease)}
-.srow:hover h3{transform:translateX(18px);color:var(--lime)}
-.srow:hover .go{background:var(--lime);color:var(--ink);box-shadow:none;transform:rotate(-45deg)}
-.srow .thumb{display:none}
-.slist:hover .srow:not(:hover) p{opacity:.35}
-.peek{position:fixed;left:0;top:0;z-index:30;width:clamp(176px,16vw,240px);aspect-ratio:4/5;border-radius:8px;overflow:hidden;pointer-events:none;opacity:0;transform:translate(-50%,-50%) scale(.6);transition:opacity .35s,transform .5s var(--ease);box-shadow:0 30px 60px -20px rgba(0,0,0,.6)}
-.peek.show{opacity:1;transform:translate(-50%,-50%) scale(1)}
-.peek img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .4s}
-.peek img.on{opacity:1}
 
 /* ---------- templates and recent work ---------- */
 .ktop{display:flex;justify-content:space-between;align-items:end;gap:30px;flex-wrap:wrap}
@@ -439,14 +376,6 @@ form.sent .done{display:block}form.sent .fields{display:none}
 @media (max-width:900px){
   .intro .stmt{max-width:34ch}
   .enq{grid-template-columns:1fr}
-  .srow{grid-template-columns:auto minmax(0,1fr) auto;gap:4px 16px}
-  .srow .thumb{grid-row:1/3}.srow h3{grid-column:2;grid-row:1;align-self:end}
-  .srow>div{grid-column:2;grid-row:2;align-self:start}.srow .stags{margin-top:6px}
-  .srow .go{grid-column:3;grid-row:1/3;width:40px;height:40px}
-  .srow p{display:none}
-  .srow .thumb{display:block;width:64px;height:64px;border-radius:6px;object-fit:cover}
-  .srow:hover h3{transform:none}
-  .peek{display:none}
 }
 @media (max-width:900px){.kpan{grid-template-columns:1fr}.kgrid.v-list{grid-template-columns:1fr}}
 @media (max-width:900px) and (min-width:601px){.kgrid.v-small{grid-template-columns:repeat(3,minmax(0,1fr))}.kgrid.v-large{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -541,22 +470,9 @@ function end(hwm){
     <a class="btn sm go" href="printed.html">Choose a card <span class="ar" aria-hidden="true">→</span></a>
   </div>
 </header>
-<div id="menu" aria-hidden="true" inert>
-  <div class="styles mfive"><div class="slist"></div></div>
-  <nav aria-label="Menu"><ul class="mlist"><li><span class="mk"><span class="mi" style="--d:1"><a href="printed.html">Printed cards</a></span></span></li><li><span class="mk"><span class="mi" style="--d:2"><a href="#work">All designs</a></span></span></li><li><span class="mk"><span class="mi" style="--d:3"><a href="#about">The studio</a></span></span></li><li><span class="mk"><span class="mi" style="--d:4"><a href="#love">Kind words</a></span></span></li><li><span class="mk"><span class="mi" style="--d:5"><a href="#start">Talk to us</a></span></span></li></ul></nav>
-  <div class="mfoot"><span class="mk"><span class="mi" style="--d:6"><nav aria-label="Contact"><a href="#" data-to="wa">WhatsApp</a><a href="#" data-to="ig">Instagram</a><a href="#" data-to="em">hello@vizha.in</a></nav></span></span><span class="mk"><span class="mi" style="--d:7">A design of love for every vizha</span></span></div>
-</div>
-
-<!-- what we create: opens from the header -->
-<div id="mega" class="tex styles" aria-hidden="true" inert>
-  <div class="wrap">
-    <div class="top">
-      <div><h2 class="t">Five ways to design your vizha.</h2></div>
-      <p class="lead">In print and on screen, with the price on every design. Choose one to see what we have.</p>
-    </div>
-    <div class="slist"></div>
-  </div>
-</div>
+<!-- the menus are filled in by assets/shop/menu.js -->
+<div id="menu" aria-hidden="true" inert></div>
+<div id="mega" class="styles" aria-hidden="true" inert></div>
 <div class="peek" id="peek" aria-hidden="true"></div>
 
 <main id="top">
@@ -708,6 +624,7 @@ function end(hwm){
 </footer>
 
 <script src="assets/shop/catalog.js"></script>
+<script src="assets/shop/menu.js"></script>
 <script>
 {
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
@@ -720,8 +637,7 @@ const AR='<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="cu
 const SVC=[ // six 20x15 pieces of the 60x30 pixel block → six cards, each picture in its own 1080 x 1350 shape
  'vinayagar-window','emerald-gopuram','vel-and-peacock','kumkum-garden','navy-kattam','peacock-and-kolam']
  .map((s,i)=>{const it=VZ.find('invites',s);return {t:it.t,d:VZ.priceHtml(it),off:VZ.badge(it),img:it.s,href:VZ.href(it),p:{x:(i%3)*20,y:Math.floor(i/3)*15,w:20,h:15}}});
-const CREATE=[ // names, prices and designs come from assets/shop/catalog.js
- {k:'invites',i:'kumkum-garden',t:['Tamil and English']},{k:'digital',i:'digital',t:['Free with printed cards']},{k:'video',i:'video-oonjal',t:['Your names inside']},{k:'web',i:'website',t:['One link to share']},{k:'album',i:'album',t:['From your photos']},{k:'extras',i:'extras',t:['Match your card']}]
+const CREATE=VZ.create // names, prices and designs come from assets/shop/catalog.js
  .map(c=>({...c,n:VZ.cat[c.k].n,d:VZ.cat[c.k].d,t:[VZ.catFrom(c.k),...c.t]}));
 const im=n=>`assets/s/${n}.webp`;
 {const L=VZ.items.filter(i=>i.k==='invites');$('#hpr').textContent=`Printed cards from ${VZ.rs(Math.min(...L.map(VZ.lowest)))}. Mobile invites ${VZ.rs(VZ.price.digital)}, and free for every engagement. Videos ${VZ.rs(VZ.price.video)}.`}
@@ -919,18 +835,8 @@ stmt.innerHTML=stmt.textContent.split(' ').map(w=>`<span class="w${HL.includes(w
 const sw=$$('#stmt .w');
 function stmtP(){const r=stmt.getBoundingClientRect(),p=clamp((innerHeight*.85-r.top)/(r.height+innerHeight*.35));const n=Math.round(p*sw.length);sw.forEach((w,i)=>w.classList.toggle('on',i<n))}
 
-/* ---------- what we create + cursor peek ---------- */
-$$('.slist').forEach(L=>L.innerHTML=CREATE.map((c,i)=>`<a class="srow" href="#work" data-k="${c.k}" data-i="${i}"><img class="thumb" src="${im(c.i)}" alt=""><h3>${c.n}</h3>
-  <div><p>${c.d}</p><div class="stags">${c.t.map(x=>`<span>${x}</span>`).join('')}</div></div><span class="go">${AR}</span></a>`).join(''));
-const peek=$('#peek');peek.innerHTML=CREATE.map(c=>`<img src="${im(c.i)}" alt="">`).join('');
-const pimgs=$$('#peek img');let tx=0,ty=0,qx=0,qy=0,pk=false;
-$$('.srow').forEach(r=>{
-  r.addEventListener('pointerenter',()=>{pimgs.forEach((im,j)=>im.classList.toggle('on',j==r.dataset.i));peek.classList.add('show');if(!pk){pk=true;loop()}});
-  r.addEventListener('pointerleave',()=>peek.classList.remove('show'));
-});
-addEventListener('pointermove',e=>{tx=e.clientX+150;ty=e.clientY},{passive:true});
-function loop(){qx+=(tx-qx)*.14;qy+=(ty-qy)*.14;const v=clamp((tx-qx)/40,-1,1)*8;
-  peek.style.left=qx+'px';peek.style.top=qy+'px';peek.style.rotate=v+'deg';requestAnimationFrame(loop)}
+/* ---------- what we create ---------- */
+const peek=$('#peek'); // rows, pictures and movement: assets/shop/menu.js
 
 /* ---------- templates and recent work ---------- */
 const ktabs=$('#ktabs'),kchips=$('#kchips'),kgrid=$('#kgrid'),ktitle=$('#ktitle'),kdesc=$('#kdesc');
@@ -939,7 +845,7 @@ ktabs.innerHTML=TABS.map(([k,n])=>`<button role="tab" data-k="${k}">${n}</button
 let cur='all',curF='All';
 const items=(k,f)=>VZ.items.filter(i=>i.k===k&&(f==='All'||i.fn.includes(f)));
 function card(i,f){const c=VZ.cat[i.k],h=VZ.href(i)+(f&&f!=='All'&&(i.k==='digital'||i.k==='web')?'&fn='+f:''),tag=f&&f!=='All'?VZ.fn[f].n:VZ.fn[i.fn[0]].n;
-  return `<a class="kc" href="${h}"><div class="im"><img src="${VZ.pic(i,f)}" alt="${i.t}, ${VZ.line(i)}" loading="lazy">${VZ.isFree(i,f)?VZ.freeBadge:VZ.badge(i)}<span class="cta">${AR}</span></div><h3>${i.t}</h3><p class="pr"><b${VZ.isFree(i,f)?' class="fr-t"':''}>${VZ.priceHtml(i,f)}</b><span>${i.ask?'See this card':c.cta}</span></p></a>`}
+  return `<a class="kc" href="${h}"><div class="im"><img src="${VZ.pic(i,f)}" alt="${VZ.name(i,f)}, ${VZ.line(i)}" loading="lazy">${VZ.isFree(i,f)?VZ.freeBadge:VZ.badge(i)}<span class="cta">${AR}</span></div><h3>${VZ.name(i,f)}</h3><p class="pr"><b${VZ.isFree(i,f)?' class="fr-t"':''}>${VZ.priceHtml(i,f)}</b><span>${i.ask?'See this card':c.cta}</span></p></a>`}
 const askMsg=f=>VZ.wa('Hi Vizha! I need help choosing a design'+(f&&f!=='All'?' for a '+VZ.fn[f].n.toLowerCase():'')+'.');
 const HELP=f=>`<a class="kc custom" href="${askMsg(f)}" target="_blank" rel="noopener"><div class="im"><b>Not sure? Ask us on WhatsApp.</b><i>${AR}</i></div><h3>Help me choose</h3><p>We reply in Tamil and English</p></a>`;
 /* groups inside a category: printed = search, sort and filters; digital, website, extras = Templates / Custom design; album = styles */
@@ -1028,7 +934,7 @@ $$('.hnav a,header .wm,header .go').forEach(a=>a.addEventListener('click',()=>se
 kgrid.addEventListener('click',e=>{const b=e.target.closest('[data-all]');if(b){if(b.dataset.all==='invites')location.href=PP({for:curF});else openCat(b.dataset.all,curF)}else if(e.target.closest('[data-g]'))switchCat(cur,curF,e.target.closest('[data-g]').dataset.g);else{const a=e.target.closest('.al');const s=e.target.closest('[data-sh]');if(s){SH=+s.dataset.sh;$('.shr').innerHTML=sheetBox();$(`[data-sh="${SH}"]`).focus()}if(a){e.preventDefault();openAlbum(a.dataset)}if(e.target.closest('[data-plan]'))planAlbum(curF,curG)}});
 /* pick up an invite the visitor already started on this device */
 {const k=VZ.store.keys().filter(x=>x.startsWith('draft:'))[0],it=k&&VZ.find('digital',k.slice(6)),w=!it&&VZ.store.get('web'),nm=d=>[d.a,d.b].filter(Boolean).join(' & ');
- if(it||w){const d=it?(VZ.store.get(k)||{}).f||{}:w;$('#resume').innerHTML=`<a class="resume" href="${it?VZ.href(it)+(VZ.store.get('with:'+it.s)?'&with='+VZ.store.get('with:'+it.s):''):'website.html'}"><img src="${it?VZ.mini(it,((VZ.store.get(k)||{}).kind)):im('website')}" alt=""><div><b></b><span>${it?it.t:'Website invite'}, saved on this device</span></div>${AR}</a>`;$('#resume b').textContent='Continue '+(nm(d)||'your invite')}}
+ if(it||w){const d=it?(VZ.store.get(k)||{}).f||{}:w;$('#resume').innerHTML=`<a class="resume" href="${it?VZ.href(it)+(VZ.store.get('with:'+it.s)?'&with='+VZ.store.get('with:'+it.s):''):'website.html'}"><img src="${it?VZ.mini(it,((VZ.store.get(k)||{}).kind)):im('website')}" alt=""><div><b></b><span>${it?VZ.name(it,(VZ.store.get(k)||{}).kind):'Website invite'}, saved on this device</span></div>${AR}</a>`;$('#resume b').textContent='Continue '+(nm(d)||'your invite')}}
 /* customer reviews from VZ.reviews. While any is a sample, the line under the heading says so */
 {const R=VZ.reviews.slice(0,3),S=R.some(r=>r.sample),O='<svg class="orn" viewBox="0 0 44 28" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round" aria-hidden="true"><path d="M22 2c5 6 6 13 0 21-6-8-5-15 0-21z"/><path d="M22 23C14 22 9 16 9 8c6 1 9 4 10.500 8M22 23c8-1 13-7 13-15-6 1-9 4-10.500 8"/><path d="M22 23C13 25 5 22 2 15c4-1 7-.5 9.500 1M22 23c9 2 17-1 20-8-4-1-7-.5-9.500 1"/></svg>';
 $('#lvp').textContent=S?'Customer reviews':'Loved by families';$('#lvs').textContent=S?'These are sample reviews. Real ones are coming soon.':'Kind words from the families we have made vizhas for.';

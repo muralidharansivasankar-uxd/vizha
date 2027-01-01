@@ -47,7 +47,7 @@
     OWNER = await VZ.isTeam();
     if (!doc) doc = fresh(slug, q.get('fn') && item.fn.indexOf(q.get('fn')) >= 0 ? q.get('fn') : null, q.get('lang'));
     if (D.sizes[q.get('size')]) doc.size = q.get('size');
-    $('#nm').textContent = item.t; tabsUI(); barUI(); sizeUI(); layout(); paneUI(); draw(); VZ.guard(view);
+    $('#nm').textContent = VZ.name(item, doc.kind); tabsUI(); barUI(); sizeUI(); layout(); paneUI(); draw(); VZ.guard(view);
     await D.loadFonts(); draw(); doc.pages.forEach(function (p) { D.need(p, doc).then(draw); });
   }
   /* ---------- history + saving ---------- */
@@ -164,7 +164,7 @@
         fld('a', k.a[0]) + fld('ha', k.two ? k.a[0] + '’s family' : 'Hosts', 'area') + (k.two ? fld('b', k.b[0]) + fld('hb', k.b[0] + '’s family', 'area') : '') +
         '<div class="two">' + fld('date', 'Date', 'date') + fld('time', 'Time', 'time') + '</div>' + fld('venue', 'Venue') + fld('addr', 'Area and city') +
         fld('map', 'Google Maps link <small>adds a QR code</small>', 'url', 'Paste the link from Google Maps') + fld('msg', 'Invitation message', 'area') +
-        (others.length ? '<h3>Same details, another design</h3><div class="others">' + others.map(function (i) { return '<a href="#" data-sw="' + i.s + '"><img src="' + thumb(i.s) + '" alt="" loading="lazy"><b>' + i.t + '</b></a>'; }).join('') + '</div>' : '') +
+        (others.length ? '<h3>Same details, another design</h3><div class="others">' + others.map(function (i) { return '<a href="#" data-sw="' + i.s + '"><img src="' + thumb(i.s) + '" alt="" loading="lazy"><b>' + VZ.name(i, doc.kind) + '</b></a>'; }).join('') + '</div>' : '') +
         '<h3>Made a mess?</h3><div class="acts4" style="margin-top:0"><button class="btn two sm" type="button" data-reset>Reset the design</button></div><p class="hint" style="margin-top:10px">Your details stay. Artwork, places and colours go back to the original.</p>';
     },
     words: function () {
@@ -238,7 +238,7 @@
   function switchTo(s, kind) { var f = doc.f, sm = doc.smp, lang = doc.lang, d = VZT.make(s, kind, lang); if (doc.size) d.size = doc.size; d.pi = page; d.smp = {}; Object.keys(d.f).forEach(function (k) { if (sm[k] || (k === 'b' || k === 'hb') && !f[k]) d.smp[k] = 1; else d.f[k] = f[k]; }); doc = d; sel = null; doc.pages.forEach(function (p) { D.need(p, doc).then(draw); }); }
   pane.addEventListener('click', function (ev) {
     var b = ev.target.closest('button,a'); if (!b) return; var d = b.dataset, e = cur();
-    if (d.sw) { ev.preventDefault(); flush(); act(function () { switchTo(d.sw, doc.kind); }); slug = d.sw; item = VZ.find('digital', slug); undo = []; redo = []; history.replaceState(null, '', location.pathname + '?t=' + slug); $('#nm').textContent = item.t; barUI(); paneUI(); flush(); return; }
+    if (d.sw) { ev.preventDefault(); flush(); act(function () { switchTo(d.sw, doc.kind); }); slug = d.sw; item = VZ.find('digital', slug); undo = []; redo = []; history.replaceState(null, '', location.pathname + '?t=' + slug); $('#nm').textContent = VZ.name(item, doc.kind); barUI(); paneUI(); flush(); return; }
     if ('reset' in d) { act(function () { switchTo(slug, doc.kind); }); paneUI(true); toast('Back to the original design. Undo brings yours back.'); return; }
     if (d.al && e) { act(function () { align(e, d.al); }); paneUI(true); return; }
     if (d.lang) { act(function () { fresh2(doc, d.lang); }); paneUI(true); return; }
@@ -281,7 +281,7 @@
       VZ.phoneField('o-wa') + '<a class="btn wide" id="ord" target="_blank" rel="noopener" href="#">' + (WITH ? 'Send on WhatsApp' : FREE() ? 'Get it free on WhatsApp' : 'Order on WhatsApp, ' + VZ.rs(VZ.price.digital)) + '</a><p class="hint" style="margin-top:12px;text-align:center">The “VIZHA” marks are only on this preview. Your final files are clean.</p>' +
       (OWNER ? '<div class="own"><p class="fl">Vizha team: final files</p><div class="more" style="margin:0"><button class="btn two sm" type="button" data-x="png">PNG</button><button class="btn two sm" type="button" data-x="pdf">PDF</button></div></div>' : '') + '</div></div>';
     $('#ord').addEventListener('click', function (e) { if (this.getAttribute('href') === '#') e.preventDefault(); }); fin.showModal(); var u = await link(), f = doc.f, who = f.b && K().two ? f.a + ' & ' + f.b : f.a;
-    var msg = function (n) { return VZ.wa('Hi Vizha! I want to order this digital invite.\n\nDesign: ' + item.t + ' (' + VZ.fn[doc.kind].n + ')\nVersion: ' + (page + 1) + '\nSize: ' + Z().n + '\nPrice: ' + (WITH ? 'free with my printed cards, ' + WITH.t : FREE() ? 'free' : VZ.rs(VZ.price.digital)) + '\nName: ' + who + '\nWhatsApp: ' + VZ.phoneShow(n) + '\nDate: ' + VZ.date(f.date) + ', ' + VZ.time(f.time) + '\nVenue: ' + [f.venue, f.addr].filter(Boolean).join(', ') + '\n\nFor the Vizha team: ' + u); };
+    var msg = function (n) { return VZ.wa('Hi Vizha! I want to order this digital invite.\n\nDesign: ' + VZ.name(item, doc.kind) + '\nVersion: ' + (page + 1) + '\nSize: ' + Z().n + '\nPrice: ' + (WITH ? 'free with my printed cards, ' + WITH.t : FREE() ? 'free' : VZ.rs(VZ.price.digital)) + '\nName: ' + who + '\nWhatsApp: ' + VZ.phoneShow(n) + '\nDate: ' + VZ.date(f.date) + ', ' + VZ.time(f.time) + '\nVenue: ' + [f.venue, f.addr].filter(Boolean).join(', ') + '\n\nFor the Vizha team: ' + u); };
     $('#ord').addEventListener('click', function (e) { var n = VZ.needPhone('o-wa'); if (n) this.href = msg(n); else e.preventDefault(); });
     var pv = $('.pv', fin); pv.appendChild(await D.export(doc, page, !OWNER, .6)); pv.classList.toggle('stack', Z().W >= Z().H); VZ.guard(pv);
   });
