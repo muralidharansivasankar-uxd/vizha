@@ -2,7 +2,7 @@
 (function () {
   var V = window.VZ, top = document.querySelector('header.top'); if (!V || !top) return;
   var here = location.pathname.split('/').pop(), H = document.documentElement, R = top.dataset.root || '';
-  var cats = [['invites', R + 'printed.html', 'kumkum-garden'], ['digital', R + 'index.html?show=digital#work', 'digital'], ['web', R + 'index.html?show=web#work', 'website'], ['album', R + 'index.html?show=album#work', 'album'], ['extras', R + 'index.html?show=extras#work', 'extras']];
+  var cats = [['invites', R + 'printed.html', 'kumkum-garden'], ['digital', R + 'index.html?show=digital#work', 'digital'], ['video', R + 'index.html?show=video#work', 'video-oonjal'], ['web', R + 'index.html?show=web#work', 'website'], ['album', R + 'index.html?show=album#work', 'album'], ['extras', R + 'index.html?show=extras#work', 'extras']];
   var links = [[R + 'printed.html', 'Printed cards'], [R + 'index.html#work', 'All designs'], [R + 'index.html#about', 'The studio'], [R + 'index.html#love', 'Kind words'], [R + 'index.html#start', 'Talk to us']];
   var a = links.map(function (l) { return '<a href="' + l[0] + '"' + (l[0] === here ? ' aria-current="page"' : '') + '>' + l[1] + '</a>'; }).join('');
   top.querySelector('.acts').insertAdjacentHTML('beforebegin', '<nav class="sn" aria-label="Main"><details><summary>What we create <svg width="10" height="7" viewBox="0 0 10 7" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M1 1.200l4 4 4-4"/></svg></summary><div class="dd">' + cats.map(function (c) { return '<a href="' + c[1] + '">' + V.cat[c[0]].n + '</a>'; }).join('') + '</div></details>' + a + '</nav>');

@@ -4,7 +4,7 @@
 const root = document.documentElement, slug = root.dataset.vizha, item = VZ.find('web', slug), box = document.getElementById('edit'), openB = document.getElementById('open'), framed = self !== top;
 const page = new URL('../../theme.html?t=' + slug, location.href).href;
 const css = document.createElement('style'); css.textContent = `
-#vz-back{position:fixed;z-index:21;left:14px;top:max(14px,env(safe-area-inset-top,0px));display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px 0 13px;border-radius:99px;background:var(--plum);color:var(--cream);text-decoration:none;font:600 16px/1 "General Sans",system-ui,sans-serif;transition:opacity .25s,visibility .25s}
+#vz-back{position:fixed;z-index:21;left:14px;top:max(14px,env(safe-area-inset-top,0px));display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px 0 13px;border-radius:99px;background:var(--plum,#3b2013);color:var(--cream,#fff6e6);text-decoration:none;font:600 16px/1 "General Sans",system-ui,sans-serif;transition:opacity .25s,visibility .25s}
 #vz-back.off{opacity:0;visibility:hidden}
 #vz-back svg{width:18px;height:18px}
 body:has(#vz-back) #sound{top:calc(max(14px,env(safe-area-inset-top,0px)) + 54px)}

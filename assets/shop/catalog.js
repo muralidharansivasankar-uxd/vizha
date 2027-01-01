@@ -20,6 +20,7 @@
   V.price = {
     digital: 9,                 // one mobile invite, all details on one page. Some are free (see V.free), and all are free with a printed order
     web: 99,                    // one website invite
+    video: 49,                  // one video invite
     // printed cards: price of ONE card at each quantity
     gate:    { 100: 74, 200: 62, 300: 54, 500: 48, 750: 44, 1000: 40 },
     royal:   { 100: 185, 200: 160, 300: 145, 500: 130, 750: 120, 1000: 112 },
@@ -51,6 +52,10 @@
   };
   V.offerName = 'Opening offer';
   V.offerEnds = '';             // e.g. '2027-01-31'. Leave empty until there is a real last day
+
+  /* mobile, video and website invites: the regular price, shown crossed out beside the offer price in V.price.
+     This is the price you go back to when the offer ends. To end an offer, put the same number in V.price, or delete the line here */
+  V.regular = { digital: 90, web: 990, video: 490 };
 
   /* mobile invites that cost nothing: every design for these functions, and these designs for every function */
   V.free = { fn: ['engagement'], designs: ['kumkum-garden', 'vinayagar-window'] };
@@ -91,6 +96,7 @@
     invites: { n: 'Printed invitations', d: 'Choose a card and how many you need. Send us your details on WhatsApp and we print them.', unit: 'card', cta: 'See prices' },
     digital: { n: 'Digital invitations', d: 'All details on one page, in two versions. Change the names, colours and artwork yourself. Free for every engagement, and two designs are free for every function.', cta: 'Edit this design', custom: ['A mobile invite drawn for your family.', 'Tell us the colours, artwork and wording you have in mind, in Tamil or English. We send a price first, and a first design to check before anything is final.'] },
     web:     { n: 'Website invites', d: 'Answer a few steps and get one link with your events, maps, countdown and RSVP.', cta: 'Make it yours', custom: ['A website designed around your vizha.', 'Your photographs, your story and your events, laid out for you. Tell us what you want and we send a price before we start.'] },
+    video:   { n: 'Video invitations', d: 'Type your names, date and venue, and watch them move inside the video. Order it and we send the full HD video for WhatsApp and Instagram.', cta: 'Put your names in', custom: ['A video made for your family.', 'Your own photos, your likeness or a story of your own. Tell us what you have in mind. We send a price first, and a first look to check before anything is final.'] },
     album:   { n: 'Album design', d: 'Every album is designed for you, from your own photographs. See the styles we work in, then choose how many sheets you need.' },
     extras:  { n: 'Wedding extras', d: 'Welcome boards, thank you cards and gift boxes that match your invitation.', cta: 'See prices', custom: ['Extras made just for your function.', 'Need another size, another item, or a theme of your own? Tell us what you need and how many. We send a price before we start.'] }
   };
@@ -159,6 +165,14 @@
       d: 'A green leaf canopy between banana trees, with the seer plates laid out in front. The Tamil invitation is on the back.',
       spec: flat('5 x 7 in, portrait', 'Front and back') },
 
+    // Illustrated Tamil trifolds. Pictures: closed, opening, inside, back
+    { k: 'invites', s: 'kalyana-veedu', on: 26, p: 'gate', near: 1, t: 'Kalyana veedu', l: 'Tamil trifold with a village house', fn: ['wedding'], im: pics('kalyana-veedu', 4), tags: ['Illustrated', 'Traditional house', 'Couple picture', 'Nadaswaram', 'Peacock', 'Banana leaf', 'Thirukkural', 'Tamil and English', 'Family names', 'Hindu', 'Trifold', 'Portrait'], col: ['Maroon', 'Green', 'Yellow'], match: 'peacock-and-kolam', th: { bg: '#8E1220', ink: '#F7CF62', top: 'thoranam', art: 'lamp' },
+      d: 'The door of a Tamil village house opens to your full invitation, with nadaswaram players on one side and the mandapam on the other. The couple sit under a flower canopy on the back, with a Thirukkural.',
+      spec: [['Size', '14 x 9 in open'], ['Fold', 'Trifold, two flaps'], ['Thickness', PAPER], ['Envelope', 'Plain or printed, your choice'], ['Finish', 'Matt print'], ['In the set', '1 trifold card'], ['Printed sides', 'Front, inside and back']] },
+    { k: 'invites', s: 'temple-door', on: 25, p: 'gate', near: 1, t: 'Temple door', l: 'Tamil trifold in ivory and gold', fn: ['wedding'], im: pics('temple-door', 4), tags: ['Illustrated', 'Temple', 'Temple door', 'Yali pillar', 'Couple picture', 'Marigold', 'Kurunthogai', 'Tamil and English', 'Family names', 'Hindu', 'Trifold', 'Portrait'], col: ['Ivory', 'Gold', 'Maroon'], match: 'emerald-gopuram', th: { bg: '#F4E8D0', ink: '#7E1420', top: 'marigold', art: 'gopuram-gold' },
+      d: 'A carved ivory temple door beside a yali pillar. It opens to a pillared hall with the full invitation, and the couple climb the temple steps at sunrise on the back, with lines from Kurunthogai.',
+      spec: [['Size', '14 x 9 in open'], ['Fold', 'Trifold, two flaps'], ['Thickness', PAPER], ['Envelope', 'Plain or printed, your choice'], ['Finish', 'Matt print'], ['In the set', '1 trifold card'], ['Printed sides', 'Front, inside and back']] },
+
     { k: 'invites', s: 'magic-slide', on: 7, p: 'slide', near: 1, t: 'Magic slide', l: 'Pull card that changes in the window', fn: ['wedding'], im: pics('magic-slide', 6), tags: ['Pull card', 'Couple picture', 'Cut-out window', 'Banana leaf', 'Lotus', 'Temple', 'English', 'Hindu', 'Portrait'], col: ['Ivory', 'Green', 'Gold'], match: 'peacock-and-kolam', th: { bg: '#F7F2E7', ink: '#2F5138', top: '', art: 'banana' },
       d: 'Pull the card down and the couple in the arched window turns into your wedding details. Banana leaves, lotus and marigold on ivory, with both families on the back. Your own photo can go in the window.',
       spec: [['Size', '5.5 x 8.5 in closed, about 9.6 in long when pulled'], ['Fold', 'Pull card that slides inside a cover'], ['Thickness', '250 gsm smooth card'], ['Envelope', 'Fits a 6 x 9 in envelope'], ['Finish', 'Gold names and lines'], ['In the set', '1 pull card, put together'], ['Printed sides', 'Cover, picture, details and back']] },
@@ -193,7 +207,19 @@
     { k: 'digital', s: 'emerald-gopuram', t: 'Emerald gopuram', fn: ['wedding', 'engagement'], tags: ['Royal', 'Temple', 'Floral'] },
     { k: 'digital', s: 'peacock-and-kolam', t: 'Peacock and kolam', fn: ['wedding', 'engagement', 'kaathani', 'valaikappu', 'manjal'], tags: ['Illustrated', 'Peacock', 'Marigold'] },
 
+    // Video invites. The words are drawn live in video.html, and each one has files in assets/video/
+    { k: 'video', s: 'vidiyal', t: 'Vidiyal', l: 'Wedding, from starry night to sunrise', fn: ['wedding'], im: ['video-vidiyal.webp'], tags: ['Video', 'Temple tank', 'Gopuram', 'Lotus', 'Muhurtham', 'Hindu', '31 seconds'],
+      d: 'A wedding day from a starry night to sunrise over a temple tank. A lotus opens for the muhurtham, and sky lanterns rise at the end. 31 seconds with music.' },
+    { k: 'video', s: 'oonjal', t: 'Oonjal', l: 'Engagement on a flower swing', fn: ['engagement'], im: ['video-oonjal.webp'], tags: ['Video', 'Oonjal', 'Swing', 'Pillaiyar', 'Lamps', 'Rings', 'Nichayathartham', 'Hindu', '31 seconds'],
+      d: 'A wall of oil lamps lights up, a kolam draws itself, and each letter of your name hangs on a flower string. 31 seconds with music.' },
+    { k: 'video', s: 'vaanam', t: 'Vaanam', l: 'First birthday in the clouds', fn: ['birthday'], im: ['video-vaanam.webp'], tags: ['Video', 'Kids', 'Balloons', 'Elephant', 'Rainbow', 'Clouds', 'Girl', 'Boy', 'Any religion', '31 seconds'],
+      d: 'Balloons carry your child’s name into the sky, with a baby elephant and a house in the clouds. Choose a girl or a boy. 31 seconds with music.' },
+    { k: 'video', s: 'pudhumanai', t: 'Pudhumanai', l: 'House warming with pongal pot', fn: ['housewarming'], im: ['video-pudhumanai.webp'], tags: ['Video', 'Pillaiyar', 'Milk boiling', 'Kolam', 'Kalasam', 'Grihapravesam', 'Hindu', '21 seconds'],
+      d: 'Pillaiyar, a pot of milk boiling over and a sunlit doorway, in turmeric yellow. 21 seconds with music.' },
+
     // Scroll websites. live: 1 means the finished invitation is in scroll/<s>/ and opens from theme.html
+    { k: 'web', live: 1, s: 'first-light', t: 'First light', l: 'A walk through a temple at sunrise', fn: ['wedding'], im: ['web-first-light.webp'], tags: ['3D scroll', 'Temple', 'Realistic', 'Maps', 'Countdown'],
+      d: 'Guests walk through a real-looking Tamil temple on a bright morning: past the brass lamp, through the teak doors and the pillared corridor, to the tank, the wedding stage and the tower.' },
     { k: 'web', live: 1, s: 'temple-tank', t: 'Temple tank at dusk', l: 'A walk from dusk to sky lanterns', fn: ['wedding'], im: ['web-temple-tank.webp'], tags: ['3D scroll', 'Temple', 'Painted', 'Maps', 'Countdown'],
       d: 'Guests scroll from a lamp-lit temple tank, through the gopuram at sunrise and a pillared hall, to a night sky of lanterns. The light changes for every function.' },
     { k: 'web', live: 1, s: 'painted-courtyard', t: 'Painted courtyard', l: 'Bright flowers and a painted mandapam', fn: ['wedding'], im: ['web-painted-courtyard.webp'], tags: ['3D scroll', 'Colourful', 'Floral', 'Maps', 'Countdown'],
@@ -245,31 +271,35 @@
     if (i.ask) return 1e9;      // no price yet: never inside a price band, never first by price
     if (i.k === 'digital') return V.price.digital;
     if (i.k === 'web') return V.price.web;
+    if (i.k === 'video') return V.price.video;
     var p = V.price[i.p]; return Math.min.apply(0, Object.keys(p).map(function (q) { return p[q]; }));
   };
   V.isFree = function (i, fn) { return i.k === 'digital' && (V.free.designs.indexOf(i.s) >= 0 || V.free.fn.indexOf(fn) >= 0); };
-  V.wasLow = function (i) { var w = !i.ask && V.was[i.p]; return w ? Math.min.apply(0, Object.keys(w).map(function (q) { return w[q]; })) : 0; };
+  V.wasLow = function (i) { if (V.regular[i.k]) return V.regular[i.k] > V.lowest(i) ? V.regular[i.k] : 0; var w = !i.ask && V.was[i.p]; return w ? Math.min.apply(0, Object.keys(w).map(function (q) { return w[q]; })) : 0; };
   V.off = function (i) { var w = V.wasLow(i); return w ? Math.round((1 - V.lowest(i) / w) * 100) : 0; };       // percent off
   V.priceLine = function (i, fn) {
     if (i.ask) return 'Price on request';
     if (i.k === 'digital') return V.isFree(i, fn) ? 'Free' : V.rs(V.price.digital);
-    if (i.k === 'web') return V.rs(V.lowest(i));
+    if (i.k === 'web' || i.k === 'video') return V.rs(V.lowest(i));
     return 'From ' + V.rs(V.lowest(i)) + ' a ' + V.unit(i);
   };
   /* the same line with the usual price crossed out, for cards on offer */
-  V.priceHtml = function (i, fn) { var w = V.wasLow(i); return w ? 'From <s aria-label="usual price">' + V.rs(w) + '</s> ' + V.rs(V.lowest(i)) + ' a ' + V.unit(i) : V.priceLine(i, fn); };
+  V.priceHtml = function (i, fn) { var w = V.wasLow(i); if (w && V.regular[i.k] && !V.isFree(i, fn)) return '<s aria-label="regular price">' + V.rs(w) + '</s> ' + V.rs(V.lowest(i)); if (V.regular[i.k]) return V.priceLine(i, fn); return w ? 'From <s aria-label="usual price">' + V.rs(w) + '</s> ' + V.rs(V.lowest(i)) + ' a ' + V.unit(i) : V.priceLine(i, fn); };
+  V.offOf = function (k) { return Math.round((1 - V.price[k] / V.regular[k]) * 100); };
+  V.offTxt = function (k) { return V.regular[k] > V.price[k] ? ', ' + V.offOf(k) + '% off' : ''; };
   V.freeBadge = '<span class="ofb free">Free</span>';
   V.badge = function (i) { return V.off(i) ? '<span class="ofb">' + V.off(i) + '% off</span>' : ''; };
   V.sheetLow = function () { return Math.min.apply(0, Object.keys(V.sheets).map(function (q) { return V.sheets[q]; })); };
   V.catFrom = function (k) {
     if (k === 'album') return 'From ' + V.rs(V.sheetLow()) + ' a sheet';
     if (k === 'digital') return 'Free, or ' + V.rs(V.price.digital);
-    if (k === 'web') return V.rs(V.price.web) + ' a website';
+    if (k === 'web') return V.rs(V.price.web) + V.offTxt(k);
+    if (k === 'video') return V.rs(V.price.video) + V.offTxt(k);
     var L = V.items.filter(function (i) { return i.k === k; }).sort(function (a, b) { return V.lowest(a) - V.lowest(b); });
     return V.priceLine(L[0]);
   };
   V.href = function (i) {
-    return i.k === 'digital' ? 'studio.html?t=' + i.s : i.k === 'web' ? (i.live ? 'theme.html?t=' : 'website.html?t=') + i.s : 'card.html?c=' + i.s;
+    return i.k === 'digital' ? 'studio.html?t=' + i.s : i.k === 'video' ? 'video.html?t=' + i.s : i.k === 'web' ? (i.live ? 'theme.html?t=' : 'website.html?t=') + i.s : 'card.html?c=' + i.s;
   };
   /* mobile invite pictures: one for each function the design suits, made with that function's own words */
   var infn = function (i, fn) { return i.fn.indexOf(fn) >= 0 ? fn : i.fn[0]; };

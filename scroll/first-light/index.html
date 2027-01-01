@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en" data-vizha="first-light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>First light, website invitation | Vizha</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#4a2817">
+<meta name="description" content="A scroll-driven wedding invitation. One walk through a Tamil temple on a bright morning, from the brass lamp at its doors to the great tower.">
+<link rel="preload" href="deepam-bold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="top">
+  <div id="road">
+    <div id="stage">
+      <picture id="poster"><source media="(min-aspect-ratio:1/1)" srcset="still/l001.webp"><img src="still/p001.webp" alt="A brass lamp with five flames in front of a carved teak temple door, in morning sun"></picture>
+      <canvas id="film" role="img" aria-label="A walk through a Tamil temple in the morning sun: the brass lamp, the great doors, the pillared corridor, the temple tank, the wedding stage, and the tower"></canvas>
+      <canvas id="air" aria-hidden="true"></canvas>
+      <div id="veil" aria-hidden="true"></div>
+      <div id="shade" aria-hidden="true"></div>
+      <section class="t names" id="s-couple"></section>
+      <section id="s-families" aria-label="Families"><div class="leaf" id="leafA"></div><div class="leaf" id="leafB"></div></section>
+      <section id="s-events" aria-label="Functions"></section>
+      <section class="t sky" id="s-countdown"></section>
+      <section id="s-venue" aria-label="Venue"></section>
+      <section class="t sky day" id="s-bye"></section>
+    </div>
+  </div>
+</main>
+<nav id="step" aria-label="Move through the invitation"></nav>
+<nav id="rail" aria-label="Scenes"></nav>
+<button id="sound" type="button" hidden></button>
+<button id="open" type="button" hidden><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 15 .8-3.4L12.2 3.2a1.8 1.8 0 0 1 2.6 2.6L6.4 14.2z"/></svg><span>Customise</span></button>
+<dialog id="way" aria-labelledby="way-h"></dialog>
+<aside id="edit" aria-label="Customise this invitation" hidden></aside>
+<script src="details.js"></script>
+<script src="walk.js"></script>
+<script src="page.js"></script>
+<script src="film.js"></script>
+<script src="step.js"></script>
+<script src="editor.js"></script>
+<script src="../../assets/shop/catalog.js"></script>
+<script src="../shop.js"></script>
+</body>
+</html>
