@@ -181,23 +181,23 @@
       if (w) { w.opener = null; w.location = u; } else location.href = u;
     }
     if (b.id === 't-file') { var a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([details()], { type: 'text/plain' })); a.download = 'Details.txt'; a.click(); toast('Details.txt downloaded'); }
-    if (b.id === 't-rec') record(b);
+    if (b.id === 't-rec') record(b, true); if (b.id === 't-mute') record(b, false);
   });
 
   /* ---------- for the team ---------- */
-  async function record(b) { // plays the video once and saves it without marks. Works for Tamil too
-    var type = ['video/mp4;codecs=avc1.640028,mp4a.40.2', 'video/mp4', 'video/webm;codecs=vp9,opus', 'video/webm'].filter(function (t) { return window.MediaRecorder && MediaRecorder.isTypeSupported(t); })[0]; if (!type) return toast('Use Chrome on a computer for this.');
-    b.disabled = true; var c = document.createElement('canvas'); c.width = 1080; c.height = 1920; var g = c.getContext('2d'); g.imageSmoothingQuality = 'high';
-    var v = document.createElement('video'); v.src = file(); v.playsInline = true; await new Promise(function (r) { v.oncanplaythrough = r; v.load(); });
-    var ac = new AudioContext(), src = ac.createMediaElementSource(v), out = ac.createMediaStreamDestination(); src.connect(out); await ac.resume();
-    var st = c.captureStream(FPS); out.stream.getAudioTracks().forEach(function (t) { st.addTrack(t); }); var R = new MediaRecorder(st, { mimeType: type, videoBitsPerSecond: 14e6, audioBitsPerSecond: 192e3 }), parts = []; R.ondataavailable = function (e) { parts.push(e.data); };
-    var go = 1; (function f() { if (!go) return; g.setTransform(1, 0, 0, 1, 0, 0); g.drawImage(v, 0, 0, 1080, 1920); paint(g, v.currentTime, 1.5, 'keep'); b.textContent = 'Saving, ' + Math.round(v.currentTime / v.duration * 100) + '%'; requestAnimationFrame(f); })();
-    R.start(); await v.play(); await new Promise(function (r) { v.onended = r; }); await new Promise(function (r) { R.onstop = r; R.stop(); }); go = 0; ac.close();
-    var a = document.createElement('a'); a.href = URL.createObjectURL(new Blob(parts, { type: type })); a.download = ((data.bride_name ? data.bride_name + ' and ' + data.groom_name : data.child_name || data.family) + (/mp4/.test(type) ? '.mp4' : '.webm')).replace(/[\/\\:]/g, ' '); a.click(); b.disabled = false; b.textContent = 'Save the video here'; toast('Video saved');
+  var js = function (u) { return new Promise(function (ok, no) { var e = document.createElement('script'); e.src = u; e.onload = ok; e.onerror = no; document.head.appendChild(e); }); };
+  async function record(b, music) { // saves it without marks, frame by frame. Works for Tamil too
+    var all = [].slice.call(document.querySelectorAll('.team button')), was = b.textContent, n = -1; all.forEach(function (x) { x.disabled = true; }); vid.pause(); b.textContent = 'Saving';
+    try {
+      if (!V.saveVideo) { await js('assets/shop/mp4-muxer.js'); await js('assets/shop/video-save.js'); }
+      var out = await V.saveVideo({ src: file(), w: 1080, h: 1920, fps: FPS, music: music, paint: function (g, t) { paint(g, t, 1.5, 'keep'); }, step: function (x) { x = Math.floor(x * 100); if (x !== n) { n = x; b.textContent = 'Saving, ' + x + '%'; } } });
+      var a = document.createElement('a'); a.href = URL.createObjectURL(out); a.download = (data.bride_name ? data.bride_name + ' and ' + data.groom_name : data.child_name || data.family).replace(/[\/\\:]/g, ' ') + (music ? '' : ' (no music)') + '.mp4'; a.click(); toast('Video saved');
+    } catch (e) { console.error('Save failed:', e); toast(e.message === 'old' ? 'Use the newest Chrome on a computer for this.' : 'That did not save. Reload the page and try again.'); }
+    all.forEach(function (x) { x.disabled = false; }); b.textContent = was;
   }
   (async function () {
     var m = /^#d=(.+)/.exec(location.hash), ok = await V.isTeam(); if (m) try { take(await V.unpack(m[1])); form(); build(); load(); history.replaceState(null, '', location.pathname + location.search); } catch (e) { m = null; }
-    if (m || ok) $('#team').innerHTML = '<div class="team"><h2>For the Vizha team</h2><p class="hint">Save Details.txt into the video’s folder on your Mac and double-click Make video. That gives the best quality, in English.' + (ok ? ' For Tamil, or when you are in a hurry, save the video here. Keep this tab open while it runs.' : ' To save videos from this page too, set up your key on the <a href="team.html">team page</a>.') + '</p><div class="acts2"><button class="btn two sm" type="button" id="t-file">Download Details.txt</button>' + (ok ? '<button class="btn two sm" type="button" id="t-rec">Save the video here</button>' : '') + '</div></div>';
+    if (m || ok) $('#team').innerHTML = '<div class="team"><h2>For the Vizha team</h2><p class="hint">Save Details.txt into the video’s folder on your Mac and double-click Make video. That gives the best quality, in English.' + (ok ? ' For Tamil, or when you are in a hurry, save the video here. Keep this tab open until it finishes.' : ' To save videos from this page too, set up your key on the <a href="team.html">team page</a>.') + '</p><div class="acts2"><button class="btn two sm" type="button" id="t-file">Download Details.txt</button>' + (ok ? '<button class="btn two sm" type="button" id="t-rec">Save the video here</button><button class="btn two sm" type="button" id="t-mute">Save without music</button>' : '') + '</div></div>';
   })();
   V.videoTest = { paint: paint, still: still, vid: vid };
 })();
