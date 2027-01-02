@@ -644,7 +644,7 @@ const SVC=[ // six 20x15 pieces of the 60x30 pixel block → six cards, each pic
 const CREATE=VZ.create // names, prices and designs come from assets/shop/catalog.js
  .map(c=>({...c,n:VZ.cat[c.k].n,d:VZ.cat[c.k].d,t:[VZ.catFrom(c.k),...c.t]}));
 const im=n=>`assets/s/${n}.webp`;
-{const L=VZ.items.filter(i=>i.k==='invites');$('#hpr').textContent=`Printed cards from ${VZ.rs(Math.min(...L.map(VZ.lowest)))}. Image invitations ${VZ.rs(VZ.price.digital)}, and free for every engagement. Videos ${VZ.rs(VZ.price.video)}.`}
+{const L=VZ.items.filter(i=>i.k==='invites');$('#hpr').textContent=`Printed cards from ${VZ.rs(Math.min(...L.map(VZ.lowest)))}. Image invitations free for most functions. Videos ${VZ.rs(VZ.price.video)}.`}
 
 /* ---------- headline ---------- */
 $('#headline').innerHTML='A design of love for every vizha'.split(' ').map((w,i)=>`<span style="--i:${i}">${w}</span>`).join(' ');
@@ -973,7 +973,7 @@ $('#faqs').innerHTML=[['Will I see the card before it is printed?','Yes. We send
  ['Can the card be in Tamil and English?','Yes. You can have Tamil, English or both. We finish the wording with you on WhatsApp.'],
  ['How many cards do I need to order?','Our price list starts at 100 cards, and the price of each card comes down as you order more. Need fewer? Ask us on WhatsApp.'],
  ['How long does delivery take, and where do you deliver?',`About ${VZ.delivery.days} after you approve the design. ${VZ.delivery.area}. ${VZ.delivery.cost}`],
- ['Is the image invitation really free?',`Yes, in three cases: with any printed order, for every engagement, and for ${fr} in any function they suit. Every other image invitation is ${R(VZ.price.digital)}.`],
+ ['Is the image invitation really free?',`Yes. It is free for every function except weddings, and free with any printed order. For weddings, ${fr} are free; the other wedding designs are ${R(VZ.price.digital)}.`],
  ['Can I change the pictures or colours on a card?','Yes. Every word and picture inside can be changed or removed. Tell us what you want when you order.'],
  ['How does a video invitation work?',`Choose a video, type your names, date and venue, and see them in the moving video. Each one is ${R(VZ.price.video)}. After you order on WhatsApp we check the words with you and send the full HD video.`],
  ['How is an album priced?',`By the sheet, from ${q0} sheets. The rate starts at ${R(VZ.sheets[q0])} a sheet and comes down to ${R(VZ.sheetLow())}. Size, cover and box are priced with you.`]].map(([a,b],i)=>`<details${i?'':' open'}><summary>${a}</summary><p>${b}</p></details>`).join('')}

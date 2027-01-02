@@ -18,7 +18,7 @@
   /* ---------- 2. prices (SAMPLE FIGURES, replace with real ones) ---------- */
   V.samplePrices = true;        // set to false once the prices below are real; hides the "sample prices" note
   V.price = {
-    digital: 9,                 // one image invitation, all details on one page. Some are free (see V.free), and all are free with a printed order
+    digital: 9,                 // one image invitation, all details on one page. Free for every function except some wedding designs (see V.free), and all are free with a printed order
     web: 99,                    // one website invitation
     video: 49,                  // one video invitation
     // printed cards: price of ONE card at each quantity
@@ -58,7 +58,8 @@
   V.regular = { digital: 90, web: 990, video: 490 };
 
   /* image invitations that cost nothing: every design for these functions, and these designs for every function */
-  V.free = { fn: ['engagement'], designs: ['vinayagar-window', 'neelam-garden', 'kumkum-garden', 'navy-kattam'] };
+  /* image invitations are marketing, not income: every function except weddings is free; for weddings, these designs are free and the rest are paid */
+  V.free = { fn: ['engagement', 'valaikappu', 'manjal', 'kaathani', 'naming', 'birthday', 'housewarming'], designs: ['vinayagar-window', 'neelam-garden', 'kumkum-garden', 'navy-kattam'] };
 
   /* albums: price of ONE sheet at each number of sheets. The first number is the smallest order */
   V.sheets = { 20: 80, 40: 76, 60: 73, 100: 70 };
@@ -96,7 +97,7 @@
   V.create = [{ k: 'invites', i: 'kumkum-garden', t: ['Tamil and English'] }, { k: 'digital', i: 'digital', t: ['Free with printed cards'] }, { k: 'video', i: 'video-oonjal', t: ['Your names inside'] }, { k: 'web', i: 'website', t: ['One link to share'] }, { k: 'album', i: 'album', t: ['From your photos'] }, { k: 'extras', i: 'extras', t: ['Match your card'] }];
   V.cat = {
     invites: { n: 'Printed invitations', m: 'Choose a card and how many. We print them.', d: 'Choose a card and how many you need. Send us your details on WhatsApp and we print them.', unit: 'card', cta: 'See prices' },
-    digital: { n: 'Image invitations', m: 'One picture to share on WhatsApp. You edit it.', d: 'All details on one page, in two versions. Change the names, colours and artwork yourself. Free for every engagement, and every function has a free design.', cta: 'Edit this design', custom: ['An image invitation drawn for your family.', 'Tell us the colours, artwork and wording you have in mind, in Tamil or English. We send a price first, and a first design to check before anything is final.'] },
+    digital: { n: 'Image invitations', m: 'One picture to share on WhatsApp. You edit it.', d: 'All details on one page, in two versions. Change the names, colours and artwork yourself. Free for engagements and family functions; for weddings, some designs are free.', cta: 'Edit this design', custom: ['An image invitation drawn for your family.', 'Tell us the colours, artwork and wording you have in mind, in Tamil or English. We send a price first, and a first design to check before anything is final.'] },
     web:     { n: 'Website invitations', m: 'One link with events, maps, countdown and RSVP.', d: 'Answer a few steps and get one link with your events, maps, countdown and RSVP.', cta: 'Make it yours', custom: ['A website designed around your vizha.', 'Your photographs, your story and your events, laid out for you. Tell us what you want and we send a price before we start.'] },
     video:   { n: 'Video invitations', m: 'See your own names moving inside the video.', d: 'Type your names, date and venue, and watch them move inside the video. Order it and we send the full HD video for WhatsApp and Instagram.', cta: 'Put your names in', custom: ['A video made for your family.', 'Your own photos, your likeness or a story of your own. Tell us what you have in mind. We send a price first, and a first look to check before anything is final.'] },
     album:   { n: 'Album design', m: 'Designed for you, from your photographs.', d: 'Every album is designed for you, from your own photographs. See the styles we work in, then choose how many sheets you need.' },
