@@ -968,7 +968,7 @@ $('#lvp').textContent=S?'Customer reviews':'Loved by families';$('#lvs').textCon
 $('#lvc').innerHTML=R.map((r,i)=>`<figure class="card fade" style="transition-delay:${1.65+i*.15}s">${O}<span class="fnn"></span><blockquote><p></p></blockquote><figcaption class="who"><b></b><small></small></figcaption></figure>`).join('');
 $$('#lvc .card').forEach((c,i)=>{const r=R[i];c.querySelector('.fnn').textContent=r.fn;c.querySelector('p').textContent='“'+r.q+'”';c.querySelector('.who b').textContent=r.n;c.querySelector('small').textContent=r.city});
 if(!R.length){$('#love').remove();$$('a[href="#love"]').forEach(a=>(a.closest('li')||a).remove())}}
-{const R=VZ.rs,fr=VZ.items.filter(i=>i.k==='digital'&&VZ.free.designs.includes(i.s)).map(i=>i.t).join(' and '),q0=Object.keys(VZ.sheets)[0];
+{const R=VZ.rs,fr=VZ.items.filter(i=>i.k==='digital'&&VZ.free.designs.includes(i.s)).map(i=>i.t).join(', ').replace(/, ([^,]*)$/,' and $1'),q0=Object.keys(VZ.sheets)[0];
 $('#faqs').innerHTML=[['Will I see the card before it is printed?','Yes. We send you the finished design on WhatsApp. Nothing is printed until you approve it.'],
  ['Can the card be in Tamil and English?','Yes. You can have Tamil, English or both. We finish the wording with you on WhatsApp.'],
  ['How many cards do I need to order?','Our price list starts at 100 cards, and the price of each card comes down as you order more. Need fewer? Ask us on WhatsApp.'],
