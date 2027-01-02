@@ -44,6 +44,7 @@ html.menu header{--lt2:#FFE2A0!important;--b2:var(--b2d)!important;--b2c:#FBF1E4
 /* the word Free written on a light page needs the deeper end of the same colours */
 .fr-t{background:linear-gradient(100deg,#A84300,#C05A00 26%,#A96A00 50%,#C05A00 74%,#A84300) 0 0/300% 100%;animation:frm 5s linear infinite;color:transparent!important;-webkit-background-clip:text;background-clip:text}
 @keyframes frm{to{background-position:-300% 0}}@media (prefers-reduced-motion:reduce){.ofb,.fr-t{animation:none!important}}
+.price{margin:18px 0 24px}.price p{margin:0;display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 10px;font-size:17px}.price p b{font:600 40px/1 "General Sans",system-ui,sans-serif;letter-spacing:-.02em;color:#7E1420}.price .deal{align-items:center;flex-wrap:nowrap;margin-top:14px;font-size:14px;line-height:1.4;color:var(--ink-2)}.price .deal .ofb.in{margin:0;flex:none;white-space:nowrap}
 .pn{font-size:13px;line-height:1.4;margin-top:6px;color:var(--ink-2)}.pn a{text-decoration:underline;text-underline-offset:3px}
 .er{color:#B3261E;font-size:14px;line-height:1.4;margin-top:8px}.er[hidden]{display:none}.f input[type=tel][aria-invalid=true]{box-shadow:inset 0 0 0 1.5px #B3261E}
 s{text-decoration-thickness:1px;opacity:.7;font-weight:400}

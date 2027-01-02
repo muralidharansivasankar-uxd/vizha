@@ -289,6 +289,12 @@
   V.priceHtml = function (i, fn) { var w = V.wasLow(i); if (w && V.regular[i.k] && !V.isFree(i, fn)) return '<s aria-label="regular price">' + V.rs(w) + '</s> ' + V.rs(V.lowest(i)); if (V.regular[i.k]) return V.priceLine(i, fn); return w ? 'From <s aria-label="usual price">' + V.rs(w) + '</s> ' + V.rs(V.lowest(i)) + ' a ' + V.unit(i) : V.priceLine(i, fn); };
   V.offOf = function (k) { return Math.round((1 - V.price[k] / V.regular[k]) * 100); };
   V.offTxt = function (k) { return V.regular[k] > V.price[k] ? ', ' + V.offOf(k) + '% off' : ''; };
+  /* the price on a design's own page: one price to read (what you pay), what it buys, then the offer in a single line.
+     No struck-through number beside it: two prices and a percentage side by side read as a puzzle. */
+  V.priceBlock = function (now, was, off, note) {
+    return '<div class="price"><p><b>' + now + '</b> <span>' + note + '</span></p>' +
+      (off ? '<p class="deal"><span class="ofb in">' + off + '% off</span><span>' + V.offerName + (V.offerEnds ? ' until ' + V.date(V.offerEnds) : '') + '. Regular price <s>' + was + '</s></span></p>' : '') + '</div>';
+  };
   V.freeBadge = '<span class="ofb free">Free</span>';
   V.badge = function (i) { return V.off(i) ? '<span class="ofb">' + V.off(i) + '% off</span>' : ''; };
   V.sheetLow = function () { return Math.min.apply(0, Object.keys(V.sheets).map(function (q) { return V.sheets[q]; })); };

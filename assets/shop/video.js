@@ -132,7 +132,7 @@
   var esc = function (t) { return String(t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }, PR = V.rs(V.price.video);
   document.title = V.name(it) + ', video invitation | Vizha';
   function form() {
-    var h = '<p class="label">Video invitation</p><h1>' + V.name(it) + '</h1><p class="hint">' + it.d + '</p><p class="pr1"><b>' + PR + '</b><s aria-label="regular price">' + V.rs(V.regular.video) + '</s>' + (V.off(it) ? '<span class="ofb">' + V.offerName + ': ' + V.off(it) + '% off</span>' : '') + '</p><div id="team"></div>';
+    var h = '<p class="label">Video invitation</p><h1>' + V.name(it) + '</h1><p class="hint">' + it.d + '</p>' + V.priceBlock(PR, V.rs(V.regular.video), V.off(it), 'for your full HD video') + '<div id="team"></div>';
     D.scenes.forEach(function (n, s) {
       var F = D.fields.filter(function (f) { return f[3] === s; }); h += '<h2 class="g"><span>' + n + '</span><button type="button" data-go="' + s + '">Show this scene</button></h2>';
       if (D.child && s === 1) h += '<div class="seg" role="group" aria-label="Picture"><button type="button" data-ch="girl" aria-pressed="' + (child === 'girl') + '">Girl</button><button type="button" data-ch="boy" aria-pressed="' + (child === 'boy') + '">Boy</button></div>';
