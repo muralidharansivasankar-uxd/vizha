@@ -1,0 +1,36 @@
+/* "Save the Date" as drawn lettering: real letters with our own flourishes. Each fits a 1000 wide box */
+(function (D) {
+  function cr(P, n) { var o = []; for (var i = 0; i < P.length - 1; i++) { var a = P[i - 1] || P[i], b = P[i], c = P[i + 1], d = P[i + 2] || c; for (var k = 0; k < n; k++) { var t = k / n, u = t * t, v = u * t; o.push([0, 1, 2].map(function (j) { return .5 * (2 * b[j] + (c[j] - a[j]) * t + (2 * a[j] - 5 * b[j] + 4 * c[j] - d[j]) * u + (3 * b[j] - a[j] - 3 * c[j] + d[j]) * v); })); } } o.push(P[P.length - 1]); return o; }
+  // a pen stroke through points [x, y, thickness]
+  function pen(c, P) { var q = cr(P, 26), L = [], R = []; q.forEach(function (p, i) { var a = q[Math.max(0, i - 1)], b = q[Math.min(q.length - 1, i + 1)], dx = b[0] - a[0], dy = b[1] - a[1], m = Math.hypot(dx, dy) || 1, w = Math.max(1.6, p[2]) / 2; L.push([p[0] - dy / m * w, p[1] + dx / m * w]); R.push([p[0] + dy / m * w, p[1] - dx / m * w]); });
+    c.beginPath(); L.concat(R.reverse()).forEach(function (p, i) { i ? c.lineTo(p[0], p[1]) : c.moveTo(p[0], p[1]); }); c.closePath(); c.fill(); [q[0], q[q.length - 1]].forEach(function (p) { c.beginPath(); c.arc(p[0], p[1], Math.max(1.6, p[2]) / 2, 0, 7); c.fill(); }); }
+  function w(c, s, x, y, z, f, al) { c.font = '400 ' + z + 'px "' + f + '"'; c.textAlign = al || 'center'; c.textBaseline = 'alphabetic'; c.fillText(s, x, y); }
+  function leaf(c, x, y, a, l, k) { c.save(); c.translate(x, y); c.rotate(a); c.beginPath(); c.moveTo(0, 0); c.bezierCurveTo(l * .3, -l * (k || .3), l * .75, -l * (k || .3) * .8, l, 0); c.bezierCurveTo(l * .7, l * .1, l * .3, l * .14, 0, 0); c.fill(); c.restore(); }
+  function branch(c, x, y, a, l, n, fl) { c.save(); c.translate(x, y); c.rotate(a); if (fl) c.scale(1, -1); pen(c, [[0, 0, 5], [l * .35, -l * .05, 4], [l * .7, -l * .03, 3], [l, l * .05, 2]]); for (var i = 1; i <= n; i++) { var t = i / (n + .4), s = l * .24 * (1 - t * .45); leaf(c, l * t, -l * .05 * Math.sin(t * 3), -.85, s); leaf(c, l * (t - .05), -l * .05 * Math.sin(t * 3), .75, s * .9); } leaf(c, l, l * .05, .15, l * .17); c.restore(); }
+  function lotus(c, x, y, a, s) { c.save(); c.translate(x, y); c.rotate(a); c.lineWidth = Math.max(2.4, s * .035); c.lineCap = 'round'; [0, -.5, .5, -1, 1].forEach(function (r, i) { c.save(); c.rotate(r); var l = s * (1 - Math.abs(r) * .22), b = s * .24; c.beginPath(); c.moveTo(0, 0); c.bezierCurveTo(-b, -l * .35, -b * .9, -l * .7, 0, -l); c.bezierCurveTo(b * .9, -l * .7, b, -l * .35, 0, 0); c.stroke(); c.beginPath(); c.moveTo(0, -l * .18); c.lineTo(0, -l * .6); c.stroke(); c.restore(); }); c.restore(); }
+  function star(c, x, y, r) { for (var i = 0; i < 8; i++) { c.save(); c.translate(x, y); c.rotate(i * Math.PI / 4); c.beginPath(); c.ellipse(0, -r * .62, r * .17, r * .36, 0, 0, 7); c.fill(); c.restore(); } c.beginPath(); c.arc(x, y, r * .15, 0, 7); c.fill(); }
+  D.lock = {
+    // heavy swash letters with long curls
+    curl: { h: 1010, d: function (c) { w(c, 'Save', 490, 330, 330, 'Elsie Swash'); w(c, 'the', 560, 530, 230, 'Elsie Swash'); w(c, 'Date', 540, 790, 330, 'Elsie Swash');
+      pen(c, [[152, 176, 30], [128, 150, 20], [92, 146, 10], [56, 172, 5], [36, 222, 4], [44, 282, 4], [84, 322, 4], [140, 322, 4], [192, 296, 4], [240, 250, 5]]);
+      pen(c, [[700, 318, 4], [780, 300, 4], [862, 318, 4], [928, 368, 5], [952, 440, 6], [928, 512, 6], [868, 542, 5], [806, 520, 5], [784, 468, 8], [806, 424, 18], [846, 424, 30]]);
+      pen(c, [[300, 780, 5], [240, 846, 5], [160, 888, 5], [84, 890, 4], [44, 850, 4], [66, 806, 4], [140, 786, 4], [250, 796, 5], [380, 840, 5], [520, 884, 6], [660, 896, 6], [744, 872, 5], [758, 826, 4], [700, 808, 4], [600, 830, 5], [528, 884, 6], [508, 944, 6], [540, 990, 8], [592, 988, 18], [618, 950, 28]]); } },
+    // tall thin-and-thick letters around a small word
+    fine: { h: 760, d: function (c) { w(c, 'Save', 500, 290, 340, 'DM Serif Display'); w(c, 'the', 500, 425, 130, 'Playfair Italic'); w(c, 'date', 500, 680, 340, 'DM Serif Display');
+      pen(c, [[400, 385, 3], [350, 420, 5], [270, 445, 8], [185, 448, 10], [115, 425, 7], [92, 390, 5], [118, 358, 4], [180, 350, 4], [270, 372, 4], [395, 418, 3]]); pen(c, [[605, 410, 3], [655, 372, 5], [735, 346, 8], [820, 344, 10], [888, 368, 7], [910, 402, 5], [884, 434, 4], [822, 442, 4], [730, 420, 4], [610, 378, 3]]); } },
+    // slanted brush with two line-drawn lotus sprigs
+    brush: { h: 800, d: function (c) { c.save(); c.translate(500, 420); c.rotate(-.12); w(c, 'Save', -190, -40, 300, 'Kaushan Script'); w(c, 'the', -165, 105, 130, 'Kaushan Script'); w(c, 'Date', 185, 205, 300, 'Kaushan Script'); c.restore();
+      pen(c, [[590, 270, 3], [640, 200, 4], [730, 140, 4]]); lotus(c, 735, 140, .5, 130); pen(c, [[640, 205, 3], [700, 205, 3], [770, 235, 3]]); lotus(c, 772, 236, 1.2, 82); pen(c, [[320, 525, 3], [300, 600, 4], [225, 655, 4]]); lotus(c, 222, 655, -2.5, 120); pen(c, [[305, 592, 3], [320, 650, 3], [350, 690, 3]]); lotus(c, 352, 692, 2.7, 78); } },
+    // round letters held by one heart line
+    heart: { h: 980, d: function (c) { w(c, 'Save', 390, 320, 300, 'Leckerli One'); w(c, 'the', 190, 500, 150, 'Leckerli One'); w(c, 'Date', 590, 570, 285, 'Leckerli One');
+      pen(c, [[668, 200, 3], [724, 138, 7], [800, 104, 13], [880, 116, 18], [942, 176, 21], [966, 270, 21], [955, 380, 19], [915, 500, 17], [845, 620, 15], [750, 735, 14], [645, 838, 15], [540, 935, 18]]); pen(c, [[540, 935, 18], [440, 820, 11], [330, 720, 7], [215, 640, 2]]); star(c, 790, 265, 46); branch(c, 420, 660, .1, 250, 4); } },
+    // one line of pen writing and a long underline
+    pen: { h: 470, d: function (c) { w(c, 'Save the Date', 505, 240, 205, 'Great Vibes'); pen(c, [[840, 250, 3], [905, 256, 5], [940, 285, 7], [915, 318, 8], [840, 334, 8], [700, 330, 6], [540, 318, 5], [380, 318, 5], [240, 340, 6], [150, 375, 7], [122, 412, 6], [158, 434, 5], [230, 422, 4], [330, 386, 5], [450, 364, 6], [560, 362, 5], [650, 374, 2]]); } },
+    // wide capitals with a script word across
+    cross: { h: 690, d: function (c) { c.font = '400 10px "Playfair Display"'; w(c, 'SAVE', 500, 265, 330, 'Playfair Display'); w(c, 'DATE', 500, 610, 330, 'Playfair Display'); var g = c.fillStyle; c.save(); c.globalCompositeOperation = 'destination-out'; c.lineWidth = 20; c.lineJoin = 'round'; c.font = '400 250px "Great Vibes"'; c.strokeText('the', 500, 395); c.restore(); c.fillStyle = c.g2 || g; w(c, 'the', 500, 395, 250, 'Great Vibes'); c.fillStyle = g; } },
+    // swash capitals between two leaf sprigs
+    leaf: { h: 760, d: function (c) { w(c, 'Save', 430, 270, 290, 'Berkshire Swash'); w(c, 'the', 215, 470, 150, 'Berkshire Swash'); w(c, 'Date', 620, 540, 290, 'Berkshire Swash'); branch(c, 720, 255, -.35, 250, 4); branch(c, 480, 640, 3.0, 380, 6, 1); branch(c, 520, 640, .14, 380, 6); } },
+    // thick script, tilted, with a tail
+    tail: { h: 720, d: function (c) { c.save(); c.translate(500, 360); c.rotate(-.1); w(c, 'Save the', 0, -40, 265, 'Mr Dafoe'); w(c, 'Date', 40, 190, 330, 'Mr Dafoe'); pen(c, [[350, 195, 4], [405, 215, 10], [400, 248, 17], [330, 272, 21], [200, 282, 21], [30, 284, 17], [-160, 290, 12], [-320, 306, 7], [-430, 328, 2]]); c.restore(); star(c, 130, 420, 44); star(c, 925, 250, 36); } }
+  };
+})(window.VZD = window.VZD || {});

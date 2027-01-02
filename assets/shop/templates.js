@@ -115,6 +115,116 @@
   card('little-krishna', { paper: '#86A6BC', c: 900, b: [.13, 130, .87, 820], inks: [['Navy', '#0E1F36', '#0B2450', '#5A3F0A'], ['Wine', '#3A0F14', '#6E0F1A', '#5A3F0A']] });
   card('pudhumanai', { paper: '#F2E2C9', c: 900, b: [.11, 130, .89, 640], inks: [['Kumkum', '#4A1A14', '#8A1420', '#A87A2C'], DARK[1]] });
 
+  /* ---------- save the date ----------
+     Every design has its own lettering and its own arrangement, and the words always fill the clear part of the painting.
+     b: that clear part as [left, top, right, bottom] in page pixels. f: lettering for head, names, date and small lines.
+     l: the two arrangements to offer, from SDL below. An arrangement is a stack of rows [words, height, role, colour, options];
+     a row can also hold side by side cells: { h: height, row: [[share, stack], ...] } */
+  var SD = { h: ['Save the date', 'நாள் குறித்தாச்சு'], h1: ['Save', 'நாள்'], h2: ['the', '❀'], h3: ['Date', 'குறித்தாச்சு'], h23: ['the Date', 'குறித்தாச்சு'], and: ['and', 'மற்றும்'], who: ['Who', 'யார்'], when: ['When', 'எப்போது'], where: ['Where', 'எங்கே'] };
+  var SDK = { wedding: Object.assign({}, SD, { m: ['for the wedding of', 'எங்கள் திருமண நாள்'], m2: ['are getting married', 'திருமணம்'] }), engagement: Object.assign({}, SD, { m: ['for the engagement of', 'எங்கள் நிச்சயதார்த்த நாள்'], m2: ['are getting engaged', 'நிச்சயதார்த்தம்'] }) };
+  var SDL = {
+    names: function (K) { return [K.h && [K.h, 9, 's', 'ink', { up: 1, ls: .1 }], ['{a}', 21, 'n', 'accent'], ['&', 8, 'n', 'gold'], ['{b}', 21, 'n', 'accent'], ['{dd} {mon} {yyyy}', 15, 'd', 'ink'], ['{day}, {time}', 8, 's', 'ink'], ['{venue}', 11, 'n', 'accent'], ['{addr}', 7, 's', 'ink']]; },
+    letter: function (K) { return [K.h && [K.h, 9, 's', 'ink', { up: 1, ls: .08 }], ['{a}', 24, 'n', 'accent', { k: 1 }], [K.and, 9, 'n', 'gold', { k: .7 }], ['{b}', 24, 'n', 'accent', { k: 1 }], ['div', 5], ['{dd} {mon} {yyyy}', 13, 'd', 'ink'], ['{day}, {time}', 8, 's', 'ink'], ['{venue}', 11, 'd', 'accent'], ['{addr}', 7, 's', 'ink']]; },
+    poster: function (K) { return [[K.h1, 22, 'h', 'accent', { k: 1 }], [K.h2, 11, 'h', 'gold'], [K.h3, 22, 'h', 'accent', { k: 1 }], ['{a} & {b}', 13, 'n', 'ink'], ['{dd} {mon} {yyyy}', 13, 'd', 'accent'], ['{day}, {time}', 8, 's', 'ink'], ['{venue}', 11, 'n', 'accent'], ['{addr}', 7, 's', 'ink']]; },
+    left: function (K) { return [[K.h, 11, 'h', 'gold', { al: 'left' }], ['{a}', 23, 'n', 'accent', { al: 'left', k: 1 }], ['& {b}', 23, 'n', 'accent', { al: 'left', k: 1 }], ['{dd} {mon} {yyyy}', 14, 'd', 'ink', { al: 'left' }], ['{day}, {time}', 8, 's', 'ink', { al: 'left' }], ['{venue}', 11, 'd', 'accent', { al: 'left' }], ['{addr}', 8, 's', 'ink', { al: 'left' }]]; },
+    label: function (K) { return [[K.h, 13, 'h', 'gold'], ['{a}', 16, 'n', 'accent'], ['& {b}', 16, 'n', 'accent'], ['{dd}', 34, 'd', 'ink', { k: 1.05 }], ['{mon} {yyyy}', 13, 'd', 'accent'], ['{day}, {time}', 8, 's', 'ink'], ['{venue}', 11, 'n', 'accent'], ['{addr}', 7, 's', 'ink']]; },
+    line: function (K) { return [[K.h, 13, 'h', 'ink', { w: .74 }], ['{a} & {b}', 15, 'n', 'accent', { w: .96 }], ['{d2}.{m2}.{y2}', 27, 'd', 'accent', { k: 1 }], ['{day}, {time}', 9, 's', 'ink', { w: .9 }], ['{venue}', 11, 'n', 'accent', { w: .8 }], ['{addr}', 7, 's', 'ink', { w: .66 }]]; },
+    numbers: function (K) { return [{ h: 72, row: [[.43, [['{d2}', 1, 'd', 'accent', { al: 'left', k: 1.12 }], ['{m2}', 1, 'd', 'gold', { al: 'left', k: 1.12 }], ['{y2}', 1, 'd', 'accent', { al: 'left', k: 1.12 }]]], [.04, []], [.53, [[K.h1, 14, 'h', 'ink', { al: 'left' }], [K.h23, 14, 'h', 'ink', { al: 'left' }], ['{a}', 17, 'n', 'accent', { al: 'left' }], ['& {b}', 17, 'n', 'accent', { al: 'left' }], ['{day}', 9, 's', 'ink', { al: 'left' }], ['{time}', 9, 's', 'ink', { al: 'left' }]]]] }, ['{venue}', 13, 'n', 'gold', { al: 'left' }], ['{addr}', 9, 's', 'ink', { al: 'left' }]]; },
+    split: function (K) { return [[K.h, 24, 'h', 'accent', { k: 1 }], ['{a} & {b}', 18, 'n', 'ink'], { h: 36, row: [[.40, [['{dd}', 1, 'd', 'accent', { k: 1.2 }]]], [.60, [['{mon}', 15, 'd', 'gold', { al: 'left', k: .95 }], ['{yyyy}', 13, 'd', 'gold', { al: 'left', k: .95 }], ['{day}, {time}', 8, 's', 'ink', { al: 'left' }]]]] }, ['{venue}', 12, 'n', 'accent'], ['{addr}', 8, 's', 'ink']]; },
+    three: function (K) { return [[K.h1, 19, 'h', 'accent', { k: 1 }], [K.h23, 19, 'h', 'accent', { k: 1 }], ['{a} & {b}', 12, 'n', 'ink'], { h: 24, row: [[.31, [['{day}', 1, 's', 'ink', { k: .3 }]]], [.38, [['{dd}', 1, 'd', 'accent', { k: 1.1 }]]], [.31, [['{time}', 1, 's', 'ink', { k: .3 }]]]] }, ['{mon} {yyyy}', 11, 'd', 'accent'], ['{venue}', 10, 'n', 'ink'], ['{addr}', 7, 's', 'ink']]; },
+    tall: function (K) { return [[K.h, 12, 'h', 'ink'], ['{a} & {b}', 14, 'n', 'accent'], ['{dd}', 30, 'd', 'accent', { k: 1.1 }], ['{mon}', 17, 'd', 'gold', { k: 1 }], ['{yyyy}', 14, 'd', 'accent', { k: .95 }], ['{day}, {time}', 8, 's', 'ink'], ['{venue}', 11, 'n', 'accent'], ['{addr}', 7, 's', 'ink']]; },
+    lesson: function (K) { var q = function (l, a, b) { return { h: 22, row: [[.27, [[l, 1, 's', 'gold', { al: 'left', k: .36 }]]], [.73, [[a, 13, 'n', 'ink', { al: 'left' }], [b, 9, 's', 'ink', { al: 'left' }]]]] }; }; return [[K.h, 21, 'h', 'accent', { k: 1 }], q(K.who, '{a} & {b}', K.m2), q(K.when, '{dd} {mon} {yyyy}', '{day}, {time}'), q(K.where, '{venue}', '{addr}')]; }
+  };
+  function fill(L, x, y, w, h, rows, o) {
+    rows = rows.filter(Boolean); var sum = rows.reduce(function (a, r) { return a + (r.h || r[1]); }, 0), at = y;
+    rows.forEach(function (r) {
+      var rh = (r.h || r[1]) / sum * h;
+      if (r.row) { var cx = x; r.row.forEach(function (c) { fill(L, cx, at, w * c[0], rh, c[1], o); cx += w * c[0]; }); }
+      else if (r[0] === 'div') L.push(vec('divider', x + w / 2, at + rh / 2, w * .6));
+      else { var q = Object.assign({ one: 1 }, (o.o || {})[r[2]], r[4]), k = (q.k || .84) * ((o.z || {})[r[2]] || 1), rw = w * (r[0] === '{addr}' && o.a || q.w || 1); delete q.k; delete q.w; if (o.sh) q.sh = o.sh;
+        var c = o.c && o.c[r[3]] || r[3]; L.push(tx(r[0], Math.round(x + w / 2), Math.round(at + rh / 2), Math.round(rw), Math.round(rh * 1.3), Math.round(rh * k), o.f[r[2]], c, q)); }
+      at += rh;
+    }); return L;
+  }
+  function lk(n, t, x, y, w, h, s, f, c, c2, q) { return Object.assign(tx(t, x, y, w, h, s, f, c, { one: 1 }), { lock: n, lf: f }, c2 ? { c2: c2 } : {}, q || {}); }
+  function savedate(slug, o) {
+    T.list[slug] = { card: 1, k: SDK, pals: o.inks.map(function (p) { return { n: p[0], img: 'bg-r-' + slug, paper: o.paper, ink: p[1], accent: p[2], gold: p[3] }; }), make: function (K) {
+      if (o.set) { var L0 = o.set(K); L0.push({ id: 'e' + ++id, k: 'qr', x: o.q[0], y: o.q[1], w: 150 }); return [{ bg: { card: { c: 900 } }, els: L0 }]; }
+      return o.l.map(function (n) { var b = o.b, L = [], k = o.cap ? Object.assign({}, K, { h: '' }) : K; if (o.cap) L.push(tx(K.h, o.cap[0], o.cap[1], o.cap[2], 130, o.cap[3], o.f.h, o.cap[4], { one: 1, up: 1, ls: .03 }));
+        fill(L, b[0], b[1], b[2] - b[0], b[3] - b[1], SDL[n](k).filter(function (r) { return r && (r.h || r[0]); }), o); L.push({ id: 'e' + ++id, k: 'qr', x: o.q[0], y: o.q[1], w: 150 }); return { bg: { card: { c: 900 }, shade: o.shade }, els: L }; });
+    } };
+  }
+  savedate('milestone', { paper: '#3E9BAA', q: [800, 1340], inks: [['Maroon', '#262019', '#8E1F1A', '#B07A1E'], ['Teal', '#262019', '#0B535C', '#B07A1E']], set: function (K) { return [
+    tx(K.h, 572, 317, 620, 70, 42, 'jost', '#3A2803', { one: 1, up: 1, ls: .24 }), tx('{a}', 572, 524, 700, 160, 114, 'playfair', 'accent', { one: 1, up: 1, ls: .1 }), tx('&', 572, 640, 200, 120, 92, 'playfairi', 'gold'), tx('{b}', 572, 746, 700, 160, 114, 'playfair', 'accent', { one: 1, up: 1, ls: .1 }),
+    vec('divider', 572, 852, 380), tx('{dd} {mon} {yyyy}', 572, 922, 690, 100, 68, 'playfair', 'ink', { one: 1 }), tx('{day}, {time}', 572, 1008, 690, 66, 43, 'jost', 'ink', { one: 1 }), tx('{venue}', 572, 1074, 690, 66, 43, 'jost', 'ink', { one: 1 }), tx('{addr}', 572, 1136, 690, 66, 43, 'jost', 'ink', { one: 1 })]; } });
+  savedate('silk-letter', { paper: '#0E3B2A', q: [880, 1560], inks: [['Wine', '#33251C', '#7C1420', '#8A5E17'], ['Emerald', '#22302A', '#0F4A35', '#8A5E17']], set: function (K) { return [
+    tx(K.h, 385, 215, 650, 210, 158, 'pinyon', '#F6E3B4', { one: 1 }), tx('{a}', 480, 640, 720, 310, 245, 'pinyon', 'accent', { one: 1 }), tx(K.and, 300, 800, 220, 120, 88, 'pinyon', 'gold', { one: 1 }), tx('{b}', 565, 905, 720, 310, 245, 'pinyon', 'accent', { one: 1 }),
+    vec('divider', 527, 1122, 420), tx('{dd} {mon} {yyyy}', 527, 1215, 740, 110, 88, 'cormorant', 'ink', { one: 1, b: 1 }), tx('{day}, {time}', 527, 1318, 740, 76, 58, 'cormorant', 'ink', { one: 1, b: 1 }),
+    tx('{venue}', 560, 1590, 480, 90, 74, 'cormorant', '#F6E3B4', { one: 1, b: 1 }), tx('{addr}', 560, 1670, 480, 64, 48, 'cormorant', '#FFFFFF', { one: 1, b: 1 })]; } });
+  savedate('bougainvillea', { paper: '#EE6F62', q: [540, 1640], inks: [['Cream', '#FFFFFF', '#FFF9EC', '#FFF3C4'], ['Gold', '#FFFFFF', '#FFF0BE', '#FFF9EC']], set: function (K) { return [
+    tx(K.h, 540, 470, 540, 130, 100, 'parisienne', 'gold', { one: 1 }), tx('{a}', 540, 628, 560, 170, 138, 'yeseva', 'accent', { one: 1 }), tx('& {b}', 540, 776, 560, 170, 138, 'yeseva', 'accent', { one: 1 }),
+    vec('divider', 540, 892, 360), tx('{dd} {mon} {yyyy}', 540, 974, 560, 90, 62, 'yeseva', 'ink', { one: 1 }), tx('{day}, {time}', 540, 1056, 540, 64, 44, 'jost', 'ink', { one: 1 }), tx('{venue}', 540, 1160, 540, 74, 54, 'yeseva', 'gold', { one: 1 }), tx('{addr}', 540, 1230, 540, 64, 44, 'jost', 'ink', { one: 1 })]; } });
+  savedate('backwater', { paper: '#2C2560', q: [900, 1790], shade: 'rgba(24,14,60,.55)', inks: [['Cream', '#FFFFFF', '#FFF7E6', '#FFD98A'], ['Gold', '#FFFFFF', '#FFDF94', '#FFFFFF']], set: function (K) { var s = { one: 1, sh: 'rgba(30,10,50,.8)' }; return [
+    tx(K.h, 540, 262, 800, 120, 92, 'allura', 'gold', s), tx('{a}', 540, 420, 920, 220, 176, 'dmserif', 'accent', s), tx('& {b}', 540, 600, 920, 220, 176, 'dmserif', 'accent', s),
+    tx('{dd} {mon} {yyyy}', 540, 762, 860, 110, 84, 'dmserif', 'ink', s), tx('{day}, {time}', 540, 858, 820, 72, 50, 'jost', 'ink', s), tx('{venue}', 540, 1500, 760, 90, 72, 'dmserif', 'gold', s), tx('{addr}', 540, 1582, 760, 68, 48, 'jost', 'ink', s)]; } });
+  savedate('matchbox', { paper: '#E8B32C', q: [540, 1640], inks: [['Vermilion', '#1C2340', '#C22A1A', '#17603B'], ['Green', '#1C2340', '#17603B', '#C22A1A']], set: function (K) { return [
+    lk('leaf', K.h, 540, 765, 500, 370, 80, 'yatra', 'accent'),
+    tx('{a}', 540, 1030, 580, 172, 132, 'yatra', 'ink', { one: 1 }),
+    tx('& {b}', 540, 1162, 580, 172, 132, 'yatra', 'ink', { one: 1 }),
+    tx('{dd} {mon} {yyyy}', 540, 1292, 580, 91, 70, 'yatra', 'gold', { one: 1 }),
+    tx('{day}, {time}', 540, 1374, 560, 62, 48, 'jost', 'ink', { one: 1 }),
+    tx('{venue}', 540, 1466, 560, 91, 70, 'yatra', 'accent', { one: 1 }),
+    tx('{addr}', 540, 1546, 520, 57, 44, 'jost', 'ink', { one: 1 })]; } });
+  savedate('paper-moon', { paper: '#16213F', q: [540, 1180], inks: [['Night', '#2A2338', '#1C2A55', '#8A4E0C'], ['Plum', '#2A2338', '#5A1638', '#8A4E0C']], set: function (K) { return [
+    lk('fine', K.h, 540, 272, 500, 360, 80, 'marcellus', 'accent'),
+    tx('{a} & {b}', 540, 508, 820, 130, 100, 'cinzeldeco', 'accent', { one: 1 }),
+    tx('{dd} {mon} {yyyy}', 540, 620, 800, 114, 88, 'marcellus', 'gold', { one: 1 }),
+    tx('{day}, {time}', 540, 715, 700, 68, 52, 'marcellus', 'ink', { one: 1 }),
+    tx('{venue}', 540, 805, 640, 81, 62, 'marcellus', 'accent', { one: 1 }),
+    tx('{addr}', 540, 880, 560, 60, 46, 'marcellus', 'ink', { one: 1 })]; } });
+  savedate('brass-plate', { paper: '#4A0A14', q: [880, 1560], inks: [['Wine', '#240705', '#3E040C', '#FFF6DC'], ['Black', '#1A1106', '#1A1106', '#FFF6DC']], set: function (K) { return [
+    lk('cross', K.h, 540, 392, 480, 340, 64, 'cinzel', 'accent'),
+    tx('{a} & {b}', 540, 640, 820, 120, 92, 'cinzel', 'accent', { one: 1, up: 1 }),
+    tx('{dd} {mon} {yyyy}', 540, 750, 740, 91, 70, 'cinzel', 'ink', { one: 1 }),
+    tx('{day}, {time}', 540, 840, 600, 65, 50, 'cinzel', 'ink', { one: 1 }),
+    tx('{venue}', 540, 1520, 800, 101, 78, 'cinzel', '#F2CE86', { one: 1 }),
+    tx('{addr}', 540, 1604, 800, 62, 48, 'cinzel', '#FFF1DC', { one: 1 })]; } });
+  savedate('egret-lotus', { paper: '#FBF7F2', q: [590, 1400], inks: [['Rose', '#2F3A3C', '#A12F54', '#7C5D22'], ['Lotus leaf', '#2F3A3C', '#1F565C', '#7C5D22']], set: function (K) { return [
+    lk('brush', K.h, 545, 385, 640, 520, 110, 'parisienne', 'accent'),
+    tx('{a}', 550, 730, 600, 195, 150, 'parisienne', 'ink', { one: 1 }),
+    tx('& {b}', 560, 875, 600, 195, 150, 'parisienne', 'ink', { one: 1 }),
+    tx('{dd} {mon} {yyyy}', 550, 1005, 600, 104, 80, 'cormorant', 'accent', { one: 1, b: 1 }),
+    tx('{day}, {time}', 550, 1085, 560, 70, 54, 'cormorant', 'ink', { one: 1, b: 1 }),
+    tx('{venue}', 550, 1175, 560, 83, 64, 'cormorant', 'accent', { one: 1, b: 1 }),
+    tx('{addr}', 550, 1242, 540, 65, 50, 'cormorant', 'ink', { one: 1, b: 1 })]; } });
+  savedate('terrace-stars', { paper: '#101A44', q: [560, 1740], inks: [['Gold', '#FFFFFF', '#F6D894', '#FFC27A'], ['White', '#FFFFFF', '#FFFFFF', '#F6D894']], set: function (K) { return [
+    lk('tail', K.h, 540, 410, 680, 490, 100, 'josefin', 'accent', 0, { sh: 'rgba(5,8,34,.8)' }),
+    tx('{a} & {b}', 540, 730, 900, 140, 108, 'josefin', 'ink', { one: 1, up: 1, ls: .03, sh: 'rgba(5,8,34,.8)' }),
+    tx('{dd} {mon} {yyyy}', 540, 842, 860, 99, 76, 'josefin', 'accent', { one: 1, sh: 'rgba(5,8,34,.8)' }),
+    tx('{day}, {time}', 540, 926, 800, 65, 50, 'josefin', 'ink', { one: 1, sh: 'rgba(5,8,34,.8)' }),
+    tx('{venue}', 540, 1012, 800, 83, 64, 'josefin', 'accent', { one: 1, sh: 'rgba(5,8,34,.8)' }),
+    tx('{addr}', 540, 1082, 800, 62, 48, 'josefin', 'ink', { one: 1, sh: 'rgba(5,8,34,.8)' })]; } });
+  savedate('ring-day', { paper: '#3A1130', q: [540, 1820], inks: [['Gold', '#FFF3DE', '#F9CF7A', '#FFB25B'], ['Ivory', '#FFF3DE', '#FFF6E4', '#FFB25B']], set: function (K) { return [
+    lk('heart', K.h, 540, 478, 420, 410, 90, 'fraunces', 'accent'),
+    tx('{a} & {b}', 540, 742, 900, 135, 104, 'fraunces', 'ink', { one: 1 }),
+    tx('{dd} {mon} {yyyy}', 540, 842, 860, 96, 74, 'fraunces', 'accent', { one: 1 }),
+    tx('{day}, {time}', 540, 916, 800, 60, 46, 'jost', 'ink', { one: 1 }),
+    tx('{venue}', 540, 982, 800, 68, 52, 'fraunces', 'accent', { one: 1 }),
+    tx('{addr}', 540, 1036, 700, 55, 42, 'jost', 'ink', { one: 1 })]; } });
+  savedate('palace-mural', { paper: '#D9B47C', q: [540, 1340], inks: [['Red oxide', '#3A1F12', '#7E1E12', '#1E4A3A'], ['Indigo', '#2A2018', '#1E3358', '#7E1E12']], set: function (K) { return [
+    lk('curl', K.h, 545, 535, 500, 505, 90, 'rozha', 'accent'),
+    tx('{a} & {b}', 540, 862, 640, 120, 92, 'rozha', 'gold', { one: 1 }),
+    tx('{dd} {mon} {yyyy}', 540, 962, 640, 96, 74, 'rozha', 'accent', { one: 1 }),
+    tx('{day}, {time}', 540, 1040, 600, 73, 56, 'cormorant', 'ink', { one: 1, b: 1 }),
+    tx('{venue}', 540, 1122, 600, 83, 64, 'rozha', 'accent', { one: 1 }),
+    tx('{addr}', 540, 1178, 430, 65, 50, 'cormorant', 'ink', { one: 1, b: 1 })]; } });
+  savedate('chalk-slate', { paper: '#4FB3AE', q: [540, 1260], inks: [['Chalk', '#FFFFFF', '#FFFFFF', '#FFD65E'], ['Yellow chalk', '#FFFFFF', '#FFE28A', '#FFB38A']], set: function (K) { return [
+    lk('pen', K.h, 545, 500, 700, 330, 110, 'kalam', 'gold'),
+    tx('{a} & {b}', 545, 690, 740, 146, 112, 'kalam', 'accent', { one: 1 }),
+    tx('{dd} {mon} {yyyy}', 545, 808, 740, 107, 82, 'kalam', 'gold', { one: 1 }),
+    tx('{day}, {time}', 545, 892, 700, 70, 54, 'kalam', 'ink', { one: 1 }),
+    tx('{venue}', 545, 972, 700, 83, 64, 'kalam', 'gold', { one: 1 }),
+    tx('{addr}', 545, 1036, 680, 62, 48, 'kalam', 'ink', { one: 1 })]; } });
   T.make = function (slug, kind, lang) {
     var t = T.list[slug], it = VZ.find('digital', slug); if (!t) return null; kind = kind || it.fn[0]; id = 0;
     return { v: 2, t: slug, kind: kind, lang: lang || 'en', pi: 0, pal: Object.assign({}, t.pals[0]), f: T.sample(kind, lang, slug), pages: t.make(T.K(slug, kind)).map(function (p) { if (!p.bg) p.bg = {}; return p; }) };

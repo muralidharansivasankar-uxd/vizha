@@ -68,6 +68,24 @@
     { id: 'vibes', n: 'Great Vibes', css: '"Great Vibes"', w: [400, 400] },
     { id: 'flaviotte', n: 'Flaviotte', css: '"Flaviotte"', w: [400, 400] },
     { id: 'sans', n: 'General Sans', css: '"General Sans"', w: [450, 600] },
+    { id: 'anton', n: 'Anton', css: '"Anton"', w: [400, 400], tf: 'catamaran', tb: 1 },
+    { id: 'pinyon', n: 'Pinyon Script', css: '"Pinyon Script"', w: [400, 400], tf: 'kavi' },
+    { id: 'yeseva', n: 'Yeseva One', css: '"Yeseva One"', w: [400, 400], tf: 'notoserif', tb: 1 },
+    { id: 'dmserif', n: 'DM Serif Display', css: '"DM Serif Display"', w: [400, 400], tf: 'notoserif', tb: 1 },
+    { id: 'cinzeldeco', n: 'Cinzel Decorative', css: '"Cinzel Decorative"', w: [400, 400], tf: 'arima', tb: 1 },
+    { id: 'cinzel', n: 'Cinzel', css: '"Cinzel"', w: [400, 400], tf: 'notoserif', tb: 1 },
+    { id: 'parisienne', n: 'Parisienne', css: '"Parisienne"', w: [400, 400], tf: 'kavi' },
+    { id: 'josefin', n: 'Josefin Sans', css: '"Josefin Sans"', w: [400, 400], tf: 'meera' },
+    { id: 'fraunces', n: 'Fraunces', css: '"Fraunces"', w: [400, 400], tf: 'catamaran', tb: 1 },
+    { id: 'yatra', n: 'Yatra One', css: '"Yatra One"', w: [400, 400], tf: 'arima', tb: 1 },
+    { id: 'rozha', n: 'Rozha One', css: '"Rozha One"', w: [400, 400], tf: 'notoserif', tb: 1 },
+    { id: 'marcellus', n: 'Marcellus', css: '"Marcellus"', w: [400, 400], tf: 'arima' },
+    { id: 'playfair', n: 'Playfair', css: '"Playfair Display"', w: [400, 400], tf: 'notoserif', tb: 1 },
+    { id: 'playfairi', n: 'Playfair Italic', css: '"Playfair Italic"', w: [400, 400], tf: 'kavi' },
+    { id: 'jost', n: 'Jost', css: '"Jost"', w: [400, 400], tf: 'meera' },
+    { id: 'allura', n: 'Allura', css: '"Allura"', w: [400, 400], tf: 'kavi' },
+    { id: 'kalam', n: 'Kalam', css: '"Kalam"', w: [400, 400], tf: 'kavi' },
+    { id: 'chalk', n: 'Fredericka the Great', css: '"Fredericka the Great"', w: [400, 400], tf: 'kavi' },
     { id: 'arima', n: 'அரிமா', ta: 1, css: '"Arima Tamil","Vizha Deepam"', w: [400, 700] },
     { id: 'notoserif', n: 'செரிஃப்', ta: 1, css: '"Noto Serif Tamil","Cormorant Garamond"', w: [400, 700] },
     { id: 'kavi', n: 'கவிவாணர்', ta: 1, css: '"Kavivanar","Great Vibes"', w: [400, 400] },
@@ -79,7 +97,7 @@
   D.stack = function (id) { return D.font(id).css + ',"Arima Tamil","General Sans",serif'; };
   D.loadFonts = function () {
     if (!document.fonts) return Promise.resolve();
-    var names = ['400 40px "Vizha Deepam"', '600 40px "Vizha Deepam"', '500 40px "Cormorant Garamond"', '700 40px "Cormorant Garamond"', '400 40px "Great Vibes"', '400 40px "Flaviotte"', '450 40px "General Sans"', '600 40px "General Sans"'],
+    var names = ['400 40px "Vizha Deepam"', '600 40px "Vizha Deepam"', '500 40px "Cormorant Garamond"', '700 40px "Cormorant Garamond"', '400 40px "Great Vibes"', '400 40px "Flaviotte"', '400 40px "Elsie Swash"', '400 40px "Kaushan Script"', '400 40px "Leckerli One"', '400 40px "Berkshire Swash"', '400 40px "Mr Dafoe"', '450 40px "General Sans"', '600 40px "General Sans"'].concat(D.fonts.filter(function (f) { return f.tf; }).map(function (f) { return '400 40px ' + f.css; })),
         ta = ['400 40px "Arima Tamil"', '700 40px "Arima Tamil"', '400 40px "Noto Serif Tamil"', '700 40px "Noto Serif Tamil"', '400 40px "Kavivanar"', '400 40px "Meera Inimai"', '400 40px "Catamaran Tamil"', '700 40px "Catamaran Tamil"'];
     return Promise.all(names.map(function (n) { return document.fonts.load(n, 'Aa'); }).concat(ta.map(function (n) { return document.fonts.load(n, 'அழைப்பு'); }))).catch(function () {});
   };
@@ -131,6 +149,7 @@
     var f = doc.f, L = doc.lang;
     if (key === 'date') return VZ.date(f.date, L); if (key === 'day') return VZ.date(f.date, L, 'day'); if (key === 'dnum') return VZ.date(f.date, L, 'num');
     if (key === 'time') return VZ.time(f.time, L);
+    if (/^(dd|d2|m2|y2|mon|yyyy)$/.test(key)) { var p = /^(\d{4})-(\d\d)-(\d\d)/.exec(f.date || ''); if (!p) return ''; var M = L === 'ta' ? 'ஜனவரி பிப்ரவரி மார்ச் ஏப்ரல் மே ஜூன் ஜூலை ஆகஸ்ட் செப்டம்பர் அக்டோபர் நவம்பர் டிசம்பர்' : 'January February March April May June July August September October November December'; return { dd: String(+p[3]), d2: p[3], m2: p[2], y2: p[1].slice(2), yyyy: p[1], mon: M.split(' ')[+p[2] - 1] }[key]; } // pieces of the date, for save the date designs
     return f[key] || '';
   };
   D.text = function (doc, e) {
@@ -147,11 +166,11 @@
   }
   D.fit = function (ctx, doc, e) {
     var s = D.text(doc, e), ta = D.isTa(s), fid = e.f, F = D.font(fid);
-    if (ta && !F.ta) F = D.font(F.id === 'sans' ? 'catamaran' : 'arima');
+    var tb = ta && F.tb; if (ta && !F.ta) F = D.font(F.tf || (F.id === 'sans' ? 'catamaran' : 'arima'));
     if (e.up && !ta) s = s.toUpperCase();
     var size = e.s * (ta ? (e.f === 'vibes' ? .62 : e.f === 'sans' ? .94 : .82) : 1), lh = e.lh || (ta ? 1.42 : 1.22), lines, w, min = size * .32;
     for (;;) {
-      ctx.font = F.w[e.b ? 1 : 0] + ' ' + size + 'px ' + F.css + ',"Arima Tamil","General Sans",serif';
+      ctx.font = F.w[e.b || tb ? 1 : 0] + ' ' + size + 'px ' + F.css + ',"Arima Tamil","General Sans",serif';
       if ('letterSpacing' in ctx) ctx.letterSpacing = (ta ? 0 : (e.ls || 0) * size) + 'px';
       lines = wrap(ctx, s, e.w); w = Math.max.apply(0, lines.map(function (l) { return ctx.measureText(l).width; }).concat(0));
       if ((w <= e.w + 1 && lines.length * size * lh <= e.h + size * .3 && !(e.one && lines.length > 1)) || size <= min) break;
@@ -218,7 +237,8 @@
       var z = D.size(doc, e); boxes[e.id] = { x: e.x, y: e.y, r: e.r || 0, w: z.w, h: z.h };
       ctx.save(); ctx.translate(e.x, e.y); if (e.r) ctx.rotate(e.r * Math.PI / 180); if (e.fl) ctx.scale(-1, 1);
       if (e.o !== undefined) ctx.globalAlpha = e.o;
-      if (e.k === 'text') {
+      if (e.k === 'text' && lettered(ctx, doc, e, boxes[e.id])) { /* drawn lettering */ }
+      else if (e.k === 'text') {
         var F = D.fit(ctx, doc, e); ctx.fillStyle = D.color(doc, e.c); ctx.textBaseline = 'alphabetic'; var al = e.al || 'center';
         if (e.sh) { ctx.shadowColor = e.sh; ctx.shadowBlur = 24; }
         /* place each line by the ink itself, so Tamil and English both sit exactly where they should */
@@ -235,6 +255,14 @@
     if (o.mark) mark(ctx, W, H);
     ctx.restore(); return boxes;
   };
+  // "Save the date" as drawn lettering (lettering.js). Other words, Tamil or another font fall back to normal text
+  function lettered(ctx, doc, e, box) {
+    var L = e.lock && D.lock && D.lock[e.lock]; if (!L || e.f !== e.lf || !/^save the date$/i.test(D.text(doc, e))) return false;
+    var k = Math.min(e.w / 1000, e.h / L.h), m = ctx.getTransform ? Math.max(1, Math.abs(ctx.getTransform().a)) : 1, o = document.createElement('canvas'), z = k * m * 1.25; o.width = Math.ceil(1080 * z); o.height = Math.ceil((L.h + 80) * z);
+    var c = o.getContext('2d'); c.scale(z, z); c.translate(40, 40); c.fillStyle = c.strokeStyle = D.color(doc, e.c); c.g2 = D.color(doc, e.c2 || 'gold'); L.d(c);
+    if (e.sh) { ctx.shadowColor = e.sh; ctx.shadowBlur = 24; } ctx.drawImage(o, -1080 * k / 2, -(L.h + 80) * k / 2, 1080 * k, (L.h + 80) * k);
+    box.al = 'center'; box.tw = 1000 * k; box.th = L.h * k; return true;
+  }
   function checks(c, W, H, pal) { // the woven check border of the kattam card, one square deep on any page size
     var nx = Math.round(W / 120), ny = Math.round(H / 120), tw = W / nx, th = H / ny, k = 0, x, y, d = pal.tile || ['rgba(62,92,190,.42)', 'rgba(2,5,24,.5)'];
     function cell(i, j) { var a = (i + j) % 2; c.fillStyle = d[a]; c.fillRect(i * tw, j * th, tw + .5, th + .5); if (a) { var m = D.img(MOT[k++ % MOT.length]); if (m.ok) { var s = Math.min(tw * .56 / m.im.width, th * .56 / m.im.height), w = m.im.width * s, h = m.im.height * s; c.drawImage(m.im, (i + .5) * tw - w / 2, (j + .5) * th - h / 2, w, h); } } }

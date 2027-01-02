@@ -59,7 +59,7 @@
 
   /* image invitations that cost nothing: every design for these functions, and these designs for every function */
   /* image invitations are marketing, not income: every function except weddings is free; for weddings, these designs are free and the rest are paid */
-  V.free = { fn: ['engagement', 'valaikappu', 'manjal', 'kaathani', 'naming', 'birthday', 'housewarming'], designs: ['vinayagar-window', 'neelam-garden', 'kumkum-garden', 'navy-kattam'] };
+  V.free = { fn: ['engagement', 'valaikappu', 'manjal', 'kaathani', 'naming', 'birthday', 'housewarming'], designs: ['vinayagar-window', 'neelam-garden', 'kumkum-garden', 'navy-kattam', 'milestone', 'bougainvillea', 'matchbox', 'paper-moon', 'egret-lotus', 'terrace-stars', 'palace-mural', 'chalk-slate'] };
 
   /* albums: price of ONE sheet at each number of sheets. The first number is the smallest order */
   V.sheets = { 20: 80, 40: 76, 60: 73, 100: 70 };
@@ -97,7 +97,7 @@
   V.create = [{ k: 'invites', i: 'kumkum-garden', t: ['Tamil and English'] }, { k: 'digital', i: 'digital', t: ['Free with printed cards'] }, { k: 'video', i: 'video-oonjal', t: ['Your names inside'] }, { k: 'web', i: 'website', t: ['One link to share'] }, { k: 'album', i: 'album', t: ['From your photos'] }, { k: 'extras', i: 'extras', t: ['Match your card'] }];
   V.cat = {
     invites: { n: 'Printed invitations', m: 'Choose a card and how many. We print them.', d: 'Choose a card and how many you need. Send us your details on WhatsApp and we print them.', unit: 'card', cta: 'See prices' },
-    digital: { n: 'Image invitations', m: 'One picture to share on WhatsApp. You edit it.', d: 'All details on one page, in two versions. Change the names, colours and artwork yourself. Free for engagements and family functions; for weddings, some designs are free.', cta: 'Edit this design', custom: ['An image invitation drawn for your family.', 'Tell us the colours, artwork and wording you have in mind, in Tamil or English. We send a price first, and a first design to check before anything is final.'] },
+    digital: { n: 'Image invitations', m: 'One picture to share on WhatsApp. You edit it.', d: 'All details on one page. Change the names, colours and artwork yourself. Free for engagements and family functions; for weddings, some designs are free.', cta: 'Edit this design', custom: ['An image invitation drawn for your family.', 'Tell us the colours, artwork and wording you have in mind, in Tamil or English. We send a price first, and a first design to check before anything is final.'] },
     web:     { n: 'Website invitations', m: 'One link with events, maps, countdown and RSVP.', d: 'Answer a few steps and get one link with your events, maps, countdown and RSVP.', cta: 'Make it yours', custom: ['A website designed around your vizha.', 'Your photographs, your story and your events, laid out for you. Tell us what you want and we send a price before we start.'] },
     video:   { n: 'Video invitations', m: 'See your own names moving inside the video.', d: 'Type your names, date and venue, and watch them move inside the video. Order it and we send the full HD video for WhatsApp and Instagram.', cta: 'Put your names in', custom: ['A video made for your family.', 'Your own photos, your likeness or a story of your own. Tell us what you have in mind. We send a price first, and a first look to check before anything is final.'] },
     album:   { n: 'Album design', m: 'Designed for you, from your photographs.', d: 'Every album is designed for you, from your own photographs. See the styles we work in, then choose how many sheets you need.' },
@@ -202,6 +202,19 @@
       spec: [['Size', 'We confirm the size with you on WhatsApp'], ['Fold', 'Trifold with a side flap'], ['Thickness', PAPER], ['Envelope', 'Plain or printed, your choice'], ['Finish', 'Matt print'], ['In the set', '1 trifold card'], ['Printed sides', 'Front, inside and back']] },
 
     // image invitations: one for every printed card, in the same theme. The wording changes with the function
+    // save the date: the date is the hero. Each one works for a wedding and an engagement
+    { k: 'digital', s: 'milestone', t: 'Milestone', fn: ['wedding', 'engagement'], tags: ['Save the date', 'Illustrated', 'Scooter', 'Village road', 'Any religion'] },
+    { k: 'digital', s: 'silk-letter', t: 'Silk letter', fn: ['wedding', 'engagement'], tags: ['Save the date', 'Realistic', 'Jasmine', 'Wax seal', 'Minimal', 'Any religion'] },
+    { k: 'digital', s: 'bougainvillea', t: 'Bougainvillea wall', fn: ['wedding', 'engagement'], tags: ['Save the date', 'Painted', 'Chettinad', 'Floral', 'Kolam'] },
+    { k: 'digital', s: 'backwater', t: 'Backwater dusk', fn: ['wedding', 'engagement'], tags: ['Save the date', 'Painted', 'Oil painting', 'Boat', 'Sunset', 'Any religion'] },
+    { k: 'digital', s: 'matchbox', t: 'Matchbox', fn: ['wedding', 'engagement'], tags: ['Save the date', 'Illustrated', 'Retro', 'Parrots', 'Bold'] },
+    { k: 'digital', s: 'paper-moon', t: 'Paper moon', fn: ['wedding', 'engagement'], tags: ['Save the date', 'Paper cut', 'Gopuram', 'Moon', 'Night'] },
+    { k: 'digital', s: 'brass-plate', t: 'Brass plate', fn: ['wedding', 'engagement'], tags: ['Save the date', 'Realistic', 'Marigold', 'Rings', 'Silk', 'Thamboolam'] },
+    { k: 'digital', s: 'egret-lotus', t: 'Egret and lotus', fn: ['wedding', 'engagement'], tags: ['Save the date', 'Watercolour', 'Lotus', 'Light', 'Minimal', 'Any religion'] },
+    { k: 'digital', s: 'terrace-stars', t: 'Terrace under stars', fn: ['wedding', 'engagement'], tags: ['Save the date', 'Realistic', 'Night', 'Lamp', 'Oonjal'] },
+    { k: 'digital', s: 'ring-day', t: 'Ring day', fn: ['wedding', 'engagement'], tags: ['Save the date', 'Illustrated', 'Couple', 'Banana leaf', 'Modern'] },
+    { k: 'digital', s: 'palace-mural', t: 'Palace mural', fn: ['wedding', 'engagement'], tags: ['Save the date', 'Painted', 'Peacock', 'Thanjavur', 'Kerala', 'Traditional'] },
+    { k: 'digital', s: 'chalk-slate', t: 'Chalk slate', fn: ['wedding', 'engagement'], tags: ['Save the date', 'Realistic', 'Marigold', 'Filter coffee', 'Fun', 'Any religion'] },
     { k: 'digital', s: 'vinayagar-window', t: 'Vinayagar window', fn: ['wedding', 'engagement', 'housewarming', 'naming', 'kaathani'], tags: ['Vinayagar', 'Lotus damask', 'Hindu'] },
     { k: 'digital', s: 'neelam-garden', t: 'Neelam garden', fn: ['wedding', 'engagement', 'housewarming', 'naming', 'birthday'], tags: ['Floral', 'Modern', 'Any religion'] },
     { k: 'digital', s: 'kumkum-garden', t: 'Kumkum garden', fn: ['wedding', 'engagement', 'valaikappu', 'manjal', 'birthday'], tags: ['Floral', 'Painted', 'Any religion'] },
@@ -231,6 +244,10 @@
       d: 'Two gold needles sew along a Kanchipuram silk and your names appear in zari. The threads meet in one knot: with a thaali for a wedding, or two rings for an engagement. 26 seconds with music.' },
     { k: 'video', s: 'talkies', t: 'Kalyana Talkies', l: 'Your love story, now showing', fn: ['wedding', 'engagement'], im: ['video-talkies.webp'], tags: ['Video', 'Cinema', 'Theatre', 'Movie poster', 'Ticket', 'Fun', 'Neon', 'Tamil cinema', '27 seconds'],
       d: 'First day, first show. Your names on a hand-painted film poster, the date on a cinema ticket, then the curtain opens for the big screen. 27 seconds with music.' },
+    { k: 'video', s: 'mazhai', t: 'Mazhai', l: 'Written on a rainy window', fn: ['wedding', 'engagement'], im: ['video-mazhai.webp'], tags: ['Video', 'Rain', 'Night', 'Save the date', 'Filter coffee', 'Modern', 'Any religion', '16 seconds'],
+      d: 'A rainy night, two tumblers of coffee, and your names written with a finger on the misty glass. A short save the date, 16 seconds with the sound of rain.' },
+    { k: 'video', s: 'vaanoli', t: 'Vaanoli', l: 'A special broadcast on an old radio', fn: ['wedding', 'engagement'], im: ['video-vaanoli.webp'], tags: ['Video', 'Radio', 'Nostalgia', 'Evening', 'Any religion', '26 seconds'],
+      d: 'An old valve radio warms up at dusk. The needle sweeps across the glass and your names, date and place light up, station by station. 26 seconds with music.' },
     { k: 'video', s: 'oonjal', t: 'Oonjal', l: 'On a flower swing', fn: ['engagement'], im: ['video-oonjal.webp'], tags: ['Video', 'Oonjal', 'Swing', 'Pillaiyar', 'Lamps', 'Rings', 'Nichayathartham', 'Hindu', '31 seconds'],
       d: 'A wall of oil lamps lights up, a kolam draws itself, and each letter of your name hangs on a flower string. 31 seconds with music.' },
     { k: 'video', s: 'vaanam', t: 'Vaanam', l: 'Balloons in the clouds', fn: ['birthday'], im: ['video-vaanam.webp'], tags: ['Video', 'Kids', 'Balloons', 'Elephant', 'Rainbow', 'Clouds', 'Girl', 'Boy', 'Any religion', '31 seconds'],

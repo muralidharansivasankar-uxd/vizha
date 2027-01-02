@@ -120,6 +120,55 @@
         var z = function (t, y, zz, at, col, o) { W('s', t, Object.assign({ z: zz, y: y, t: at, c: col, w: 1.02, m: 'rise', span: 14 }, o)); }; z(g.closing_title, .260, .043, 580, R, { f: 'l', sp: .12 }); z(g.bride_name, .530, .140, 584, K); z('&', .680, .070, 592, R); z(g.groom_name, .890, .140, 584, K); z(g.closing_date, 1.140, .075, 602, R, { f: 'l', sp: .1 });
       }
     }
+    ,mazhai: { // a short teaser: three thoughts written on one misty window
+      boards: 1, hd: 1, plate: 'mazhai-clear.webp', scenes: ['The glass', 'The names', 'The day'],
+      fields: [['opening_title', 'First words', 'We’re getting married', 0, 'She said yes'], ['bride_name', 'Bride name', 'Yazhini', 1], ['groom_name', 'Groom name', 'Karthik', 1], ['day', 'Day', '20', 2], ['month', 'Month number', '01', 2], ['year', 'Year, two numbers', '27', 2], ['venue_name', 'Venue name', 'Sri Mahal', 2], ['venue_place', 'Venue place', 'Coimbatore', 2], ['closing_title', 'Closing line', 'See you there', 2]],
+      words: function (g, W) {
+        var M = function (t, y, z, at, out, o) { W('g', t, Object.assign({ f: 'l', m: 'mist', z: z, y: y, t: at, t1: out, w: .60, sp: .10, span: 34, step: 4, pen: 15 }, o)); }, H = halves(g.opening_title);
+        if (H.length > 1) { M(H[0], .42, .060, 18, 118); M(H[1], .55, .060, 40, 118); } else M(H[0], .48, .072, 18, 118);
+        M(g.bride_name, .40, .078, 130, 240); M(g.groom_name, .60, .078, 152, 240);
+        M(g.day + '.' + g.month + '.' + g.year, .42, .092, 254, 0, { pen: 18, sp: .02 }); M(g.venue_name, .585, .042, 290, 0, { pen: 17 }); M(g.venue_place, .67, .036, 306, 0, { pen: 19 }); M(g.closing_title, .815, .034, 330, 0, { pen: 19 });
+      }
+    }
+    ,vaanoli: {
+      boards: 1, hd: 1, scenes: ['Switching on', 'The names', 'The day', 'The place', 'Signing off'],
+      fields: COUPLE([0, 1, 2, 3, 4], { opening_line: 'This is a special broadcast', opening_title: 'Two hearts, one station', bride_line: '', groom_line: '', date_title: 'Tune in on', venue_title: 'Live from', reception_line: '', closing_title: 'Stay tuned. We are waiting for you' }).filter(function (f) { return !/_line$/.test(f[0]) || f[0] === 'opening_line'; }),
+      words: function (g, W) {
+        // the needle crosses the glass five times. Words light up as it passes and go out on its next pass
+        var SW = [[58, 118], [150, 206], [286, 338], [412, 462], [520, 566]], N = .565, ss = function (t) { return t * t * t * (t * (t * 6 - 15) + 10); };
+        var when = function (k) { return function (x) { if (k >= SW.length) return 1e9; var a = SW[k][0], b = SW[k][1], s = k % 2 ? -1 : 1, want = (x / N * s + 1) / 2; for (var f = a; f < b; f++) if (ss((f - a) / (b - a)) >= want) return f; return b; }; };
+        var G = function (k, t, x, y, z, c, w, o) { W('d', t, Object.assign({ m: 'glow', x: x, y: y, z: z, c: c, w: w, at: when(k), out: when(k + 1) }, o)); }, L = '#FFC56E', C = '#FFF0CC', sm = { f: 'l', sp: .14 };
+        G(0, U(g.opening_line), 0, .165, .030, L, 1.06, sm); var H = g.opening_title.length > 16 ? halves(g.opening_title) : [g.opening_title]; if (H.length > 1) { G(0, H[0], 0, .335, .085, C, 1.06); G(0, H[1], 0, .495, .085, C, 1.06); } else G(0, H[0], 0, .42, .115, C, 1.06);
+        G(1, g.bride_name, -.290, .375, .092, C, .47); G(1, '&', 0, .368, .058, L, .1); G(1, g.groom_name, .290, .375, .092, C, .47);
+        G(2, U(g.date_title), .22, .190, .030, L, .60, sm); G(2, g.day, -.345, .465, .270, C, .42); G(2, g.month_year, .22, .330, .070, C, .66); G(2, V.weekday(g.day, g.month_year), .22, .410, .034, L, .6, sm); G(2, g.time, .22, .505, .036, C, .66, sm);
+        G(3, U(g.venue_title), 0, .165, .030, L, 1.0, sm); G(3, g.venue_name, 0, .365, .125, C, 1.06); G(3, g.venue_place, 0, .505, .042, L, 1.04, sm);
+        G(4, g.bride_name + ' & ' + g.groom_name, 0, .250, .098, C, 1.06); G(4, g.closing_date, 0, .385, .060, L, .9, sm); G(4, g.closing_title, 0, .510, .032, C, 1.06, sm);
+      }
+    }
+    ,theppam: {
+      boards: 1, hd: 1, scenes: ['The temple tank', 'The names', 'The day', 'The float'],
+      fields: COUPLE([0, 1, 2, 3, 3], { opening_line: 'On a night of a thousand lamps', opening_title: 'We are getting married', bride_line: '', groom_line: '', date_title: 'Save the date', venue_title: 'Come to', reception_line: '', closing_title: 'Your light will make it brighter' }).filter(function (f) { return !/(_line|closing_date)$/.test(f[0]) || f[0] === 'opening_line'; }),
+      words: function (g, W) {
+        var S = function (t, y, z, at, out, o) { W('sky', t, Object.assign({ m: 'star', z: z, y: y, d: z * .115, w: 14.4, t: at, t1: out, span: 46, step: 2 }, o)); }, H = halves(g.opening_title);
+        W('sky', g.opening_line, { f: 'l', m: 'fade', z: .78, y: .6, c: '#FFE2A8', w: 14, sp: .06, t: 14, t1: 128, span: 24 }); if (H.length > 1) { S(H[0], 3.0, 2.3, 24, 128); S(H[1], 5.6, 2.3, 44, 128); } else S(H[0], 3.6, 2.6, 24, 128);
+        var D = function (b, t, y, z, at, out, o) { W(b, t, Object.assign({ m: 'diya', z: z, y: y, d: .118, w: 3.7, t: at, t1: out, span: 54, step: 3 }, o)); };
+        D('w1', g.bride_name, 1.15, 1.16, 176, 352); D('w1', '&', 2.10, .70, 206, 352, { d: .10 }); D('w1', g.groom_name, 3.20, 1.10, 216, 352, { w: 3.3 });
+        W('w2', g.date_title, { f: 'l', m: 'fade', z: .30, y: .14, c: '#FFD98E', w: 3.6, sp: .10, t: 384, t1: 512, span: 24 }); D('w2', g.day, 2.0, 1.66, 392, 512, { d: .13 }); D('w2', g.month_year, 2.98, .62, 416, 512, { d: .092, w: 3.2 }); W('w2', V.weekday(g.day, g.month_year) + ', ' + g.time, { f: 'l', m: 'fade', z: .24, y: 3.50, c: '#FFE9BE', w: 2.9, sp: .03, t: 438, t1: 512, span: 24 });
+        var K = '#6A1016', P = function (t, y, z, at, o) { W('s', t, Object.assign({ m: 'fade', c: K, z: z, y: y, w: 3.0, t: at, span: 22 }, o)); };
+        P(g.bride_name + ' & ' + g.groom_name, .52, .36, 544); P(g.venue_title, .90, .17, 552, { f: 'l', c: '#8A5A12', sp: .08 }); var N = g.venue_name.length > 12 ? halves(g.venue_name) : [g.venue_name]; if (N.length > 1) { P(N[0], 1.32, .40, 558); P(N[1], 1.74, .40, 562); } else P(N[0], 1.52, .54, 558); P(g.venue_place, 2.10, .20, 568, { f: 'l', c: '#3A1A10' }); P(g.closing_title, 2.50, .15, 580, { f: 'l', c: '#8A5A12' });
+      }
+    }
+    ,payanam: {
+      boards: 1, hd: 1, scenes: ['First station', 'The names', 'The day', 'Last stop'],
+      fields: COUPLE([0, 1, 2, 3, 3], { opening_line: 'Next stop', opening_title: 'Forever', bride_line: '', groom_line: '', date_title: 'Arriving on', venue_title: 'Get down at', reception_line: '', closing_title: 'Your seat is kept' }).filter(function (f) { return !/(_line|closing_date)$/.test(f[0]) || f[0] === 'opening_line'; }),
+      words: function (g, W) {
+        var K = '#17130E', B = function (b, t, y, z, o) { W(b, t, Object.assign({ f: 'l', z: z, y: y, c: K, w: 1.02, sp: .08 }, o)); }, R = '#8E1414';
+        B('b0', U(g.opening_line), .300, .058); var H = g.opening_title.length > 11 ? halves(g.opening_title) : [g.opening_title]; if (H.length > 1) { B('b0', U(H[0]), .540, .125); B('b0', U(H[1]), .760, .125); } else B('b0', U(H[0]), .640, .165); B('b0', g.month_year, .940, .055, { c: R });
+        B('b1', U(g.bride_name), .435, .150); B('b1', '&', .620, .085, { f: 'n', c: R }); B('b1', U(g.groom_name), .865, .150);
+        B('b2', U(g.date_title), .270, .046); B('b2', g.day, .665, .320, { f: 'n' }); B('b2', U(g.month_year), .800, .075); B('b2', g.time, .930, .050, { c: R });
+        B('b3', U(g.venue_title), .270, .046); H = g.venue_name.length > 11 ? halves(g.venue_name) : [g.venue_name]; if (H.length > 1) { B('b3', U(H[0]), .460, .105); B('b3', U(H[1]), .630, .105); } else B('b3', U(H[0]), .550, .145); B('b3', g.venue_place, .760, .052); B('b3', g.closing_title, .940, .050, { c: R });
+      }
+    }
     ,naatkaatti: {
       boards: 1, page: { w: .5, h: .505 }, hd: 1,
       scenes: ['The first page', 'The names', 'The date', 'The venue', 'The last page'],
@@ -230,7 +279,7 @@
   function state() { scn.classList.toggle('on', !vid.paused); if (!vid.paused) scn.classList.add('was'); $('#pl').setAttribute('aria-label', vid.paused ? 'Play the video' : 'Pause the video'); }
   ['play', 'pause'].forEach(function (n) { vid.addEventListener(n, state); }); vid.addEventListener('seeked', function () { show(); });
   function still(s) { scn.classList.add('was'); vid.pause(); var S = scenes[s]; if (S) seekTo((starts[s] + S.n - 14) / FPS); }
-  Promise.all([new FontFace('Vz Name', 'url(assets/video/name.woff2)').load(), new FontFace('Vz Label', 'url(assets/video/label.woff2)').load(), document.fonts.load('40px "Arima Tamil"', 'அ'), document.fonts.load('40px "Catamaran Tamil"', 'அ'), document.fonts.load('40px Flaviotte'), fetch('assets/video/' + it.s + '.json').then(function (r) { return r.json(); }), D.flowers ? V.flowers() : 0]).then(function (r) {
+  Promise.all([new FontFace('Vz Name', 'url(assets/video/name.woff2)').load(), new FontFace('Vz Label', 'url(assets/video/label.woff2)').load(), document.fonts.load('40px "Arima Tamil"', 'அ'), document.fonts.load('40px "Catamaran Tamil"', 'அ'), document.fonts.load('40px Flaviotte'), fetch('assets/video/' + it.s + '.json').then(function (r) { return r.json(); }), D.flowers ? V.flowers() : 0, D.plate ? new Promise(function (ok) { var i = new Image(); i.onload = function () { D.plateIm = i; ok(); }; i.onerror = ok; i.src = 'assets/video/' + D.plate; }) : 0]).then(function (r) {
     document.fonts.add(r[0]); document.fonts.add(r[1]); if (D.boards) { scenes = r[5].scenes; scenes.forEach(function (s) { starts.push(s.a - 1); s.n = s.s - s.a + 15; }); BD = V.boards(D, r[5], FONT); } else { scenes = r[5]; var n = 0; scenes.forEach(function (s) { starts.push(n); n += s.n; }); }
     if (!BD) ['n', 'l'].forEach(function (f) { meas.font = PX + 'px ' + FONT[f]; UNIT[f] = CAP[f] / meas.measureText('H').actualBoundingBoxAscent; }); build(); load(); show();
     if (!matchMedia('(prefers-reduced-motion:reduce)').matches) vid.play().catch(function () {}); state(); V.videoReady = true;
