@@ -13,7 +13,7 @@
   var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
   var copy = function (o) { if (Array.isArray(o)) return o.map(copy); if (o && typeof o === 'object') { var r = {}; for (var k in o) r[k] = copy(o[k]); return r; } return o; };
   function toast(t) { var e = $('#toast'); e.textContent = t; e.classList.add('on'); clearTimeout(toast.t); toast.t = setTimeout(function () { e.classList.remove('on'); }, 2600); }
-  var ta = function () { return doc.lang === 'ta'; }, K = function () { return VZT.kind[doc.kind]; }, L = function (p) { return p[ta() ? 1 : 0]; };
+  var ta = function () { return doc.lang === 'ta'; }, K = function () { return VZT.K(doc.t, doc.kind); }, L = function (p) { return p[ta() ? 1 : 0]; };
   var geo = function (e) { return D.geo(doc, page, e); }, own = function (e) { return D.own(doc, page, e); }, Z = function () { return D.dim(doc); };
   var els = function () { return doc.pages[page].els; }, cur = function () { return els().filter(function (e) { return e.id === sel; })[0]; };
   var nid = function () { return 'u' + Date.now().toString(36) + Math.floor(Math.random() * 36).toString(36); };
@@ -24,7 +24,7 @@
     if (my && my.kind === d.kind) { if (my.lang && !lang) { d = fresh2(d, my.lang); } Object.keys(my.f).forEach(function (k) { d.f[k] = my.f[k]; delete d.smp[k]; }); }
     return d;
   }
-  function fresh2(d, lang) { d.lang = lang; var s = VZT.sample(d.kind, lang); Object.keys(d.smp).forEach(function (k) { d.f[k] = s[k]; }); return d; }
+  function fresh2(d, lang) { d.lang = lang; var s = VZT.sample(d.kind, lang, d.t); Object.keys(d.smp).forEach(function (k) { d.f[k] = s[k]; }); return d; }
   function slim(d) { // only what differs from the template, so the link stays short
     var b = VZT.make(d.t, d.kind, d.lang), o = { v: 2, pi: page, t: d.t, kind: d.kind, lang: d.lang, f: d.f, smp: d.smp, pal: d.pal, size: d.size, alt: d.alt, p: [] };
     d.pages.forEach(function (P, i) { var m = {}; b.pages[i].els.forEach(function (e) { m[e.id] = JSON.stringify(e); });
@@ -47,6 +47,7 @@
     OWNER = await VZ.isTeam();
     if (!doc) doc = fresh(slug, q.get('fn') && item.fn.indexOf(q.get('fn')) >= 0 ? q.get('fn') : null, q.get('lang'));
     if (D.sizes[q.get('size')]) doc.size = q.get('size');
+    if (VZT.list[doc.t].card) delete doc.size;
     $('#nm').textContent = VZ.name(item, doc.kind); tabsUI(); barUI(); sizeUI(); layout(); paneUI(); draw(); VZ.guard(view);
     await D.loadFonts(); draw(); doc.pages.forEach(function (p) { D.need(p, doc).then(draw); });
   }
@@ -148,7 +149,7 @@
   $('#bar').addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b) return; var a = b.dataset.b; if (a === 'reset') { act(function () { switchTo(slug, doc.kind); }); sel = null; barUI(); sizeUI(); layout(); paneUI(true); draw(); toast('Back to the original design. Undo brings yours back.'); } else if (a === 'undo') step(undo, redo); else if (a === 'redo') step(redo, undo); else if (a === 'big') { document.body.classList.toggle('bigv'); barUI(); layout(); draw(); } else { page = doc.pi = +a.slice(1); save(); sel = null; barUI(); paneUI(); draw(); } });
 
   var ICON = { story: [9, 15], post: [11, 14], square: [13, 13], wide: [17, 10] };
-  function sizeUI() { $('#sizes').innerHTML = Object.keys(D.sizes).map(function (k) { var z = D.sizes[k], c = ICON[k], on = (doc.size || 'story') === k; return '<button type="button" data-z="' + k + '" aria-pressed="' + on + '" title="' + z.d + '"><svg width="20" height="18" viewBox="0 0 20 18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="' + (20 - c[0]) / 2 + '" y="' + (18 - c[1]) / 2 + '" width="' + c[0] + '" height="' + c[1] + '" rx="1.5"/></svg>' + z.n + '</button>'; }).join(''); }
+  function sizeUI() { var only = VZT.list[doc.t].card; $('#sizes').hidden = !!only; if (only) return; $('#sizes').innerHTML = Object.keys(D.sizes).map(function (k) { var z = D.sizes[k], c = ICON[k], on = (doc.size || 'story') === k; return '<button type="button" data-z="' + k + '" aria-pressed="' + on + '" title="' + z.d + '"><svg width="20" height="18" viewBox="0 0 20 18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="' + (20 - c[0]) / 2 + '" y="' + (18 - c[1]) / 2 + '" width="' + c[0] + '" height="' + c[1] + '" rx="1.5"/></svg>' + z.n + '</button>'; }).join(''); }
   $('#sizes').addEventListener('click', function (ev) { var b = ev.target.closest('[data-z]'); if (!b || b.dataset.z === (doc.size || 'story')) return; act(function () { doc.size = b.dataset.z; }); sel = null; sizeUI(); layout(); paneUI(); draw(); });
 
   /* ---------- panels ---------- */

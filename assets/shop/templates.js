@@ -19,8 +19,9 @@
     kaathani: { h: ['Kaathani vizha', 'காதணி விழா'], m: ['Please join us for our little one’s ear piercing ceremony.', 'எங்கள் குழந்தையின் காதணி விழாவிற்கு வந்து வாழ்த்த அன்புடன் அழைக்கிறோம்.'], a: ['Child’s name', 'குழந்தையின் பெயர்'], sa: ['Yazhini', 'யாழினி'], ha: ['With love from\nSelvi and Kumar', 'அன்புடன்\nசெல்வி குமார்'], time: '10:00' },
     manjal: { h: ['Manjal neerattu vizha', 'மஞ்சள் நீராட்டு விழா'], m: ['Please join our family and bless our daughter.', 'எங்கள் இல்ல மஞ்சள் நீராட்டு விழாவிற்கு வந்து வாழ்த்த அன்புடன் அழைக்கிறோம்.'], a: ['Daughter’s name', 'மகளின் பெயர்'], sa: ['Tamizhini', 'தமிழினி'], ha: ['With love from\nMalar and Selvam', 'அன்புடன்\nமலர் செல்வம்'], time: '11:00' }
   };
-  T.sample = function (kind, lang) {
-    var K = T.kind[kind], i = lang === 'ta' ? 1 : 0;
+  T.K = function (slug, kind) { var t = T.list && T.list[slug]; return Object.assign({}, T.kind[kind], t && t.k && t.k[kind]); };
+  T.sample = function (kind, lang, slug) {
+    var K = T.K(slug, kind), i = lang === 'ta' ? 1 : 0;
     return { a: K.sa[i], b: K.two ? K.sb[i] : '', ha: K.ha[i], hb: K.two ? K.hb[i] : '', date: '2027-02-14', time: K.time, venue: ['Sri Mahal', 'ஸ்ரீ மஹால்'][i], addr: ['Avinashi Road, Coimbatore', 'அவிநாசி சாலை, கோயம்புத்தூர்'][i], map: '', msg: K.m[i] };
   };
 
@@ -80,9 +81,43 @@
         { bg: {}, els: stack(K, { top: 210, k: 1.14, w: 780, qr: 200 }).concat([art('corner-navy', 175, 1723, 350), art('corner-navy', 905, 1723, 350, { fl: 1 })]) }];
     } }
   };
+  /* ---------- flat card artwork: one painting per design (assets/art/bg-r-….jpg), with the words fitted into its clear part ----------
+     h: height of the painting at 1080 wide. c: the row that is repeated to make it as tall as a phone. b: clear part, as
+     [left, from the top, right, up from the bottom]. Made for the phone shape only, so the painting is never cropped or squeezed */
+  function fit(L, b) {
+    var x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9;
+    L.forEach(function (e) { var w = e.w / 2, h = (e.h || e.w * (e.k === 'vec' ? VZD.vec[e.a].r : 1)) / 2; x0 = Math.min(x0, e.x - w); x1 = Math.max(x1, e.x + w); y0 = Math.min(y0, e.y - h); y1 = Math.max(y1, e.y + h); });
+    var B = [b[0] * 1080, b[1], b[2] * 1080, 1920 - b[3]], k = Math.min(1.12, (B[2] - B[0]) / (x1 - x0), (B[3] - B[1]) / (y1 - y0)), cx = (B[0] + B[2]) / 2, cy = (B[1] + B[3]) / 2;
+    L.forEach(function (e) { e.x = Math.round(cx + (e.x - (x0 + x1) / 2) * k); e.y = Math.round(cy + (e.y - (y0 + y1) / 2) * k); e.w = Math.round(e.w * k); if (e.h) e.h = Math.round(e.h * k); if (e.s) e.s = Math.round(e.s * k); });
+    /* the map code only shows once a map link is typed, so the words sit a little lower, where the eye expects them */
+    var q = L.filter(function (e) { return e.k === 'qr'; })[0]; if (q) L.forEach(function (e) { if (e !== q) e.y += Math.round(q.w * .45); });
+    return L;
+  }
+  function card(slug, o) {
+    var pals = o.inks.map(function (p) { return { n: p[0], img: 'bg-r-' + slug, paper: o.paper, ink: p[1], accent: p[2], gold: p[3] }; });
+    T.list[slug] = { pals: pals, card: 1, k: o.k, make: function (K) {
+      var bg = function () { return { card: { c: o.c, d: o.d } }; }, st = { top: 0, w: 780, nf: o.nf, ns: o.ns || 100, qr: 130 };
+      return [{ bg: bg(), els: fit(side(K, st), o.b) }, { bg: bg(), els: fit(stack(K, Object.assign({}, st, { w: 720 })), o.b) }];
+    } };
+  }
+  var DARK = [['Classic', '#2E2118', '#7A1F2B', '#A87A2C'], ['Forest', '#1F2E22', '#1F5138', '#A87A2C']], LIGHT = [['Gold', '#FBF3E2', '#F6D489', '#E2B457'], ['White', '#FFFFFF', '#FFFFFF', '#E2B457']];
+  var nikah = { h: ['Nikah', 'நிக்காஹ் அழைப்பிதழ்'], m: ['By the grace of Allah, our families invite you to our nikah.', 'இறைவன் அருளால் நடைபெறும் எங்கள் நிக்காஹ் விழாவிற்கு அன்புடன் அழைக்கிறோம்.'], sa: ['Aisha', 'ஆயிஷா'], sb: ['Imran', 'இம்ரான்'], ha: ['Daughter of\nFathima and Rahman', 'பாத்திமா ரஹ்மான்\nதம்பதியரின் மகள்'], hb: ['Son of\nZainab and Ibrahim', 'ஜைனப் இப்ராஹிம்\nதம்பதியரின் மகன்'], time: '11:00' },
+    church = { h: ['Holy matrimony', 'திருமண அழைப்பிதழ்'], m: ['With God’s blessing, our families invite you to our wedding.', 'கர்த்தரின் கிருபையால் நடைபெறும் எங்கள் திருமண விழாவிற்கு அன்புடன் அழைக்கிறோம்.'], sa: ['Angela', 'ஏஞ்சலா'], sb: ['Joshua', 'ஜோஷுவா'], ha: ['Daughter of\nMary and Thomas', 'மேரி தாமஸ்\nதம்பதியரின் மகள்'], hb: ['Son of\nStella and David', 'ஸ்டெல்லா டேவிட்\nதம்பதியரின் மகன்'], time: '16:00' };
+  var eng = function (K) { return { sa: K.sa, sb: K.sb, ha: K.ha, hb: K.hb }; };
+  card('rose-arch', { paper: '#183325', c: 760, b: [.22, 545, .78, 420], inks: DARK, nf: 'vibes', k: { wedding: nikah } });
+  card('ivory-garden', { paper: '#ECDFC9', c: 740, b: [.15, 240, .85, 430], inks: DARK, nf: 'vibes', k: { wedding: nikah, engagement: eng(nikah) } });
+  card('lily-garden', { paper: '#96AABD', c: 560, b: [.11, 130, .89, 660], inks: [['Navy', '#14233F', '#0F2556', '#6B4A17'], ['Wine', '#3A1420', '#6B1730', '#6B4A17']], nf: 'vibes', k: { wedding: church, engagement: eng(church) } });
+  card('temple-car', { paper: '#F4E7D6', c: 520, b: [.11, 130, .89, 790], inks: [['Kumkum', '#4A1A14', '#8A1420', '#A87A2C'], DARK[1]] });
+  card('thamboolam', { paper: '#0F514E', c: 625, d: 70, b: [.13, 150, .87, 720], inks: LIGHT, nf: 'vibes' });
+  card('cradle', { paper: '#CF8A80', c: 560, b: [.12, 140, .88, 850], inks: [['Wine', '#3A0F14', '#6E0F1A', '#6E3A12'], ['Deep green', '#14291D', '#12402A', '#6E3A12']] });
+  card('green-canopy', { paper: '#AE8D9D', c: 560, b: [.12, 140, .88, 740], inks: [['Plum', '#2E0F24', '#4E123A', '#5A3408'], ['Deep green', '#14291D', '#12402A', '#5A3408']] });
+  card('village-temple', { paper: '#CA6538', c: 375, d: 80, b: [.15, 100, .85, 690], inks: [['Brown', '#2A0E05', '#3D0A04', '#5A2A00'], ['Cream', '#FFF6E6', '#FFF1C4', '#FFE08A']] });
+  card('little-krishna', { paper: '#86A6BC', c: 700, d: 130, b: [.12, 140, .88, 760], inks: [['Navy', '#0E1F36', '#0B2450', '#5A3F0A'], ['Wine', '#3A0F14', '#6E0F1A', '#5A3F0A']] });
+  card('pudhumanai', { paper: '#F2E2C9', c: 440, d: 150, b: [.11, 130, .89, 620], inks: [['Kumkum', '#4A1A14', '#8A1420', '#A87A2C'], DARK[1]] });
+
   T.make = function (slug, kind, lang) {
     var t = T.list[slug], it = VZ.find('digital', slug); if (!t) return null; kind = kind || it.fn[0]; id = 0;
-    return { v: 2, t: slug, kind: kind, lang: lang || 'en', pi: 0, pal: Object.assign({}, t.pals[0]), f: T.sample(kind, lang), pages: t.make(T.kind[kind]).map(function (p) { if (!p.bg) p.bg = {}; return p; }) };
+    return { v: 2, t: slug, kind: kind, lang: lang || 'en', pi: 0, pal: Object.assign({}, t.pals[0]), f: T.sample(kind, lang, slug), pages: t.make(T.K(slug, kind)).map(function (p) { if (!p.bg) p.bg = {}; return p; }) };
   };
   if (window.VZD) { var c0 = VZD.paint; VZD.paint = function (x, d, i, o) { var b = d.pages[i].bg, s = b.shade; if (s === 'shade') b = d.pages[i].bg = Object.assign({}, b, { shade: d.pal.shade || 'rgba(74,12,34,.7)' }); var r = c0(x, d, i, o); if (s === 'shade') d.pages[i].bg = Object.assign({}, b, { shade: 'shade' }); return r; }; }
 })();

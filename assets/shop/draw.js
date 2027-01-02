@@ -194,11 +194,22 @@
     return { w: e.w, h: e.w };
   };
 
+  /* a flat card painting on a taller page: everything above and below row c stays as painted, and the gap between them is
+     filled by mirroring the band just above c, so nothing is cropped or squashed */
+  function stretch(ctx, im, W, H, o) {
+    var c = o.c, s = W / im.width, extra = H / s - im.height, n = Math.max(1, Math.ceil(extra / 2 / (o.d || 200))), seg = extra / (2 * n);
+    ctx.save(); ctx.scale(s, s);
+    if (extra <= 0) { ctx.drawImage(im, 0, 0); ctx.restore(); return; }
+    ctx.drawImage(im, 0, 0, im.width, c, 0, 0, im.width, c);
+    for (var i = 0; i < 2 * n; i++) { ctx.save(); ctx.translate(0, c + i * seg + (i % 2 ? 0 : seg)); if (!(i % 2)) ctx.scale(1, -1); ctx.drawImage(im, 0, c - seg, im.width, seg, 0, 0, im.width, seg + 1); ctx.restore(); }
+    ctx.drawImage(im, 0, c, im.width, im.height - c, 0, c + extra, im.width, im.height - c); ctx.restore();
+  }
+
   /* e.x, e.y = centre of the element on a 1080 x 1920 page */
   D.paint = function (ctx, doc, pi, o) {
     o = o || {}; var P = doc.pages[pi], boxes = {}, Z = D.dim(doc), W = Z.W, H = Z.H;
     ctx.save(); ctx.fillStyle = D.color(doc, P.bg.c || 'paper'); ctx.fillRect(0, 0, W, H);
-    var bi = P.bg.img || doc.pal && doc.pal.img; if (bi) { var b = D.img(bi); if (b.ok) cover(ctx, b.im, W, H); }
+    var bi = P.bg.img || doc.pal && doc.pal.img; if (bi) { var b = D.img(bi); if (b.ok) P.bg.card ? stretch(ctx, b.im, W, H, P.bg.card) : cover(ctx, b.im, W, H); }
     else { var g = ctx.createRadialGradient(W / 2, H * .42, 100, W / 2, H * .45, Math.max(H * .72, W * .62)); g.addColorStop(0, 'rgba(255,255,255,.28)'); g.addColorStop(.55, 'rgba(255,255,255,0)'); g.addColorStop(1, 'rgba(70,30,10,.10)'); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H); }
     if (P.bg.pat) checks(ctx, W, H, doc.pal);
     if (P.bg.shade) { var q = ctx.createLinearGradient(0, 0, 0, H * .5); q.addColorStop(0, P.bg.shade); q.addColorStop(1, 'rgba(0,0,0,0)'); ctx.fillStyle = q; ctx.fillRect(0, 0, W, H * .5); }
