@@ -18,7 +18,7 @@
   var halves = function (t) { var w = t.trim().split(/\s+/), k = 1, best = 99; if (w.length < 2) return [t.trim()]; for (var i = 1; i < w.length; i++) { var d = Math.abs(w.slice(0, i).join(' ').length - w.slice(i).join(' ').length); if (d < best) { best = d; k = i; } } return [w.slice(0, k).join(' '), w.slice(k).join(' ')]; };
   /* the questions that wedding and engagement videos share. The last item, when there is one, is the sample word for an engagement */
   var COUPLE = function (S, o) {
-    o = o || {}; var L = [['opening_line', 'Opening small line', 'With the blessings of our elders', S[0]], ['opening_title', 'Opening title', 'Our Wedding', S[0], 'Our Engagement'], ['bride_name', 'Bride name', 'Yazhini', S[1]], ['bride_line', 'Bride family line', 'Daughter of Meena and Raghavan', S[1]], ['groom_name', 'Groom name', 'Karthik', S[1]], ['groom_line', 'Groom family line', 'Son of Lakshmi and Senthil', S[1]],
+    o = o || {}; var L = [['opening_line', 'Opening small line', 'With the blessings of our elders', S[0]], ['opening_title', 'Opening title', 'Our Wedding', S[0], 'Our Engagement'], ['bride_name', 'Bride name', 'Nandhini', S[1]], ['bride_line', 'Bride family line', 'Daughter of Meena and Raghavan', S[1]], ['groom_name', 'Groom name', 'Karthik', S[1]], ['groom_line', 'Groom family line', 'Son of Lakshmi and Senthil', S[1]],
       ['date_title', 'Date title', 'Muhurtham', S[2], 'Ceremony'], ['day', 'Day', '20', S[2]], ['month_year', 'Month and year', 'January 2027', S[2]], ['time', 'Time', '6:00 AM to 7:30 AM', S[2], '10:00 AM onwards'], ['venue_title', 'Venue title', 'Venue', S[3]], ['venue_name', 'Venue name', 'Sri Mahal', S[3]], ['venue_place', 'Venue place', 'Race Course, Coimbatore', S[3]], ['reception_line', 'Reception line', 'Reception: 19 January, 6:30 PM', S[3], ''], ['closing_title', 'Closing title', 'Come and bless us', S[4]], ['closing_date', 'Closing date', '20 . 01 . 2027', S[4]]];
     return L.map(function (f) { if (f[0] in o) f[2] = o[f[0]]; return f; });
   };
@@ -26,7 +26,7 @@
   var VID = {
     oonjal: {
       scenes: ['Opening', 'The bride', 'The groom', 'The date', 'The venue', 'The last scene'],
-      fields: [['opening_line', 'Opening small line', 'You are invited to our', 0], ['opening_title', 'Opening title', 'Engagement', 0], ['bride_name', 'Bride name', 'Yazhini', 1], ['bride_line', 'Bride family line', '', 1], ['groom_name', 'Groom name', 'Karthik', 2], ['groom_line', 'Groom family line', '', 2],
+      fields: [['opening_line', 'Opening small line', 'You are invited to our', 0], ['opening_title', 'Opening title', 'Engagement', 0], ['bride_name', 'Bride name', 'Nandhini', 1], ['bride_line', 'Bride family line', '', 1], ['groom_name', 'Groom name', 'Karthik', 2], ['groom_line', 'Groom family line', '', 2],
         ['date_title', 'Date title', 'The Ceremony', 3], ['day', 'Day', '20', 3], ['month_year', 'Month and year', 'January 2027', 3], ['time', 'Time', '9:00 AM onwards', 3], ['venue_title', 'Venue title', 'Venue', 4], ['venue_name', 'Venue name', 'Sri Mahal', 4], ['venue_place', 'Venue place', 'Race Course, Coimbatore', 4], ['closing_title', 'Closing title', 'Save the date', 5], ['closing_date', 'Closing date', '20 . 01 . 2027', 5]],
       thread: '255,214,150', draw: function (g, s, W) {
         var C = ['#F9DFB0'], G = ['#F1C579'], lab = function (t) { W(U(t), 'l', .105, 2.87, 46, 14, G, .22, 1.15, 'drop'); }, nm = function (t, z, k) { W(U(t), 'n', k || .40, z || 2.43, 52, 26, C, .10, 1.42, 'hang'); }, sm = function (t, z, st, k) { W(t, 'l', k || .088, z, st || 78, 16, G, .09, 1.3, 'drop'); };
@@ -40,7 +40,7 @@
     },
     vidiyal: {
       scenes: ['Opening', 'The bride', 'The groom', 'The date', 'The venue', 'The last scene'],
-      fields: [['opening_line', 'Opening small line', 'With the blessings of our elders', 0], ['opening_title', 'Opening title', 'Our Wedding', 0], ['bride_name', 'Bride name', 'Yazhini', 1], ['bride_line', 'Bride family line', '', 1], ['groom_name', 'Groom name', 'Karthik', 2], ['groom_line', 'Groom family line', '', 2],
+      fields: [['opening_line', 'Opening small line', 'With the blessings of our elders', 0], ['opening_title', 'Opening title', 'Our Wedding', 0], ['bride_name', 'Bride name', 'Nandhini', 1], ['bride_line', 'Bride family line', '', 1], ['groom_name', 'Groom name', 'Karthik', 2], ['groom_line', 'Groom family line', '', 2],
         ['date_title', 'Date title', 'Muhurtham', 3], ['day', 'Day', '20', 3], ['month_year', 'Month and year', 'January 2027', 3], ['time', 'Time', '6:00 AM to 7:30 AM', 3], ['venue_title', 'Venue title', 'Venue', 4], ['venue_name', 'Venue name', 'Sri Mahal', 4], ['venue_place', 'Venue place', 'Race Course, Coimbatore', 4], ['reception_line', 'Reception line', 'Reception: 19 January, 6:30 PM', 4], ['closing_title', 'Closing title', 'Come and bless us', 5], ['closing_date', 'Closing date', '20 . 01 . 2027', 5]],
       thread: '255,214,150', draw: function (g, s, W) {
         var C = ['#FFF4CC'], G = ['#FFE09A'], lab = function (t) { W(U(t), 'l', .105, 2.87, 44, 14, G, .22, 1.3, 'rise'); }, sm = function (t, z, st, k, c) { W(t, 'l', k || .095, z, st || 76, 14, c || G, .09, 1.45, 'rise'); };
@@ -122,7 +122,7 @@
     }
     ,mazhai: { // a short teaser: three thoughts written on one misty window
       boards: 1, hd: 1, plate: 'mazhai-clear.webp', scenes: ['The glass', 'The names', 'The day'],
-      fields: [['opening_title', 'First words', 'We’re getting married', 0, 'She said yes'], ['bride_name', 'Bride name', 'Yazhini', 1], ['groom_name', 'Groom name', 'Karthik', 1], ['day', 'Day', '20', 2], ['month', 'Month number', '01', 2], ['year', 'Year, two numbers', '27', 2], ['venue_name', 'Venue name', 'Sri Mahal', 2], ['venue_place', 'Venue place', 'Coimbatore', 2], ['closing_title', 'Closing line', 'See you there', 2]],
+      fields: [['opening_title', 'First words', 'We’re getting married', 0, 'She said yes'], ['bride_name', 'Bride name', 'Nandhini', 1], ['groom_name', 'Groom name', 'Karthik', 1], ['day', 'Day', '20', 2], ['month', 'Month number', '01', 2], ['year', 'Year, two numbers', '27', 2], ['venue_name', 'Venue name', 'Sri Mahal', 2], ['venue_place', 'Venue place', 'Coimbatore', 2], ['closing_title', 'Closing line', 'See you there', 2]],
       words: function (g, W) {
         var M = function (t, y, z, at, out, o) { W('g', t, Object.assign({ f: 'l', m: 'mist', z: z, y: y, t: at, t1: out, w: .60, sp: .10, span: 34, step: 4, pen: 15 }, o)); }, H = halves(g.opening_title);
         if (H.length > 1) { M(H[0], .42, .060, 18, 118); M(H[1], .55, .060, 40, 118); } else M(H[0], .48, .072, 18, 118);
@@ -139,7 +139,7 @@
         var when = function (k) { return function (x) { if (k >= SW.length) return 1e9; var a = SW[k][0], b = SW[k][1], s = k % 2 ? -1 : 1, want = (x / N * s + 1) / 2; for (var f = a; f < b; f++) if (ss((f - a) / (b - a)) >= want) return f; return b; }; };
         var G = function (k, t, x, y, z, c, w, o) { W('d', t, Object.assign({ m: 'glow', x: x, y: y, z: z, c: c, w: w, at: when(k), out: when(k + 1) }, o)); }, L = '#FFC56E', C = '#FFF0CC', sm = { f: 'l', sp: .14 };
         G(0, U(g.opening_line), 0, .165, .030, L, 1.06, sm); var H = g.opening_title.length > 16 ? halves(g.opening_title) : [g.opening_title]; if (H.length > 1) { G(0, H[0], 0, .335, .085, C, 1.06); G(0, H[1], 0, .495, .085, C, 1.06); } else G(0, H[0], 0, .42, .115, C, 1.06);
-        G(1, g.bride_name, -.290, .375, .092, C, .47); G(1, '&', 0, .368, .058, L, .1); G(1, g.groom_name, .290, .375, .092, C, .47);
+        G(1, g.bride_name, -.290, .375, .080, C, .47); G(1, '&', 0, .368, .058, L, .1); G(1, g.groom_name, .290, .375, .080, C, .47);
         G(2, U(g.date_title), .22, .190, .030, L, .60, sm); G(2, g.day, -.345, .465, .270, C, .42); G(2, g.month_year, .22, .330, .070, C, .66); G(2, V.weekday(g.day, g.month_year), .22, .410, .034, L, .6, sm); G(2, g.time, .22, .505, .036, C, .66, sm);
         G(3, U(g.venue_title), 0, .165, .030, L, 1.0, sm); G(3, g.venue_name, 0, .365, .125, C, 1.06); G(3, g.venue_place, 0, .505, .042, L, 1.04, sm);
         G(4, g.bride_name + ' & ' + g.groom_name, 0, .250, .098, C, 1.06); G(4, g.closing_date, 0, .385, .060, L, .9, sm); G(4, g.closing_title, 0, .510, .032, C, 1.06, sm);
