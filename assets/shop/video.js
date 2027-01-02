@@ -15,6 +15,13 @@
     }
     W(U(t), 'n', size, z, st, 24, c, .10, 1.42, mode);
   };
+  var halves = function (t) { var w = t.trim().split(/\s+/), k = 1, best = 99; if (w.length < 2) return [t.trim()]; for (var i = 1; i < w.length; i++) { var d = Math.abs(w.slice(0, i).join(' ').length - w.slice(i).join(' ').length); if (d < best) { best = d; k = i; } } return [w.slice(0, k).join(' '), w.slice(k).join(' ')]; };
+  /* the questions that wedding and engagement videos share. The last item, when there is one, is the sample word for an engagement */
+  var COUPLE = function (S, o) {
+    o = o || {}; var L = [['opening_line', 'Opening small line', 'With the blessings of our elders', S[0]], ['opening_title', 'Opening title', 'Our Wedding', S[0], 'Our Engagement'], ['bride_name', 'Bride name', 'Yazhini', S[1]], ['bride_line', 'Bride family line', 'Daughter of Meena and Raghavan', S[1]], ['groom_name', 'Groom name', 'Karthik', S[1]], ['groom_line', 'Groom family line', 'Son of Lakshmi and Senthil', S[1]],
+      ['date_title', 'Date title', 'Muhurtham', S[2], 'Ceremony'], ['day', 'Day', '20', S[2]], ['month_year', 'Month and year', 'January 2027', S[2]], ['time', 'Time', '6:00 AM to 7:30 AM', S[2], '10:00 AM onwards'], ['venue_title', 'Venue title', 'Venue', S[3]], ['venue_name', 'Venue name', 'Sri Mahal', S[3]], ['venue_place', 'Venue place', 'Race Course, Coimbatore', S[3]], ['reception_line', 'Reception line', 'Reception: 19 January, 6:30 PM', S[3], ''], ['closing_title', 'Closing title', 'Come and bless us', S[4]], ['closing_date', 'Closing date', '20 . 01 . 2027', S[4]]];
+    return L.map(function (f) { if (f[0] in o) f[2] = o[f[0]]; return f; });
+  };
   var BAL = ['#DE3350', '#EE7A1E', '#1F8A58', '#2B6FD0', '#7A3CC0'], NV = '#1D2A6B';
   var VID = {
     oonjal: {
@@ -70,13 +77,78 @@
         if (s === 3) { lab(g.venue_title); two(W, g.venue_name, C, 2.46, .32, 50, 'hang'); sm(g.venue_place, 2.27, 76, .11); }
       }
     }
-  }, D = VID[it.s];
+    ,pookolam: {
+      boards: 1, hd: 1, flowers: 1, scenes: ['Opening', 'The names', 'The date', 'The venue', 'The last scene'], fields: COUPLE([0, 1, 2, 3, 4]),
+      words: function (g, W) {
+        var P = function (b, t, y, z, at, w, c) { W(b, t, { f: 'l', m: 'powder', z: z, y: y, t: at, w: w || 1.3, sp: .14, span: 12, c: c }); }, F = function (b, t, y, z, kind, at, w, d, o) { W(b, U(t), Object.assign({ f: 'l', m: 'flower', z: z, y: y, c: kind, t: at, w: w || 1.42, sp: .24, span: 26, d: d || .048 }, o)); };
+        P('s0', g.opening_line, 1.115, .036, 58, .80); var H = g.opening_title.length > 8 ? halves(g.opening_title) : [g.opening_title], k = H.length > 1 ? 1.385 : 1.48; H.forEach(function (t, i) { F('s0', t, k + i * .235, .145, i || H.length < 2 ? 'mariY' : 'mari', 54 + i * 10, .88, .042); });
+        F('s1', g.bride_name, .985, .205, 'mari', 156, 1.34, .060); P('s1', g.bride_line, 1.105, .040, 196); W('s1', '&', { m: 'powder', z: .130, y: 1.455, t: 176 }); F('s1', g.groom_name, 1.865, .205, 'mariY', 156, 1.34, .060); P('s1', g.groom_line, 1.985, .040, 196);
+        P('s2', U(g.date_title), 1.115, .034, 322, .56); F('s2', g.day, 1.505, .300, 'rose', 306, .62, .066, { sp: .2 }); P('s2', g.month_year, 1.618, .046, 330, .68); P('s2', g.time, 1.715, .031, 338, .54);
+        P('s3', U(g.venue_title), .610, .046, 462); H = g.venue_name.length > 11 ? halves(g.venue_name) : [g.venue_name]; H.forEach(function (t, i) { F('s3', t, H.length > 1 ? .80 + i * .215 : .92, H.length > 1 ? .135 : .17, 'mariY', 458 + i * 8, 1.42, H.length > 1 ? .042 : .050); }); P('s3', g.venue_place, 1.165, .048, 482); P('s3', g.reception_line, 1.330, .038, 490);
+        P('s4', g.closing_title, .520, .048, 566); F('s4', g.bride_name, .780, .135, 'mari', 566, 1.3, .042); W('s4', '&', { m: 'powder', z: .070, y: .935, t: 578 }); F('s4', g.groom_name, 1.155, .135, 'mariY', 566, 1.3, .042); P('s4', g.closing_date, 1.345, .066, 590);
+      }
+    }
+    ,mudichu: {
+      boards: 1, hd: 1, swap: 1, scenes: ['Opening', 'The names', 'The date', 'The venue', 'The knot'], fields: COUPLE([0, 1, 2, 3, 4]),
+      words: function (g, W) {
+        var T = function (b, t, y, z, at, c, o) { W(b, t, Object.assign({ m: 'stitch', z: z, y: y, t: at, w: 1.34, c: c || 'gold', span: 34, step: 4 }, o)); }, L = function (b, t, y, z, at, o) { W(b, t, Object.assign({ f: 'l', m: 'rise', z: z, y: y, t: at, w: 1.30, c: '#FFF0CF', sp: .13, span: 12 }, o)); }, H = halves(g.opening_title);
+        L('s0', g.opening_line, .62, .038, 60); if (H.length > 1) { T('s0', H[0], .90, .165, 56); T('s0', H[1], 1.20, .165, 66); } else T('s0', H[0], 1.06, .18, 56);
+        T('s1', g.bride_name, .70, .175, 154); L('s1', g.bride_line, .81, .036, 194); T('s1', '&', 1.04, .110, 176, 'pink'); T('s1', g.groom_name, 1.36, .175, 154); L('s1', g.groom_line, 1.47, .036, 194);
+        L('s2', U(g.date_title), .50, .040, 322); T('s2', g.day, .99, .40, 302, 'gold', { w: .9 }); T('s2', g.month_year, 1.205, .092, 320, 'cream'); L('s2', g.time, 1.36, .046, 338);
+        L('s3', U(g.venue_title), .58, .040, 450); H = g.venue_name.length > 12 ? halves(g.venue_name) : [g.venue_name]; if (H.length > 1) { T('s3', H[0], .82, .135, 446); T('s3', H[1], 1.05, .135, 456); } else T('s3', H[0], .95, .18, 446); L('s3', g.venue_place, 1.22, .048, 474); L('s3', g.reception_line, 1.38, .038, 482);
+        L('s4', g.closing_title, 1.245, .040, 584); var both = g.bride_name + ' & ' + g.groom_name; if (both.length > 20) { T('s4', g.bride_name + ' &', 1.405, .095, 580); T('s4', g.groom_name, 1.555, .095, 588); L('s4', g.closing_date, 1.68, .056, 606); } else { T('s4', both, 1.46, .125, 580); L('s4', g.closing_date, 1.625, .066, 604); }
+      }
+    }
+    ,talkies: {
+      boards: 1, hd: 1, swap: 1, scenes: ['The marquee', 'The poster', 'The ticket', 'The big screen', 'The last frame'],
+      fields: COUPLE([0, 1, 2, 3, 4], { opening_line: 'Now showing', closing_title: 'A new story begins' }).concat([['poster_line', 'Poster line', 'For the first time together', 1], ['ticket_line', 'Ticket line', 'Admit: family and friends', 2]]),
+      words: function (g, W, X) {
+        var K = '#1B1216', R = '#9C1620', I = '#5A0E16', S = { m: 'block', side: '#2A0410', edge: '#2A0410' }, M = function (t, y, z, at, c) { W('m', U(t), { f: 'l', z: z, y: y, t: at, w: 1.20, c: c || K, m: 'stamp', span: 24, sp: .16, step: 2.4 }); }, L = function (b, t, y, z, at, c, w, o) { W(b, t, Object.assign({ f: 'l', m: 'rise', z: z, y: y, t: at, w: w, c: c, sp: .13, span: 10 }, o)); }, H = halves(g.opening_title);
+        M(g.opening_line, .245, .060, 50, R); if (H.length > 1) { M(H[0], .500, .125, 58); M(H[1], .735, .125, 66); } else M(H[0], .62, .15, 58); M(g.month_year, .925, .058, 78, R);
+        L('p', U(g.poster_line), 1.375, .034, 150, '#F7C766', 1.2); W('p', U(g.bride_name), Object.assign({ z: .160, y: 1.600, t: 158, w: 1.18, c: '#FFC53A', span: 16 }, S)); W('p', '&', Object.assign({ z: .075, y: 1.715, t: 176, c: '#FF6A4A' }, S)); W('p', U(g.groom_name), Object.assign({ z: .160, y: 1.915, t: 158, w: 1.18, c: '#FFC53A', span: 16 }, S)); L('p', g.bride_line, 2.030, .0335, 192, '#FBE8C4', 1.24); L('p', g.groom_line, 2.100, .0335, 196, '#FBE8C4', 1.24);
+        var c = function (t, y, z, col, o) { W('t', t, Object.assign({ f: 'l', z: z, y: y, c: col || I, w: .84, sp: .14 }, o)); };
+        c(U(g.ticket_line), .185, .032); c(U(g.date_title), .330, .042, R); W('t', g.day, { z: .320, y: .740, c: R, w: .80 }); W('t', g.month_year, { z: .075, y: .885, c: I, w: .82 }); c(V.weekday(g.day, g.month_year), .965, .032); c(g.time, 1.090, .048, R); c('No. ' + String(g.closing_date).replace(/\D/g, '').slice(0, 8), 1.215, .030);
+        [.235, 1.010, 1.135].forEach(function (y) { X('t', function (x, q) { x.fillStyle = I; for (var i = 0; i < 29; i++) { var p = q(-.40 + i * .0286, y); if (p) { x.beginPath(); x.arc(p[0], p[1], 1.5, 0, 6.3); x.fill(); } } }); });
+        X('s', function (x, q, t, f) { // the countdown on old film reels: 3, 2, 1
+          var k = Math.floor((f - 470) / 11), u = ((f - 470) % 11) / 11; if (k > 2) return; var o = q(0, .72), e = q(.40, .72), m = q(.34, .72), T = q(0, 0), B = q(0, 1.44), l = q(-.58, .72), r = q(.58, .72); if (!o || !e || !T || !B || !l || !r) return; var R1 = e[0] - o[0], R2 = m[0] - o[0];
+          x.fillStyle = 'rgba(60,44,30,.20)'; x.beginPath(); x.moveTo(o[0], o[1]); x.arc(o[0], o[1], R1 * 1.9, -1.571, -1.571 + u * 6.283); x.closePath(); x.save(); x.beginPath(); x.rect(l[0], T[1], r[0] - l[0], B[1] - T[1]); x.clip(); x.beginPath(); x.moveTo(o[0], o[1]); x.arc(o[0], o[1], R1 * 1.9, -1.571, -1.571 + u * 6.283); x.closePath(); x.fill(); x.restore();
+          x.strokeStyle = 'rgba(30,20,16,.85)'; x.lineWidth = 3; [R1, R2].forEach(function (w) { x.beginPath(); x.arc(o[0], o[1], w, 0, 6.3); x.stroke(); }); x.lineWidth = 2; x.beginPath(); x.moveTo(l[0], o[1]); x.lineTo(r[0], o[1]); x.moveTo(o[0], T[1]); x.lineTo(o[0], B[1]); x.stroke();
+          x.fillStyle = K; x.textAlign = 'center'; x.textBaseline = 'middle'; x.font = '700 ' + R1 * 1.5 + 'px "Vizha Deepam",serif'; x.fillText(3 - k, o[0], o[1] + R1 * .06);
+        }, { t: 470, t1: 502 });
+        var e1 = 570, sp = function (t, y, z, at, col, o) { W('s', t, Object.assign({ z: z, y: y, t: at, t1: e1, c: col, w: 1.02, m: 'rise', span: 14 }, o)); }; H = g.venue_name.length > 12 ? halves(g.venue_name) : [g.venue_name];
+        sp(U(g.venue_title), .330, .046, 500, R, { f: 'l', sp: .2 }); if (H.length > 1) { sp(H[0], .580, .130, 504, K); sp(H[1], .790, .130, 510, K); } else sp(H[0], .690, .165, 504, K); sp(g.venue_place, .940, .046, 516, K, { f: 'l', sp: .1 }); sp(g.reception_line, 1.120, .036, 524, R, { f: 'l', sp: .1 });
+        var z = function (t, y, zz, at, col, o) { W('s', t, Object.assign({ z: zz, y: y, t: at, c: col, w: 1.02, m: 'rise', span: 14 }, o)); }; z(g.closing_title, .260, .043, 580, R, { f: 'l', sp: .12 }); z(g.bride_name, .530, .140, 584, K); z('&', .680, .070, 592, R); z(g.groom_name, .890, .140, 584, K); z(g.closing_date, 1.140, .075, 602, R, { f: 'l', sp: .1 });
+      }
+    }
+    ,naatkaatti: {
+      boards: 1, page: { w: .5, h: .505 }, hd: 1,
+      scenes: ['The first page', 'The names', 'The date', 'The venue', 'The last page'],
+      fields: COUPLE([0, 1, 2, 3, 4]).concat([['join_word', 'Word between the names', 'weds', 1, 'and']]),
+      words: function (g, W, X) {
+        var R = '#A9161F', K = '#3A1A12', GR = '#1B5E3F', M = 'January February March April May June July August September October November December'.split(' ');
+        var small = function (p, t, y, z, c, o) { W(p, t, Object.assign({ f: 'l', z: z || .0125, y: y, c: c || K, w: .41, sp: .12 }, o)); };
+        var split = function (p, t, y, z, c, o) { var w = t.trim().split(/\s+/); if (t.length > 12 && w.length > 1) { var k = 1, best = 99; for (var i = 1; i < w.length; i++) { var d = Math.abs(w.slice(0, i).join(' ').length - w.slice(i).join(' ').length); if (d < best) { best = d; k = i; } } W(p, w.slice(0, k).join(' '), Object.assign({ z: z * .86, y: y - z * .78, c: c, w: .42 }, o)); W(p, w.slice(k).join(' '), Object.assign({ z: z * .86, y: y + z * .58, c: c, w: .42 }, o)); } else W(p, t, Object.assign({ z: z, y: y, c: c, w: .42 }, o)); };
+        var rule = function (p, y, c) { X(p, function (x, q) { var a = q(-.16, y), b = q(-.02, y), d = q(.02, y), e = q(.16, y), m = q(0, y - .006), n = q(0, y + .006), l = q(-.008, y), r = q(.008, y); if (!a || !e) return; x.strokeStyle = x.fillStyle = c; x.lineWidth = 1.3; x.beginPath(); x.moveTo(a[0], a[1]); x.lineTo(b[0], b[1]); x.moveTo(d[0], d[1]); x.lineTo(e[0], e[1]); x.stroke(); x.beginPath(); x.moveTo(m[0], m[1]); x.lineTo(r[0], r[1]); x.lineTo(n[0], n[1]); x.lineTo(l[0], l[1]); x.fill(); }); };
+        small('p0', g.opening_line, .125, .0135, K); rule('p0', .155, R); split('p0', g.opening_title, .290, .066, R); rule('p0', .375, R); small('p0', g.month_year, .415, .0150, GR);
+        W('p1', g.bride_name, { z: .060, y: .150, c: R, w: .42 }); small('p1', g.bride_line, .183, .0112); W('p1', g.join_word, { z: .024, y: .250, c: GR, w: .3 }); W('p1', g.groom_name, { z: .060, y: .355, c: R, w: .42 }); small('p1', g.groom_line, .388, .0112);
+        var day = parseInt(g.day, 10), mi = M.findIndex(function (m) { return g.month_year.toLowerCase().indexOf(m.slice(0, 3).toLowerCase()) === 0; }), yr = +(/\d{4}/.exec(g.month_year) || [0])[0];
+        for (var i = 0; i < 8; i++) { if (!day) break; var dd = day - 8 + i, my = g.month_year; if (dd < 1) { if (mi >= 0 && yr) { var b = new Date(yr, mi, dd); dd = b.getDate(); my = M[b.getMonth()] + ' ' + b.getFullYear(); } else dd += 30; }
+          small('p' + (i + 2), my, .092, .0150, K); W('p' + (i + 2), String(dd), { z: .200, y: .345, c: K, w: .40 }); small('p' + (i + 2), V.weekday(dd, my), .420, .0165, K); }
+        small('p10', g.month_year, .088, .0185, GR); W('p10', g.day, { z: .165, y: .326, c: R, w: .40 }); small('p10', V.weekday(g.day, g.month_year), .088, .012, K, { y: .112 }); W('p10', g.date_title, { z: .024, y: .402, c: GR, w: .4 }); small('p10', g.time, .440, .0155, K);
+        X('p10', function (x, q, t) { // a red pencil ring round the day
+          var N = 90, e = Math.min(1, t / .9); e = e * e * (3 - 2 * e); x.strokeStyle = 'rgba(196,24,34,.9)'; x.lineCap = 'round'; for (var i = 1; i <= N * e; i++) { var A = function (j) { var a = -2.2 + j / N * 6.95, k = 1 + .035 * Math.sin(j * .09) + j / N * .05; return q(.158 * k * Math.cos(a), .2435 + .112 * k * Math.sin(a)); }, a = A(i - 1), b = A(i); if (!a || !b) return; x.lineWidth = 4.2 + 1.5 * Math.sin(i * .07); x.beginPath(); x.moveTo(a[0], a[1]); x.lineTo(b[0], b[1]); x.stroke(); } }, { t: 306 });
+        small('p11', g.venue_title, .105, .0165, GR); rule('p11', .135, R); split('p11', g.venue_name, .245, .056, R); small('p11', g.venue_place, .325, .0150, K); rule('p11', .360, R); small('p11', g.reception_line, .405, .0125, GR);
+        small('p12', g.closing_title, .105, .0165, GR); W('p12', g.bride_name, { z: .050, y: .195, c: R, w: .42 }); W('p12', '&', { z: .024, y: .242, c: GR }); W('p12', g.groom_name, { z: .050, y: .315, c: R, w: .42 }); rule('p12', .355, R); small('p12', g.closing_date, .410, .0230, K);
+      }
+    }
+  }, D = VID[it.s], BOTH = D.boards && it.fn.length > 1, kind = BOTH && Q.get('f') === 'engagement' ? 'engagement' : 'wedding';
 
   /* ---------- state ---------- */
-  var data = {}, child = 'girl', sample = {}; D.fields.forEach(function (f) { sample[f[0]] = f[2]; });
-  function take(o) { o = o || {}; D.fields.forEach(function (f) { data[f[0]] = typeof o[f[0]] === 'string' ? o[f[0]].slice(0, 60) : f[2]; }); child = o.child === 'boy' ? 'boy' : 'girl'; }
-  take(V.store.get('video:' + it.s));
-  var file = function () { return 'assets/video/' + it.s + (D.child ? '-' + child : '') + '.mp4'; };
+  var data = {}, child = 'girl', sample = {}; var base = function (f) { return kind === 'engagement' && f.length > 4 ? f[4] : f[2]; }; // f[4] = the sample word when the video is for an engagement
+  D.fields.forEach(function (f) { sample[f[0]] = f[2]; });
+  function take(o) { o = o || {}; if (BOTH && (o.kind === 'engagement' || o.kind === 'wedding') && !Q.get('f')) kind = o.kind; D.fields.forEach(function (f) { data[f[0]] = typeof o[f[0]] === 'string' ? o[f[0]].slice(0, 60) : base(f); }); child = o.child === 'boy' ? 'boy' : 'girl'; }
+  take(V.store.get('video:' + it.s + (BOTH && Q.get('f') === 'engagement' ? ':e' : '')));
+  var file = function () { return 'assets/video/' + it.s + (D.child ? '-' + child : '') + (D.swap && kind === 'engagement' ? '-engagement' : '') + '.mp4'; };
 
   /* ---------- drawing ---------- */
   var ZT = 3.30, Y = -.42, W0 = 720, H0 = 1280, PX = 200, cv, cx, meas = document.createElement('canvas').getContext('2d'), scenes = [], starts = [], words = [], CAP = { n: .6295, l: .5584 }, UNIT = {};
@@ -84,6 +156,7 @@
   var seg = window.Intl && Intl.Segmenter ? new Intl.Segmenter('ta', { granularity: 'grapheme' }) : null;
   function chars(t) { return seg ? Array.from(seg.segment(t), function (x) { return x.segment; }) : Array.from(t); }
   function build() { // lay out every scene once. Runs again only when a word changes
+    if (BD) { words = BD.build(data); return; }
     words = D.scenes.map(function (_, s) {
       var out = [], shift = (scenes[s] || {}).shift || 0;
       D.draw(data, s, function (txt, f, size, z, start, span, cols, gap, maxw, mode) {
@@ -99,8 +172,10 @@
       return out;
     });
   }
+  var BD = null;
   function view(c) { var S = H0 * 63.8232 / 36; return function (x, y, z) { x -= c[3]; y -= c[7]; z -= c[11]; var a = c[0] * x + c[4] * y + c[8] * z, b = c[1] * x + c[5] * y + c[9] * z, d = -(c[2] * x + c[6] * y + c[10] * z); return d < .05 ? null : [W0 / 2 + S * a / d, H0 / 2 - S * b / d, S / d]; }; }
   function paint(ctx, t, scale, mark) {
+    if (BD) { var z = BD.paint(ctx, t, scale, mark); if (mark === true) marks(ctx); return z; }
     var f = Math.max(0, Math.round(t * FPS)), s = starts.length - 1; while (s > 0 && f < starts[s]) s--; var S = scenes[s]; if (!S) return s;
     var n = Math.min(S.n, f - starts[s] + 1), P = view(S.cam[n - 1]), A = 1, e = Math.exp, sin = Math.sin, cos = Math.cos; if (s < scenes.length - 1) A = Math.max(0, Math.min(1, (S.n - n) / 7));
     ctx.setTransform(1, 0, 0, 1, 0, 0); if (!mark || mark !== 'keep') ctx.clearRect(0, 0, ctx.canvas.width, ctx.canvas.height); ctx.globalAlpha = A; ctx.textBaseline = 'alphabetic';
@@ -118,9 +193,10 @@
       if (D.bold) { ctx.strokeStyle = g.c; ctx.lineWidth = g.f === 'n' ? 9 : 7; ctx.lineJoin = 'round'; ctx.strokeText(g.ch, 0, 0); } ctx.fillText(g.ch, 0, 0);
     });
     ctx.globalAlpha = 1; ctx.setTransform(scale, 0, 0, scale, 0, 0);
-    if (mark === true) { ctx.save(); ctx.fillStyle = 'rgba(255,255,255,.24)'; ctx.strokeStyle = 'rgba(40,6,12,.2)'; ctx.lineWidth = 1; ctx.textAlign = 'center'; ctx.font = '400 44px Flaviotte,Georgia,serif'; ctx.rotate(-.45); for (var y = 100, l = 0; y < 1700; y += 210, l++) for (var x = -500 + (l % 2) * 170; x < 900; x += 340) { ctx.strokeText('VIZHA', x, y); ctx.fillText('VIZHA', x, y); } ctx.restore(); }
+    if (mark === true) marks(ctx);
     return s;
   }
+  function marks(ctx) { ctx.save(); ctx.fillStyle = 'rgba(255,255,255,.24)'; ctx.strokeStyle = 'rgba(40,6,12,.2)'; ctx.lineWidth = 1; ctx.textAlign = 'center'; ctx.font = '400 44px Flaviotte,Georgia,serif'; ctx.rotate(-.45); for (var y = 100, l = 0; y < 1700; y += 210, l++) for (var x = -500 + (l % 2) * 170; x < 900; x += 340) { ctx.strokeText('VIZHA', x, y); ctx.fillText('VIZHA', x, y); } ctx.restore(); }
   function balloon(ctx, k, p, l, c) {
     if (!p || !l) return; var r = .115 * p[2] * .93; ctx.setTransform(k, 0, 0, k, 0, 0); ctx.strokeStyle = 'rgba(' + D.thread + ',.6)'; ctx.lineWidth = 1.3; ctx.beginPath(); ctx.moveTo(p[0], p[1] + r * 1.3); ctx.lineTo(l[0], l[1]); ctx.stroke();
     ctx.fillStyle = c; ctx.beginPath(); ctx.moveTo(p[0], p[1] + r * 1.16); ctx.lineTo(p[0] - r * .15, p[1] + r * 1.4); ctx.lineTo(p[0] + r * .15, p[1] + r * 1.4); ctx.fill();
@@ -130,13 +206,13 @@
 
   /* ---------- page ---------- */
   var esc = function (t) { return String(t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }, PR = V.rs(V.price.video);
-  document.title = V.name(it) + ', video invitation | Vizha';
+  document.title = V.name(it, BOTH ? kind : undefined) + ', video invitation | Vizha';
   function form() {
-    var h = '<p class="label">Video invitation</p><h1>' + V.name(it) + '</h1><p class="hint">' + it.d + '</p>' + V.priceBlock(PR, V.rs(V.regular.video), V.off(it), 'for your full HD video') + '<div id="team"></div>';
+    var h = '<p class="label">Video invitation</p><h1>' + V.name(it, BOTH ? kind : undefined) + '</h1><p class="hint">' + it.d + '</p>' + V.priceBlock(PR, V.rs(V.regular.video), V.off(it), 'for your full HD video') + '<div id="team"></div>' + (BOTH ? '<p class="fl" id="kl">This video is for</p><div class="seg" role="group" aria-labelledby="kl"><button type="button" data-kd="wedding" aria-pressed="' + (kind === 'wedding') + '">Wedding</button><button type="button" data-kd="engagement" aria-pressed="' + (kind === 'engagement') + '">Engagement</button></div>' : '');
     D.scenes.forEach(function (n, s) {
       var F = D.fields.filter(function (f) { return f[3] === s; }); h += '<h2 class="g"><span>' + n + '</span><button type="button" data-go="' + s + '">Show this scene</button></h2>';
       if (D.child && s === 1) h += '<div class="seg" role="group" aria-label="Picture"><button type="button" data-ch="girl" aria-pressed="' + (child === 'girl') + '">Girl</button><button type="button" data-ch="boy" aria-pressed="' + (child === 'boy') + '">Boy</button></div>';
-      h += F.map(function (f) { return '<div class="f"><label class="fl" for="v-' + f[0] + '">' + f[1] + (f[2] ? '' : ' <small>(optional)</small>') + '</label><input id="v-' + f[0] + '" data-f="' + f[0] + '" data-s="' + s + '" maxlength="' + (f[0] === 'day' || f[0] === 'age' ? 3 : 40) + '" autocomplete="off" value="' + esc(data[f[0]]) + '"' + (f[2] ? ' placeholder="' + esc(f[2]) + '"' : '') + '></div>'; }).join('');
+      h += F.map(function (f) { return '<div class="f"><label class="fl" for="v-' + f[0] + '">' + f[1] + (base(f) ? '' : ' <small>(optional)</small>') + '</label><input id="v-' + f[0] + '" data-f="' + f[0] + '" data-s="' + s + '" maxlength="' + (f[0] === 'day' || f[0] === 'age' ? 3 : 40) + '" autocomplete="off" value="' + esc(data[f[0]]) + '"' + (base(f) ? ' placeholder="' + esc(base(f)) + '"' : '') + '></div>'; }).join('');
     });
     h += '<div class="ord"><h2 class="vh">Order</h2>' + V.phoneField('v-wa') + '<button class="btn wide" type="button" id="go">Order on WhatsApp, ' + PR + '</button><p class="hint" style="margin-top:14px">We check the words with you, take the payment and send the full HD video without the Vizha marks. The pictures stay as you see them. For your own photo or face in the video, ask us on WhatsApp.</p></div>';
     $('#form').innerHTML = h;
@@ -154,12 +230,12 @@
   function state() { scn.classList.toggle('on', !vid.paused); if (!vid.paused) scn.classList.add('was'); $('#pl').setAttribute('aria-label', vid.paused ? 'Play the video' : 'Pause the video'); }
   ['play', 'pause'].forEach(function (n) { vid.addEventListener(n, state); }); vid.addEventListener('seeked', function () { show(); });
   function still(s) { scn.classList.add('was'); vid.pause(); var S = scenes[s]; if (S) seekTo((starts[s] + S.n - 14) / FPS); }
-  Promise.all([new FontFace('Vz Name', 'url(assets/video/name.woff2)').load(), new FontFace('Vz Label', 'url(assets/video/label.woff2)').load(), document.fonts.load('40px "Arima Tamil"', 'அ'), document.fonts.load('40px "Catamaran Tamil"', 'அ'), document.fonts.load('40px Flaviotte'), fetch('assets/video/' + it.s + '.json').then(function (r) { return r.json(); })]).then(function (r) {
-    document.fonts.add(r[0]); document.fonts.add(r[1]); scenes = r[5]; var n = 0; scenes.forEach(function (s) { starts.push(n); n += s.n; });
-    ['n', 'l'].forEach(function (f) { meas.font = PX + 'px ' + FONT[f]; UNIT[f] = CAP[f] / meas.measureText('H').actualBoundingBoxAscent; }); build(); load(); show();
+  Promise.all([new FontFace('Vz Name', 'url(assets/video/name.woff2)').load(), new FontFace('Vz Label', 'url(assets/video/label.woff2)').load(), document.fonts.load('40px "Arima Tamil"', 'அ'), document.fonts.load('40px "Catamaran Tamil"', 'அ'), document.fonts.load('40px Flaviotte'), fetch('assets/video/' + it.s + '.json').then(function (r) { return r.json(); }), D.flowers ? V.flowers() : 0]).then(function (r) {
+    document.fonts.add(r[0]); document.fonts.add(r[1]); if (D.boards) { scenes = r[5].scenes; scenes.forEach(function (s) { starts.push(s.a - 1); s.n = s.s - s.a + 15; }); BD = V.boards(D, r[5], FONT); } else { scenes = r[5]; var n = 0; scenes.forEach(function (s) { starts.push(n); n += s.n; }); }
+    if (!BD) ['n', 'l'].forEach(function (f) { meas.font = PX + 'px ' + FONT[f]; UNIT[f] = CAP[f] / meas.measureText('H').actualBoundingBoxAscent; }); build(); load(); show();
     if (!matchMedia('(prefers-reduced-motion:reduce)').matches) vid.play().catch(function () {}); state(); V.videoReady = true;
   });
-  function save() { var o = Object.assign({}, data); if (D.child) o.child = child; V.store.set('video:' + it.s, o); V.touch('video', it.s); return o; }
+  function save() { var o = Object.assign({}, data); if (D.child) o.child = child; if (BOTH) o.kind = kind; V.store.set('video:' + it.s + (BOTH && Q.get('f') === 'engagement' ? ':e' : ''), o); V.touch('video', it.s); return o; }
   function toast(t) { var e = $('#toast'); e.textContent = t; e.classList.add('on'); clearTimeout(toast.t); toast.t = setTimeout(function () { e.classList.remove('on'); }, 2800); }
   function onsaid(e) { var k = e.target.dataset.f; if (!k) return; data[k] = e.target.value; build(); save(); still(+e.target.dataset.s); show(); }
   $('#form').addEventListener('input', onsaid);
@@ -171,15 +247,19 @@
   bar.oninput = function () { seekTo(+bar.value); };
 
   /* what the Mac tool reads. The labels must stay the same as in Details.txt */
-  function details() { return '# VIZHA VIDEO: ' + V.name(it) + '. Save this as Details.txt in the video’s folder, then double-click "Make video.command"\n\n' + (D.child ? 'Child = ' + child + '\n' : '') + D.fields.map(function (f) { return f[1] + ' = ' + data[f[0]]; }).join('\n') + '\n'; }
+  function details() { return '# VIZHA VIDEO: ' + V.name(it, BOTH ? kind : undefined) + '. Save this as Details.txt in the video’s folder, then double-click "Make video.command"\n\n' + (D.child ? 'Child = ' + child + '\n' : '') + D.fields.map(function (f) { return f[1] + ' = ' + data[f[0]]; }).join('\n') + '\n'; }
   $('#form').addEventListener('click', async function (e) {
     var b = e.target.closest('button'); if (!b) return;
     if (b.dataset.go) { still(+b.dataset.go); if (innerWidth <= 960) return; }
+    if (b.dataset.kd && b.dataset.kd !== kind) {
+      var old = {}; D.fields.forEach(function (f) { old[f[0]] = base(f); }); kind = b.dataset.kd; D.fields.forEach(function (f) { if (data[f[0]] === old[f[0]]) data[f[0]] = base(f); });
+      form(); build(); save(); if (D.swap) load(); still(D.swap ? D.scenes.length - 1 : 0); var nb = $('[data-kd="' + kind + '"]'); if (nb) nb.focus(); return;
+    }
     if (b.dataset.ch) { child = b.dataset.ch; save(); [].forEach.call(document.querySelectorAll('[data-ch]'), function (x) { x.setAttribute('aria-pressed', x === b); }); load(); still(1); }
     if (b.id === 'go') {
       var n = V.needPhone('v-wa'); if (!n) return; var w = window.open('', '_blank'), o = save(), link = location.href.replace(/[?#].*/, '') + '?t=' + it.s + '#d=' + await V.pack(o);
-      var same = D.fields.filter(function (f) { return f[2] && data[f[0]] === f[2] && /^(bride_name|groom_name|child_name|family|age|day|date|month_year|time|pot_time|lunch|reception_line|venue_name|venue_place|closing_date)$/.test(f[0]); }).map(function (f) { return f[1]; });
-      var u = V.wa('Hi Vizha! I want to order this video invitation.\n\nDesign: ' + V.name(it) + '\nPrice: ' + PR + '\n\n' + (D.child ? 'Picture: ' + child + '\n' : '') + D.fields.filter(function (f) { return data[f[0]]; }).map(function (f) { return f[1] + ': ' + data[f[0]]; }).join('\n') + (same.length ? '\n\nStill the sample words, please check: ' + same.join(', ') : '') + '\n\nMy WhatsApp: ' + V.phoneShow(n) + '\n\nFor the Vizha team: ' + link);
+      var same = D.fields.filter(function (f) { return base(f) && data[f[0]] === base(f) && /^(bride_name|groom_name|child_name|family|age|day|date|month_year|time|pot_time|lunch|reception_line|venue_name|venue_place|closing_date)$/.test(f[0]); }).map(function (f) { return f[1]; });
+      var u = V.wa('Hi Vizha! I want to order this video invitation.\n\nDesign: ' + V.name(it, BOTH ? kind : undefined) + '\nPrice: ' + PR + '\n\n' + (D.child ? 'Picture: ' + child + '\n' : '') + (BOTH ? 'For: ' + kind + '\n' : '') + D.fields.filter(function (f) { return data[f[0]]; }).map(function (f) { return f[1] + ': ' + data[f[0]]; }).join('\n') + (same.length ? '\n\nStill the sample words, please check: ' + same.join(', ') : '') + '\n\nMy WhatsApp: ' + V.phoneShow(n) + '\n\nFor the Vizha team: ' + link);
       if (w) { w.opener = null; w.location = u; } else location.href = u;
     }
     if (b.id === 't-file') { var a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([details()], { type: 'text/plain' })); a.download = 'Details.txt'; a.click(); toast('Details.txt downloaded'); }
@@ -192,14 +272,14 @@
     var all = [].slice.call(document.querySelectorAll('.team button')), was = b.textContent, n = -1; all.forEach(function (x) { x.disabled = true; }); vid.pause(); b.textContent = 'Saving';
     try {
       if (!V.saveVideo) { await js('assets/shop/mp4-muxer.js'); await js('assets/shop/video-save.js'); }
-      var out = await V.saveVideo({ src: file(), w: 1080, h: 1920, fps: FPS, music: music, paint: function (g, t) { paint(g, t, 1.5, 'keep'); }, step: function (x) { x = Math.floor(x * 100); if (x !== n) { n = x; b.textContent = 'Saving, ' + x + '%'; } } });
+      var out = await V.saveVideo({ src: D.hd ? file().replace('.mp4', '-hd.mp4') : file(), w: 1080, h: 1920, fps: FPS, music: music, paint: function (g, t) { paint(g, t, 1.5, 'keep'); }, step: function (x) { x = Math.floor(x * 100); if (x !== n) { n = x; b.textContent = 'Saving, ' + x + '%'; } } });
       var a = document.createElement('a'); a.href = URL.createObjectURL(out); a.download = (data.bride_name ? data.bride_name + ' and ' + data.groom_name : data.child_name || data.family).replace(/[\/\\:]/g, ' ') + (music ? '' : ' (no music)') + '.mp4'; a.click(); toast('Video saved');
     } catch (e) { console.error('Save failed:', e); toast(e.message === 'old' ? 'Use the newest Chrome on a computer for this.' : 'That did not save. Reload the page and try again.'); }
     all.forEach(function (x) { x.disabled = false; }); b.textContent = was;
   }
   (async function () {
     var m = /^#d=(.+)/.exec(location.hash), ok = await V.isTeam(); if (m) try { take(await V.unpack(m[1])); form(); build(); load(); history.replaceState(null, '', location.pathname + location.search); } catch (e) { m = null; }
-    if (m || ok) $('#team').innerHTML = '<div class="team"><h2>For the Vizha team</h2><p class="hint">Save Details.txt into the video’s folder on your Mac and double-click Make video. That gives the best quality, in English.' + (ok ? ' For Tamil, or when you are in a hurry, save the video here. Keep this tab open until it finishes.' : ' To save videos from this page too, set up your key on the <a href="team.html">team page</a>.') + '</p><div class="acts2"><button class="btn two sm" type="button" id="t-file">Download Details.txt</button>' + (ok ? '<button class="btn two sm" type="button" id="t-rec">Save the video here</button><button class="btn two sm" type="button" id="t-mute">Save without music</button>' : '') + '</div></div>';
+    if (m || ok) $('#team').innerHTML = '<div class="team"><h2>For the Vizha team</h2><p class="hint">' + (D.boards ? '' : 'Save Details.txt into the video’s folder on your Mac and double-click Make video. That gives the best quality, in English.') + (ok ? (D.boards ? 'Save the full HD video here, in English or Tamil.' : ' For Tamil, or when you are in a hurry, save the video here.') + ' Keep this tab open until it finishes.' : ' To save videos from this page too, set up your key on the <a href="team.html">team page</a>.') + '</p><div class="acts2">' + (D.boards ? '' : '<button class="btn two sm" type="button" id="t-file">Download Details.txt</button>') + (ok ? '<button class="btn two sm" type="button" id="t-rec">Save the video here</button><button class="btn two sm" type="button" id="t-mute">Save without music</button>' : '') + '</div></div>';
   })();
   V.videoTest = { paint: paint, still: still, vid: vid };
 })();

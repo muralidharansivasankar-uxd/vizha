@@ -223,6 +223,10 @@
     // Video invites. The words are drawn live in video.html, and each one has files in assets/video/
     { k: 'video', s: 'vidiyal', t: 'Vidiyal', l: 'From starry night to sunrise', fn: ['wedding'], im: ['video-vidiyal.webp'], tags: ['Video', 'Temple tank', 'Gopuram', 'Lotus', 'Muhurtham', 'Hindu', '31 seconds'],
       d: 'A wedding day from a starry night to sunrise over a temple tank. A lotus opens for the muhurtham, and sky lanterns rise at the end. 31 seconds with music.' },
+    { k: 'video', s: 'naatkaatti', t: 'Naatkaatti', l: 'A daily calendar counts to your day', fn: ['wedding', 'engagement'], im: ['video-naatkaatti.webp'], tags: ['Video', 'Calendar', 'Pillaiyar', 'Marigold', 'Nostalgia', 'Hindu', '26 seconds'],
+      d: 'The daily tear-off calendar from every Tamil home. Pages fly away one by one until your date is circled in red. 26 seconds with music.' },
+    { k: 'video', s: 'mudichu', t: 'Mudichu', l: 'Two threads tie one knot', fn: ['wedding', 'engagement'], im: ['video-mudichu.webp'], tags: ['Video', 'Silk saree', 'Kanchipuram', 'Thaali', 'Rings', 'Thread', 'Zari', 'Hindu', '26 seconds'],
+      d: 'Two gold needles sew along a Kanchipuram silk and your names appear in zari. The threads meet in one knot: with a thaali for a wedding, or two rings for an engagement. 26 seconds with music.' },
     { k: 'video', s: 'oonjal', t: 'Oonjal', l: 'On a flower swing', fn: ['engagement'], im: ['video-oonjal.webp'], tags: ['Video', 'Oonjal', 'Swing', 'Pillaiyar', 'Lamps', 'Rings', 'Nichayathartham', 'Hindu', '31 seconds'],
       d: 'A wall of oil lamps lights up, a kolam draws itself, and each letter of your name hangs on a flower string. 31 seconds with music.' },
     { k: 'video', s: 'vaanam', t: 'Vaanam', l: 'Balloons in the clouds', fn: ['birthday'], im: ['video-vaanam.webp'], tags: ['Video', 'Kids', 'Balloons', 'Elephant', 'Rainbow', 'Clouds', 'Girl', 'Boy', 'Any religion', '31 seconds'],

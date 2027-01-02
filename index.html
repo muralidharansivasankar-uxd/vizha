@@ -861,7 +861,7 @@ const TABS=[['all','All'],...CREATE.map(c=>[c.k,c.n])], FN=['All',...Object.keys
 ktabs.innerHTML=TABS.map(([k,n])=>`<button role="tab" data-k="${k}">${n}</button>`).join('');
 let cur='all',curF='All';
 const items=(k,f)=>VZ.items.filter(i=>i.k===k&&(f==='All'||i.fn.includes(f)));
-function card(i,f){const c=VZ.cat[i.k],h=VZ.href(i)+(f&&f!=='All'&&(i.k==='digital'||i.k==='web')?'&fn='+f:''),tag=f&&f!=='All'?VZ.fn[f].n:VZ.fn[i.fn[0]].n;
+function card(i,f){const c=VZ.cat[i.k],h=VZ.href(i)+(f&&f!=='All'&&(i.k==='digital'||i.k==='web')?'&fn='+f:'')+(i.k==='video'&&f==='engagement'&&i.fn.length>1?'&f=engagement':''),tag=f&&f!=='All'?VZ.fn[f].n:VZ.fn[i.fn[0]].n;
   return `<a class="kc" href="${h}"><div class="im"><img src="${VZ.pic(i,f)}" alt="${VZ.name(i,f)}, ${VZ.line(i)}" loading="lazy">${VZ.isFree(i,f)?VZ.freeBadge:VZ.badge(i)}</div><h3>${VZ.name(i,f)}</h3><p class="pr"><b${VZ.isFree(i,f)?' class="fr-t"':''}>${VZ.priceHtml(i,f)}</b><span class="go">${AR}</span></p></a>`}
 const askMsg=f=>VZ.wa('Hi Vizha! I need help choosing a design'+(f&&f!=='All'?' for a '+VZ.fn[f].n.toLowerCase():'')+'.');
 const HELP=f=>`<a class="kc custom" href="${askMsg(f)}" target="_blank" rel="noopener"><div class="im"><b>Not sure? Ask us on WhatsApp.</b><i>${AR}</i></div><h3>Help me choose</h3><p>We reply in Tamil and English</p></a>`;
