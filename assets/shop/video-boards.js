@@ -67,6 +67,7 @@
         if (!(bn in G)) { var b = at(bn, f); G[bn] = b ? on(b, P) : null; } var g = G[bn]; if (!g) return;
         if (bn !== last) {
           if (clip) { ctx.restore(); clip = false; } last = bn;
+          if (D.slot && D.slot.b === bn) { var sl = P(0, D.slot.y, D.slot.z); ctx.save(); clip = true; ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.beginPath(); ctx.rect(-9, sl[1] * sc, 9999, 9999); ctx.clip(); } // paper still inside the machine
           if (pg > 0) { ctx.save(); clip = true; for (var j = 0; j < pg; j++) { var q = at('p' + j, f); if (!q) continue; ctx.setTransform(1, 0, 0, 1, 0, 0); hideUnder(ctx, on(q, P), sc); } }
         }
         var A = e.t1 < 1e8 ? clamp((e.t1 - f) / 8) : 1; if (pg >= 0 && pg < top) A *= clamp(1 - (f - tear[pg] - 4) / 8); if (A <= 0) return;

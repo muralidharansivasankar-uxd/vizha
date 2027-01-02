@@ -100,7 +100,7 @@
       }
     }
     ,talkies: {
-      boards: 1, hd: 1, swap: 1, scenes: ['The marquee', 'The poster', 'The ticket', 'The big screen', 'The last frame'],
+      boards: 1, hd: 1, swap: 1, slot: { b: 't', y: -.168, z: -5.268 }, scenes: ['The marquee', 'The poster', 'The ticket', 'The big screen', 'The last frame'],
       fields: COUPLE([0, 1, 2, 3, 4], { opening_line: 'Now showing', closing_title: 'A new story begins' }).concat([['poster_line', 'Poster line', 'For the first time together', 1], ['ticket_line', 'Ticket line', 'Admit: family and friends', 2]]),
       words: function (g, W, X) {
         var K = '#1B1216', R = '#9C1620', I = '#5A0E16', S = { m: 'block', side: '#2A0410', edge: '#2A0410' }, M = function (t, y, z, at, c) { W('m', U(t), { f: 'l', z: z, y: y, t: at, w: 1.20, c: c || K, m: 'stamp', span: 24, sp: .16, step: 2.4 }); }, L = function (b, t, y, z, at, c, w, o) { W(b, t, Object.assign({ f: 'l', m: 'rise', z: z, y: y, t: at, w: w, c: c, sp: .13, span: 10 }, o)); }, H = halves(g.opening_title);

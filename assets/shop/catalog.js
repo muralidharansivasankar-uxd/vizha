@@ -227,6 +227,8 @@
       d: 'The daily tear-off calendar from every Tamil home. Pages fly away one by one until your date is circled in red. 26 seconds with music.' },
     { k: 'video', s: 'mudichu', t: 'Mudichu', l: 'Two threads tie one knot', fn: ['wedding', 'engagement'], im: ['video-mudichu.webp'], tags: ['Video', 'Silk saree', 'Kanchipuram', 'Thaali', 'Rings', 'Thread', 'Zari', 'Hindu', '26 seconds'],
       d: 'Two gold needles sew along a Kanchipuram silk and your names appear in zari. The threads meet in one knot: with a thaali for a wedding, or two rings for an engagement. 26 seconds with music.' },
+    { k: 'video', s: 'talkies', t: 'Kalyana Talkies', l: 'Your love story, now showing', fn: ['wedding', 'engagement'], im: ['video-talkies.webp'], tags: ['Video', 'Cinema', 'Theatre', 'Movie poster', 'Ticket', 'Fun', 'Neon', 'Tamil cinema', '27 seconds'],
+      d: 'First day, first show. Your names on a hand-painted film poster, the date on a cinema ticket, then the curtain opens for the big screen. 27 seconds with music.' },
     { k: 'video', s: 'oonjal', t: 'Oonjal', l: 'On a flower swing', fn: ['engagement'], im: ['video-oonjal.webp'], tags: ['Video', 'Oonjal', 'Swing', 'Pillaiyar', 'Lamps', 'Rings', 'Nichayathartham', 'Hindu', '31 seconds'],
       d: 'A wall of oil lamps lights up, a kolam draws itself, and each letter of your name hangs on a flower string. 31 seconds with music.' },
     { k: 'video', s: 'vaanam', t: 'Vaanam', l: 'Balloons in the clouds', fn: ['birthday'], im: ['video-vaanam.webp'], tags: ['Video', 'Kids', 'Balloons', 'Elephant', 'Rainbow', 'Clouds', 'Girl', 'Boy', 'Any religion', '31 seconds'],
