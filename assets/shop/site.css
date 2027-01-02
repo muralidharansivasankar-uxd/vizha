@@ -36,11 +36,13 @@ html.menu header{--lt2:#FFE2A0!important;--b2:var(--b2d)!important;--b2c:#FBF1E4
 
 /* OFFER BADGE, used with VZ.badge() */
 .ofb{position:absolute;left:12px;top:12px;z-index:2;padding:7px 12px;border-radius:99px;background:#FFF9EF;color:#7E1420;box-shadow:0 0 0 1px rgba(126,20,32,.22),0 4px 12px -4px rgba(40,4,8,.35);font:600 14px/1 "General Sans",system-ui,sans-serif;white-space:nowrap}.ofb.in{position:static;display:inline-block;margin-left:10px;vertical-align:middle;box-shadow:0 0 0 1px rgba(126,20,32,.3)}
-/* free: the colours of the marbled background behind the kind words, slowly moving, with a light edge inside */
-.ofb.free,.fr-t{background:linear-gradient(100deg,#9C1FA8,#D61F72 26%,#D93A22 50%,#D61F72 74%,#9C1FA8) 0 0/300% 100%;animation:frm 5s linear infinite}
-.ofb:not(.free){padding:8px 14px;color:#fff;background:linear-gradient(100deg,#04503A,#0A7A4E 26%,#0B7C78 50%,#0A7A4E 74%,#04503A) 0 0/300% 100%;animation:frm 5s linear infinite;box-shadow:inset 0 0 5px 1px rgba(200,255,230,.55),0 5px 14px -4px rgba(4,80,58,.65)}
-.ofb.free{padding:8px 15px;color:#fff;box-shadow:inset 0 0 5px 1px rgba(255,214,235,.6),0 5px 14px -4px rgba(190,30,90,.65)}
-.fr-t{color:transparent!important;-webkit-background-clip:text;background-clip:text}
+.ofb:not(.free),.ofb.free{padding:8px 14px}
+/* % off: magenta to red, slowly moving, with a light edge inside */
+.ofb:not(.free){color:#fff;background:linear-gradient(100deg,#9C1FA8,#D61F72 26%,#D93A22 50%,#D61F72 74%,#9C1FA8) 0 0/300% 100%;animation:frm 5s linear infinite;box-shadow:inset 0 0 5px 1px rgba(255,214,235,.6),0 5px 14px -4px rgba(190,30,90,.65)}
+/* free: sunny yellow to orange, with dark words so they stay easy to read */
+.ofb.free{color:#3A0A06;font-weight:700;background:linear-gradient(100deg,#FF9A0A,#FFC400 26%,#FFEC45 50%,#FFC400 74%,#FF9A0A) 0 0/300% 100%;animation:frm 5s linear infinite;box-shadow:inset 0 0 5px 1px rgba(255,255,255,.75),0 5px 16px -3px rgba(240,150,0,.8)}
+/* the word Free written on a light page needs the deeper end of the same colours */
+.fr-t{background:linear-gradient(100deg,#A84300,#C05A00 26%,#A96A00 50%,#C05A00 74%,#A84300) 0 0/300% 100%;animation:frm 5s linear infinite;color:transparent!important;-webkit-background-clip:text;background-clip:text}
 @keyframes frm{to{background-position:-300% 0}}@media (prefers-reduced-motion:reduce){.ofb,.fr-t{animation:none!important}}
 .pn{font-size:13px;line-height:1.4;margin-top:6px;color:var(--ink-2)}.pn a{text-decoration:underline;text-underline-offset:3px}
 .er{color:#B3261E;font-size:14px;line-height:1.4;margin-top:8px}.er[hidden]{display:none}.f input[type=tel][aria-invalid=true]{box-shadow:inset 0 0 0 1.5px #B3261E}
