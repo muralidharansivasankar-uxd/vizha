@@ -4,7 +4,7 @@
 (function () {
   var V = window.VZ, FPS = 25, W0 = 720, H0 = 1280, PX = 200, meas = document.createElement('canvas').getContext('2d');
   var seg = window.Intl && Intl.Segmenter ? new Intl.Segmenter('ta', { granularity: 'grapheme' }) : null;
-  function chars(t) { return seg ? Array.from(seg.segment(t), function (x) { return x.segment; }) : Array.from(t); }
+  function chars(t) { var L = seg ? Array.from(seg.segment(t), function (x) { return x.segment; }) : Array.from(t), o = []; L.forEach(function (c) { if (/^ஷ/.test(c) && /க்$/.test(o[o.length - 1] || '')) o[o.length - 1] += c; else o.push(c); }); return o; } // க்ஷ is one letter shape
   var clamp = function (x) { return x < 0 ? 0 : x > 1 ? 1 : x; }, ease = function (x) { x = clamp(x); return 1 - Math.pow(1 - x, 3); }, soft = function (x) { x = clamp(x); return x * x * (3 - 2 * x); };
 
   /* letters made of flowers: the letter is filled with points, the middle of each stroke first, and a flower lands on each */

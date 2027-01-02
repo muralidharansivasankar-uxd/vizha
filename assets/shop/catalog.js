@@ -234,6 +234,8 @@
     { k: 'digital', s: 'pudhumanai', t: 'Pudhumanai', fn: ['housewarming'], tags: ['Traditional house', 'Pongal pot', 'Kolam'] },
 
     // Video invites. The words are drawn live in video.html, and each one has files in assets/video/
+    { k: 'video', s: 'theppam', t: 'Theppam', l: 'Names in a thousand floating lamps', fn: ['wedding', 'engagement'], im: ['video-theppam.webp'], tags: ['Video', 'Temple tank', 'Lamps', 'Night', 'Fireworks', 'Grand', 'Hindu', '26 seconds'],
+      d: 'Float festival night at the temple tank. Lamps drift together on the water to write your names and your date, fireworks open over the gopuram, and the lit float carries your venue. 26 seconds with music.' },
     { k: 'video', s: 'vidiyal', t: 'Vidiyal', l: 'From starry night to sunrise', fn: ['wedding'], im: ['video-vidiyal.webp'], tags: ['Video', 'Temple tank', 'Gopuram', 'Lotus', 'Muhurtham', 'Hindu', '31 seconds'],
       d: 'A wedding day from a starry night to sunrise over a temple tank. A lotus opens for the muhurtham, and sky lanterns rise at the end. 31 seconds with music.' },
     { k: 'video', s: 'naatkaatti', t: 'Naatkaatti', l: 'A daily calendar counts to your day', fn: ['wedding', 'engagement'], im: ['video-naatkaatti.webp'], tags: ['Video', 'Calendar', 'Pillaiyar', 'Marigold', 'Nostalgia', 'Hindu', '26 seconds'],
@@ -246,6 +248,8 @@
       d: 'First day, first show. Your names on a hand-painted film poster, the date on a cinema ticket, then the curtain opens for the big screen. 27 seconds with music.' },
     { k: 'video', s: 'mazhai', t: 'Mazhai', l: 'Written on a rainy window', fn: ['wedding', 'engagement'], im: ['video-mazhai.webp'], tags: ['Video', 'Rain', 'Night', 'Save the date', 'Filter coffee', 'Modern', 'Any religion', '16 seconds'],
       d: 'A rainy night, two tumblers of coffee, and your names written with a finger on the misty glass. A short save the date, 16 seconds with the sound of rain.' },
+    { k: 'video', s: 'payanam', t: 'Payanam', l: 'From a train window', fn: ['wedding', 'engagement'], im: ['video-payanam.webp'], tags: ['Video', 'Train', 'Travel', 'Paddy fields', 'Station', 'Any religion', '30 seconds'],
+      d: 'A window seat through paddy fields and palms. Each station board brings your names, your day and the last stop: your venue. 30 seconds with music.' },
     { k: 'video', s: 'vaanoli', t: 'Vaanoli', l: 'A special broadcast on an old radio', fn: ['wedding', 'engagement'], im: ['video-vaanoli.webp'], tags: ['Video', 'Radio', 'Nostalgia', 'Evening', 'Any religion', '26 seconds'],
       d: 'An old valve radio warms up at dusk. The needle sweeps across the glass and your names, date and place light up, station by station. 26 seconds with music.' },
     { k: 'video', s: 'oonjal', t: 'Oonjal', l: 'On a flower swing', fn: ['engagement'], im: ['video-oonjal.webp'], tags: ['Video', 'Oonjal', 'Swing', 'Pillaiyar', 'Lamps', 'Rings', 'Nichayathartham', 'Hindu', '31 seconds'],
