@@ -194,6 +194,7 @@
 
   /* ---------- state ---------- */
   var data = {}, child = 'girl', sample = {}; var base = function (f) { return kind === 'engagement' && f.length > 4 ? f[4] : f[2]; }; // f[4] = the sample word when the video is for an engagement
+  if (V.samples) V.samples.video(it.s, D.fields);
   D.fields.forEach(function (f) { sample[f[0]] = f[2]; });
   function take(o) { o = o || {}; if (BOTH && (o.kind === 'engagement' || o.kind === 'wedding') && !Q.get('f')) kind = o.kind; D.fields.forEach(function (f) { data[f[0]] = typeof o[f[0]] === 'string' ? o[f[0]].slice(0, 60) : base(f); }); child = o.child === 'boy' ? 'boy' : 'girl'; }
   take(V.store.get('video:' + it.s + (BOTH && Q.get('f') === 'engagement' ? ':e' : '')));

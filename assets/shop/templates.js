@@ -22,7 +22,7 @@
   T.K = function (slug, kind) { var t = T.list && T.list[slug]; return Object.assign({}, T.kind[kind], t && t.k && t.k[kind]); };
   T.sample = function (kind, lang, slug) {
     var K = T.K(slug, kind), i = lang === 'ta' ? 1 : 0;
-    return { a: K.sa[i], b: K.two ? K.sb[i] : '', ha: K.ha[i], hb: K.two ? K.hb[i] : '', date: '2027-02-14', time: K.time, venue: ['Sri Mahal', 'ஸ்ரீ மஹால்'][i], addr: ['Avinashi Road, Coimbatore', 'அவிநாசி சாலை, கோயம்புத்தூர்'][i], map: '', msg: K.m[i] };
+    return Object.assign({ a: K.sa[i], b: K.two ? K.sb[i] : '', ha: K.ha[i], hb: K.two ? K.hb[i] : '', date: '2027-02-14', time: K.time, venue: ['Sri Mahal', 'ஸ்ரீ மஹால்'][i], addr: ['Avinashi Road, Coimbatore', 'அவிநாசி சாலை, கோயம்புத்தூர்'][i], map: '', msg: K.m[i] }, slug && window.VZ && VZ.samples ? VZ.samples.image(slug, kind, i) : {});
   };
 
   /* ---------- building blocks ---------- */

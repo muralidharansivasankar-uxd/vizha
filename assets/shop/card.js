@@ -10,7 +10,7 @@
   var O = VZ.offer, pr = VZ.price, SET = card ? VZ.items.filter(function (i) { return i.k === 'extras'; }) : [], X = {}, web = false, alb = false;
   document.title = it.t + ' | Vizha';
   var m = it.match && VZ.find('digital', it.match), more = L.filter(function (i) { return i !== it && i.k === it.k; }).sort(function (a, b) { var s = function (x) { return x.fn.some(function (f) { return it.fn.indexOf(f) >= 0; }) ? 0 : 1; }; return s(a) - s(b); }).slice(0, 4);
-  var th = it.th || {}, WHO = F.a || it.who || (it.fn[0] === 'wedding' || it.fn[0] === 'engagement' ? 'Kavya & Arjun' : VZ.fn[it.fn[0]].n);
+  var th = it.th || {}, WHO = F.a || it.who || (it.fn[0] === 'wedding' || it.fn[0] === 'engagement' ? VZ.samples.couple(it.s) : VZ.fn[it.fn[0]].n);
   /* one background for the whole set: beige, or wine when the card itself is ivory or beige and would disappear on it */
   var pale = [1, 3, 5].every(function (i) { return parseInt((th.bg || '#000000').substr(i, 2), 16) > 175; }), TX = pale ? 'plum' : 'beige';
   function tile(s) { var a = '<img class="a" src="assets/art/' + th.art + '.webp" alt="">', t = th.top ? '<img class="tp" src="assets/art/' + th.top + '.webp" alt="">' : '';
