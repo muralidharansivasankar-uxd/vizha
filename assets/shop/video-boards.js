@@ -46,7 +46,7 @@
     function build(data) {
       items = [];
       D.words(data, function (b, t, o) {
-        t = String(t || '').trim(); if (!t) return 0; var f = o.f || 'n', u = UNIT[f] * o.z, gl = [], cs = chars(t), x = 0; meas.font = PX + 'px ' + FONT[f];
+        t = String(t || '').trim(); if (!t) return 0; if (/[\u0B80-\u0BFF]/.test(t)) o = Object.assign({}, o, { z: o.z * .80, y: o.y - o.z * .10, d: o.d && o.d * .58, sp: (o.sp || 0) * .5 }); /* Tamil letters reach lower and have finer strokes */ var f = o.f || 'n', u = UNIT[f] * o.z, gl = [], cs = chars(t), x = 0; meas.font = PX + 'px ' + FONT[f];
         cs.forEach(function (ch, i) { var pair = i ? meas.measureText(cs[i - 1] + ch).width - meas.measureText(cs[i - 1]).width - meas.measureText(ch).width : 0; x += pair * u; var w = meas.measureText(ch).width * u; if (!/^\s$/.test(ch)) gl.push({ ch: ch, x: x, w: w }); x += w + (o.sp || 0) * o.z; });
         x -= (o.sp || 0) * o.z; var k = Math.min(1, (o.w || 9) / x), L = o.a === 'l' ? 0 : o.a === 'r' ? -x * k : -x * k / 2, step = gl.length > 1 ? Math.min(o.step || 3, (o.span || 18) / gl.length) : 0;
         gl.forEach(function (g, i) { items.push({ k: 'g', b: b, ch: g.ch, f: f, x: (o.x || 0) + L + g.x * k, y: o.y, w: g.w * k, u: u * k, z: o.z * k, c: o.c, t: (o.t || 1) + i * step, t1: o.t1 || 1e9, m: o.m || 'ink', i: i, o: o }); });
