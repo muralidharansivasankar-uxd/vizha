@@ -132,7 +132,7 @@
   var esc = function (t) { return String(t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }, PR = V.rs(V.price.video);
   document.title = V.name(it) + ', video invitation | Vizha';
   function form() {
-    var h = '<p class="label">Video invitation</p><h1>' + V.name(it) + '</h1><p class="hint">' + it.d + '</p><p class="pr1"><b>' + PR + '</b><s aria-label="regular price">' + V.rs(V.regular.video) + '</s>' + V.badge(it) + '</p><p class="hint">' + V.offerName + '. ' + V.rs(V.regular.video) + ' after the offer.</p><div id="team"></div>';
+    var h = '<p class="label">Video invitation</p><h1>' + V.name(it) + '</h1><p class="hint">' + it.d + '</p><p class="pr1"><b>' + PR + '</b><s aria-label="regular price">' + V.rs(V.regular.video) + '</s>' + (V.off(it) ? '<span class="ofb">' + V.offerName + ': ' + V.off(it) + '% off</span>' : '') + '</p><div id="team"></div>';
     D.scenes.forEach(function (n, s) {
       var F = D.fields.filter(function (f) { return f[3] === s; }); h += '<h2 class="g"><span>' + n + '</span><button type="button" data-go="' + s + '">Show this scene</button></h2>';
       if (D.child && s === 1) h += '<div class="seg" role="group" aria-label="Picture"><button type="button" data-ch="girl" aria-pressed="' + (child === 'girl') + '">Girl</button><button type="button" data-ch="boy" aria-pressed="' + (child === 'boy') + '">Boy</button></div>';
@@ -142,7 +142,7 @@
     $('#form').innerHTML = h;
   }
   form();
-  $('#vp').innerHTML = '<div class="scn" id="scn"><video id="vid" playsinline muted loop preload="auto" poster="assets/video/' + it.s + '.webp" disablepictureinpicture controlslist="nodownload"></video><canvas id="cv" width="' + W0 + '" height="' + H0 + '" aria-hidden="true"></canvas><button class="pl" type="button" id="pl" aria-label="Play the video"><i><svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg></i></button></div><div class="vc"><button class="btn two sm" type="button" id="snd" aria-pressed="false">Sound on</button><input type="range" id="bar" min="0" max="31" step="0.04" value="0" aria-label="Place in the video"></div>';
+  $('#vp').innerHTML = '<div class="scn" id="scn"><video id="vid" playsinline muted loop preload="auto" poster="assets/video/' + it.s + '.webp" disablepictureinpicture controlslist="nodownload"></video><canvas id="cv" width="' + W0 + '" height="' + H0 + '" aria-hidden="true"></canvas><button class="pl" type="button" id="pl" aria-label="Play the video"><i><svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg></i></button></div><div class="vc"><button class="snd" type="button" id="snd" aria-pressed="false" aria-label="Turn sound on" title="Sound"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path class="off" d="M17 9l5 6M22 9l-5 6"/><path class="on" d="M16.5 8.5a5 5 0 010 7M19.5 6a8.5 8.5 0 010 12"/></svg></button><input type="range" id="bar" min="0" max="31" step="0.04" value="0" aria-label="Place in the video"></div>';
   $('#oth').innerHTML = '<div class="in"><h2>Other videos</h2><div class="og">' + L.filter(function (i) { return i !== it; }).map(function (i) { return '<a href="' + V.href(i) + '"><img src="' + V.big(i) + '" alt="" loading="lazy"><b>' + V.name(i) + '</b><span>' + V.line(i) + '</span></a>'; }).join('') + '</div></div>';
   var vid = $('#vid'), scn = $('#scn'), bar = $('#bar'); cv = $('#cv'); cx = cv.getContext('2d'); V.guard($('#vp'));
   function show(t) { paint(cx, t === undefined ? vid.currentTime : t, 1, true); if (document.activeElement !== bar || !vid.paused) bar.value = vid.currentTime; }
@@ -159,13 +159,15 @@
     ['n', 'l'].forEach(function (f) { meas.font = PX + 'px ' + FONT[f]; UNIT[f] = CAP[f] / meas.measureText('H').actualBoundingBoxAscent; }); build(); load(); show();
     if (!matchMedia('(prefers-reduced-motion:reduce)').matches) vid.play().catch(function () {}); state(); V.videoReady = true;
   });
-  function save() { var o = Object.assign({}, data); if (D.child) o.child = child; V.store.set('video:' + it.s, o); return o; }
+  function save() { var o = Object.assign({}, data); if (D.child) o.child = child; V.store.set('video:' + it.s, o); V.touch('video', it.s); return o; }
   function toast(t) { var e = $('#toast'); e.textContent = t; e.classList.add('on'); clearTimeout(toast.t); toast.t = setTimeout(function () { e.classList.remove('on'); }, 2800); }
   function onsaid(e) { var k = e.target.dataset.f; if (!k) return; data[k] = e.target.value; build(); save(); still(+e.target.dataset.s); show(); }
   $('#form').addEventListener('input', onsaid);
+  $('#form').addEventListener('focusin', function (e) { if (e.target.matches('input,textarea')) $('main.vd').classList.add('typing'); });
+  $('#form').addEventListener('focusout', function () { $('main.vd').classList.remove('typing'); });
   $('#form').addEventListener('focusin', function (e) { if (e.target.dataset.s) still(+e.target.dataset.s); });
   $('#pl').onclick = function () { vid.paused ? vid.play() : vid.pause(); };
-  $('#snd').onclick = function () { vid.muted = !vid.muted; this.textContent = vid.muted ? 'Sound on' : 'Sound off'; this.setAttribute('aria-pressed', !vid.muted); if (!vid.muted) vid.play(); };
+  $('#snd').onclick = function () { vid.muted = !vid.muted; this.setAttribute('aria-label', vid.muted ? 'Turn sound on' : 'Turn sound off'); this.setAttribute('aria-pressed', !vid.muted); if (!vid.muted) vid.play(); };
   bar.oninput = function () { seekTo(+bar.value); };
 
   /* what the Mac tool reads. The labels must stay the same as in Details.txt */
@@ -177,7 +179,7 @@
     if (b.id === 'go') {
       var n = V.needPhone('v-wa'); if (!n) return; var w = window.open('', '_blank'), o = save(), link = location.href.replace(/[?#].*/, '') + '?t=' + it.s + '#d=' + await V.pack(o);
       var same = D.fields.filter(function (f) { return f[2] && data[f[0]] === f[2] && /^(bride_name|groom_name|child_name|family|age|day|date|month_year|time|pot_time|lunch|reception_line|venue_name|venue_place|closing_date)$/.test(f[0]); }).map(function (f) { return f[1]; });
-      var u = V.wa('Hi Vizha! I want to order this video invite.\n\nDesign: ' + V.name(it) + '\nPrice: ' + PR + '\n\n' + (D.child ? 'Picture: ' + child + '\n' : '') + D.fields.filter(function (f) { return data[f[0]]; }).map(function (f) { return f[1] + ': ' + data[f[0]]; }).join('\n') + (same.length ? '\n\nStill the sample words, please check: ' + same.join(', ') : '') + '\n\nMy WhatsApp: ' + V.phoneShow(n) + '\n\nFor the Vizha team: ' + link);
+      var u = V.wa('Hi Vizha! I want to order this video invitation.\n\nDesign: ' + V.name(it) + '\nPrice: ' + PR + '\n\n' + (D.child ? 'Picture: ' + child + '\n' : '') + D.fields.filter(function (f) { return data[f[0]]; }).map(function (f) { return f[1] + ': ' + data[f[0]]; }).join('\n') + (same.length ? '\n\nStill the sample words, please check: ' + same.join(', ') : '') + '\n\nMy WhatsApp: ' + V.phoneShow(n) + '\n\nFor the Vizha team: ' + link);
       if (w) { w.opener = null; w.location = u; } else location.href = u;
     }
     if (b.id === 't-file') { var a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([details()], { type: 'text/plain' })); a.download = 'Details.txt'; a.click(); toast('Details.txt downloaded'); }

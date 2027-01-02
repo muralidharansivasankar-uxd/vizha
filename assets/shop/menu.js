@@ -10,7 +10,7 @@
     top.insertAdjacentHTML('afterend', '<div id="menu" aria-hidden="true" inert></div><div id="mega" class="styles" aria-hidden="true" inert></div><div class="peek" id="peek" aria-hidden="true"></div>');
   }
   var rows = '<div class="slist">' + V.create.map(function (c, i) {
-    var k = V.cat[c.k]; return '<a class="srow" href="' + (c.k === 'invites' ? R + 'printed.html' : R + 'index.html?show=' + c.k + '#work') + '" data-k="' + c.k + '" data-i="' + i + '"><img class="thumb" src="' + R + 'assets/s/' + c.i + '.webp" alt=""' + (home ? '' : ' loading="lazy"') + '><h3>' + k.n + '</h3><div><p>' + k.m + '</p><div class="stags">' + [V.catFrom(c.k)].concat(c.t).map(function (x) { return '<span>' + x + '</span>'; }).join('') + '</div></div><span class="go">' + AR + '</span></a>';
+    var k = V.cat[c.k]; return '<a class="srow" href="' + (c.k === 'invites' ? R + 'printed.html' : R + 'index.html?show=' + c.k + '#work') + '" data-k="' + c.k + '" data-i="' + i + '"><img class="thumb" src="' + R + 'assets/s/' + c.i + '.webp" alt=""' + (home ? '' : ' loading="lazy"') + '><h3>' + k.n + '</h3><div><p>' + k.m + '</p><span class="sfrom">' + V.starts(c.k) + '</span></div><span class="go">' + AR + '</span></a>';
   }).join('') + '</div>';
   var C = V.contact, mi = function (d, t) { return '<span class="mk"><span class="mi" style="--d:' + d + '">' + t + '</span></span>'; };
   $('#mega').innerHTML = '<div class="wrap" style="--rows:' + N + ';max-width:1240px;margin:0 auto"><div class="mtop"><div><h2 class="t">' + words[N] + ' to design your vizha.</h2></div><p class="lead">In print and on screen, with the price on every design. Choose one to see what we have.</p></div>' + rows + '</div>';

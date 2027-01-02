@@ -6,10 +6,10 @@
 <title>Vizha | A design of love for every vizha</title>
 <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
 <meta property="og:title" content="Vizha: invitations for every South Indian function">
-<meta property="og:description" content="Printed cards, mobile invites and website invites, with the price on every design.">
+<meta property="og:description" content="Printed cards, image invitations and website invitations, with the price on every design.">
 <meta property="og:image" content="https://vizha-eight.vercel.app/assets/share.jpg">
 <meta property="og:type" content="website">
-<meta name="description" content="Printed invitations, digital invites you edit yourself, video invitations, website invites, albums and extras for every South Indian function, with prices.">
+<meta name="description" content="Printed invitations, image invitations you edit yourself, video invitations, website invitations, albums and extras for every South Indian function, with prices.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preload" href="assets/fonts/VizhaDeepam-Variable.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/Flaviotte.woff2" as="font" type="font/woff2" crossorigin>
@@ -117,7 +117,7 @@ html.ld-hold header .wm{animation:none;opacity:0}
 .svc .tag.s{width:98px;--tg:url(assets/tags/tag-s.svg)}.svc .tag.m{width:131px;--tg:url(assets/tags/tag-m.svg)}.svc .tag.l{width:165px;--tg:url(assets/tags/tag-l.svg)}
 .svc.on .tag{opacity:1}
 .bhead{position:absolute;z-index:5;display:flex;justify-content:space-between;align-items:end;gap:30px;opacity:0}
-.rowctl{position:absolute;z-index:5;display:flex;align-items:center;gap:18px;opacity:0}
+.rowctl{position:absolute;z-index:5;display:flex;align-items:center;gap:18px;opacity:0}#stage{touch-action:pan-y pinch-zoom}
 .rowctl .bar{flex:1;height:2px;background:rgba(251,241,228,.2);border-radius:2px;overflow:hidden}
 .rowctl .bar i{display:block;height:100%;width:100%;background:var(--cream);transform-origin:left;transform:scaleX(var(--p,0))}
 .rowctl .ct{font-size:13px;opacity:.7;white-space:nowrap;min-width:44px}
@@ -175,6 +175,8 @@ html.ld-hold header .wm{animation:none;opacity:0}
 .kgrid.swap>*{opacity:0;transform:translateY(18px);transition-delay:0s}
 
 .kc{display:block}
+.kc.own,.kgrid.v-list .kc.own{display:flex;padding:0;border:0}.kc.own .box{flex:1;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:14px;padding:clamp(20px,2.2vw,30px);border-radius:8px;background:var(--red) url(assets/texture.jpg) center/cover;color:var(--cream)}.kc.own h3{margin:0;font:400 clamp(22px,2vw,30px)/1.15 var(--head)}.kc.own p{color:inherit;opacity:.85}.kc.own .ask{font-size:14px;text-decoration:underline;text-underline-offset:4px;padding:10px 0}
+@media (max-width:600px){.kgrid .kc.own{grid-column:1/-1}}
 .kc .im{position:relative;aspect-ratio:4/5;border-radius:8px;overflow:hidden;background:var(--paper)}
 .kc img{width:100%;height:100%;object-fit:cover;transition:transform 1.1s var(--ease)}
 .kc:hover img{transform:scale(1.05)}
@@ -245,8 +247,8 @@ html.ld-hold header .wm{animation:none;opacity:0}
 .krow .rh button{font-size:15px;font-weight:500;color:var(--red);white-space:nowrap;padding:8px 0}.krow .rh button:hover{text-decoration:underline;text-underline-offset:4px}
 .krow .rg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(18px,2vw,28px) clamp(14px,1.6vw,22px)}
 .kc .pr{display:flex;justify-content:space-between;gap:10px;font-size:15px;margin-top:4px;color:var(--ink)}
-.kc .pr b{font-weight:500}.kc .pr span{color:var(--red);font-weight:500;white-space:nowrap}
-.kc:hover .pr span{text-decoration:underline;text-underline-offset:4px}
+.kc .pr b{font-weight:500}.kc .pr span{color:var(--red);font-weight:500;white-space:nowrap}.kc .pr{align-items:center}.kc .pr span.go{flex:none;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;box-shadow:inset 0 0 0 1px rgba(126,20,32,.35);transition:background .3s,color .3s}.kc:hover .pr span.go{background:var(--red);color:var(--cream)}
+
 .kc .kd.m{width:131px;background-image:url(assets/tags/tag-m.svg)}
 .svc p b{font-weight:500}
 .resume{display:flex;align-items:center;gap:16px;margin-top:26px;padding:12px 16px 12px 12px;border-radius:12px;background:var(--paper);max-width:520px;transition:background .3s}.resume:hover{background:#EFDFC6}
@@ -381,7 +383,8 @@ form.sent .done{display:block}form.sent .fields{display:none}
 @media (max-width:900px) and (min-width:601px){.kgrid.v-small{grid-template-columns:repeat(3,minmax(0,1fr))}.kgrid.v-large{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:600px){
   .kgrid,.kgrid.v-small{grid-template-columns:repeat(2,minmax(0,1fr))}.kgrid.v-large,.kgrid.v-list,.kgrid.alb.v-large,.kgrid.alb.v-small{grid-template-columns:1fr}.ktool .grp button{padding:0 16px;height:44px}.ktool .rt{width:100%;justify-content:space-between}
-  .krow .rg{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:62vw;overflow-x:auto;scroll-snap-type:x mandatory;margin-right:calc(var(--pad) * -1);padding-right:var(--pad);scrollbar-width:none}.krow .rg::-webkit-scrollbar{display:none}.krow .rg .kc{scroll-snap-align:start}.krow .rh span{display:none}.kc .pr{flex-direction:column;gap:2px}
+  .krow .rg{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:62vw;overflow-x:auto;scroll-snap-type:x mandatory;margin-right:calc(var(--pad) * -1);padding-right:var(--pad);scrollbar-width:none}.krow .rg::-webkit-scrollbar{display:none}.krow .rg .kc{scroll-snap-align:start}.krow .rh span{display:none}.kc .pr{gap:6px;flex-wrap:nowrap}.kc .pr b{font-size:14px}.kc .pr span.go{width:28px;height:28px}
+  .kgrid.v-list .kc .pr{justify-content:flex-start}
   #story{height:300vh}.band{padding-top:60px;padding-bottom:60px}.krow.ki{display:none}.krow.ki+.krow{margin-top:0}
   .ways{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;margin:36px calc(var(--pad)*-1) 0;padding:24px var(--pad) 4px;scrollbar-width:none}.ways::-webkit-scrollbar,.love .cards::-webkit-scrollbar{display:none}.ways>div{flex:0 0 68vw;scroll-snap-align:start;scroll-margin-left:var(--pad)}
   .love .cards{display:flex!important;max-width:none!important;width:100vw;margin-inline:calc(50% - 50vw);margin-top:34px;padding:16px 9vw 44px;gap:16px!important;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}.love .card{flex:0 0 78vw;scroll-snap-align:center}
@@ -408,6 +411,7 @@ form.sent .done{display:block}form.sent .fields{display:none}
   .footer__wordmark{bottom:5vw;font-size:13.5vw}.footer__fog{height:7%}}
 @media (max-width:359px){.footer__content{grid-template-columns:1fr 1fr}}
 @media (prefers-reduced-motion:reduce){.brand__cta,.col__list a{transition:none}*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}.rv{opacity:1;transform:none}html{scroll-behavior:auto}}
+@media (max-width:360px){.bhead h2{font-size:30px}.bhead{gap:8px}.svc h3{font-size:14px}.svc p{font-size:12px}.svc .in{padding:10px;gap:6px}.svc .arr{display:none}}
 </style>
 </head>
 <body>
@@ -481,13 +485,13 @@ function end(hwm){
   <div id="stage">
     <div id="grid" aria-hidden="true"></div>
     <h1 class="headline" id="headline" aria-label="A design of love for every vizha"></h1>
-    <div class="hsub" id="hsub"><p id="hpr"></p><div><a class="btn sm" href="printed.html">See printed cards</a><a class="btn two sm" href="#work" data-k="digital">Make my invite</a></div></div>
+    <div class="hsub" id="hsub"><p id="hpr"></p><div><a class="btn sm" href="printed.html">See printed cards</a><a class="btn two sm" href="#work" data-k="digital">Make my invitation</a></div></div>
     <div class="bhead" id="featured"><h2 class="t"><a href="printed.html">Printed invitations</a></h2><a class="btn sm" href="printed.html" id="fall">See all cards</a></div>
     <div id="svcs"></div>
     <a class="more" id="more" href="printed.html"><span class="pl"><svg width="26" height="26" viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M13 3v20M3 13h20"/></svg></span><span><b id="mn"></b><i>Filter by function, style and price</i></span></a>
     <canvas id="cv" aria-hidden="true"></canvas>
     <div class="cue" id="cue"><i></i>SCROLL</div>
-    <div class="rowctl" id="rowctl"><button class="prev" aria-label="Previous cards"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 8h10M9 4l4 4-4 4"/></svg></button><button class="next" aria-label="Next cards"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 8h10M9 4l4 4-4 4"/></svg></button><span class="bar"><i></i></span><span class="ct" id="ct"></span></div>
+    <div class="rowctl" id="rowctl"><span class="ct" id="ct"></span><span class="bar"><i></i></span><button class="prev" aria-label="Previous cards"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 8h10M9 4l4 4-4 4"/></svg></button><button class="next" aria-label="Next cards"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 8h10M9 4l4 4-4 4"/></svg></button></div>
   </div>
 </section>
 
@@ -527,8 +531,8 @@ function end(hwm){
     <p class="stmt" id="stmt">Vizha means celebration. We design for every South Indian function, from weddings and valaikappu to housewarmings and first birthdays. Choose a design, add your names and dates, and share it with everyone you love.</p>
     <div class="ways">
       <div class="rv"><span class="k">Printed invitations</span><h3>Send details, we print</h3><p>Pick a card and a quantity, see the price, and send your details on WhatsApp.</p></div>
-      <div class="rv d1"><span class="k">Digital invitations</span><h3>Edit it yourself</h3><p>Change the words, colours, artwork and photo, in Tamil or English.</p></div>
-      <div class="rv d2"><span class="k">Website invites</span><h3>Five short steps</h3><p>One link with your events, maps, countdown and RSVP, greeting each guest by name.</p></div>
+      <div class="rv d1"><span class="k">Image invitations</span><h3>Edit it yourself</h3><p>Change the words, colours, artwork and photo, in Tamil or English.</p></div>
+      <div class="rv d2"><span class="k">Website invitations</span><h3>Five short steps</h3><p>One link with your events, maps, countdown and RSVP, greeting each guest by name.</p></div>
     </div>
   </div>
 </section>
@@ -615,7 +619,7 @@ function end(hwm){
       <p class="brand__by">Made with <span class="brand__heart" aria-label="love">❤️</span> in Tamil Nadu</p>
     </div>
     <nav class="col col--menu" aria-label="What we create"><h3 class="col__title">What we create</h3><ul class="col__list">
-      <li><a href="#work" data-k="invites">Printed invitations</a></li><li><a href="#work" data-k="digital">Digital invitations</a></li><li><a href="#work" data-k="album">Album design</a></li><li><a href="#work" data-k="video">Video invitations</a></li><li><a href="#work" data-k="web">Website invites</a></li><li><a href="#work" data-k="extras">Wedding extras</a></li></ul></nav>
+      <li><a href="#work" data-k="invites">Printed invitations</a></li><li><a href="#work" data-k="digital">Image invitations</a></li><li><a href="#work" data-k="album">Album design</a></li><li><a href="#work" data-k="video">Video invitations</a></li><li><a href="#work" data-k="web">Website invitations</a></li><li><a href="#work" data-k="extras">Wedding extras</a></li></ul></nav>
     <nav class="col" aria-label="Explore"><h3 class="col__title">Explore</h3><ul class="col__list">
       <li><a href="#work" data-k="all">All designs</a></li><li><a href="#about">The studio</a></li><li><a href="#love">Kind words</a></li><li><a href="#start">Talk to us</a></li><li><a href="terms.html">Terms and conditions</a></li><li><a href="privacy.html">Privacy policy</a></li></ul></nav>
     <nav class="col" aria-label="Get in touch"><h3 class="col__title">Get in touch</h3><ul class="col__list">
@@ -640,7 +644,7 @@ const SVC=[ // six 20x15 pieces of the 60x30 pixel block → six cards, each pic
 const CREATE=VZ.create // names, prices and designs come from assets/shop/catalog.js
  .map(c=>({...c,n:VZ.cat[c.k].n,d:VZ.cat[c.k].d,t:[VZ.catFrom(c.k),...c.t]}));
 const im=n=>`assets/s/${n}.webp`;
-{const L=VZ.items.filter(i=>i.k==='invites');$('#hpr').textContent=`Printed cards from ${VZ.rs(Math.min(...L.map(VZ.lowest)))}. Mobile invites ${VZ.rs(VZ.price.digital)}, and free for every engagement. Videos ${VZ.rs(VZ.price.video)}.`}
+{const L=VZ.items.filter(i=>i.k==='invites');$('#hpr').textContent=`Printed cards from ${VZ.rs(Math.min(...L.map(VZ.lowest)))}. Image invitations ${VZ.rs(VZ.price.digital)}, and free for every engagement. Videos ${VZ.rs(VZ.price.video)}.`}
 
 /* ---------- headline ---------- */
 $('#headline').innerHTML='A design of love for every vizha'.split(' ').map((w,i)=>`<span style="--i:${i}">${w}</span>`).join(' ');
@@ -788,13 +792,26 @@ function frame(now){
   const first=Math.min(NT-vis,Math.round(H*(NT-vis))), a1=Math.min(first+1,NC), b1=Math.min(first+vis,NC), txt=a1===b1?`${a1} of ${NP}`:`${a1}–${b1} of ${NP}`;
   if(txt+first!==lastCt){ct.textContent=txt;lastCt=txt+first;$('#rowctl .prev').disabled=first===0;$('#rowctl .next').disabled=first>=NT-vis}
 }
+/* page position that shows the row scrolled by h (0 to 1): inverts H=sm(LAND+.04,.97,P) by bisection */
+function rowY2(h){
+  const top=story.getBoundingClientRect().top+scrollY, span=story.offsetHeight-vh;
+  let lo=LAND+.04,hi=.97;for(let k=0;k<30;k++){const m=(lo+hi)/2;(sm(LAND+.04,.97,m)<h?lo=m:hi=m)}
+  return top+span*(h<=0?LAND+.045:(lo+hi)/2);
+}
 function goRow(d){
   const first=Math.min(NT-vis,Math.round(H0()*(NT-vis))), n=clamp(first+d,0,NT-vis), h=(NT-vis)?n/(NT-vis):0;
-  const top=story.getBoundingClientRect().top+scrollY, span=story.offsetHeight-vh;
-  // invert H=sm(LAND+.04,.97,P): solve smoothstep with bisection
-  let lo=LAND+.04,hi=.97;for(let k=0;k<30;k++){const m=(lo+hi)/2;(sm(LAND+.04,.97,m)<h?lo=m:hi=m)}
-  scrollTo({top:top+span*(h<=0?LAND+.045:(lo+hi)/2),behavior:RM?'auto':'smooth'});
+  scrollTo({top:rowY2(h),behavior:RM?'auto':'smooth'});
 }
+/* a sideways swipe on the cards moves the row, the same as scrolling down does */
+{let sw=null,swiped=0;
+ stage.addEventListener('touchstart',e=>{const t=e.touches[0];sw=(P>LAND-.08&&e.touches.length===1&&t.clientY>rowY-40)?{x:t.clientX,y:t.clientY,h:H0(),on:false}:null},{passive:true});
+ stage.addEventListener('touchmove',e=>{if(!sw||!maxT)return;const t=e.touches[0],dx=t.clientX-sw.x,dy=t.clientY-sw.y;
+  if(!sw.on){if(Math.abs(dx)<8&&Math.abs(dy)<8)return;if(Math.abs(dx)<=Math.abs(dy)){sw=null;return}sw.on=true}
+  if(e.cancelable)e.preventDefault();
+  scrollTo({top:rowY2(clamp(sw.h-dx*1.35/maxT)),behavior:'instant'})},{passive:false});
+ const end=()=>{if(sw&&sw.on)swiped=Date.now();sw=null};
+ stage.addEventListener('touchend',end);stage.addEventListener('touchcancel',end);
+ stage.addEventListener('click',e=>{if(Date.now()-swiped<400){e.preventDefault();e.stopPropagation()}},true);}
 function H0(){return sm(LAND+.04,.97,P)}
 $('#rowctl .prev').addEventListener('click',()=>goRow(-1));
 $('#rowctl .next').addEventListener('click',()=>goRow(1));
@@ -845,7 +862,7 @@ ktabs.innerHTML=TABS.map(([k,n])=>`<button role="tab" data-k="${k}">${n}</button
 let cur='all',curF='All';
 const items=(k,f)=>VZ.items.filter(i=>i.k===k&&(f==='All'||i.fn.includes(f)));
 function card(i,f){const c=VZ.cat[i.k],h=VZ.href(i)+(f&&f!=='All'&&(i.k==='digital'||i.k==='web')?'&fn='+f:''),tag=f&&f!=='All'?VZ.fn[f].n:VZ.fn[i.fn[0]].n;
-  return `<a class="kc" href="${h}"><div class="im"><img src="${VZ.pic(i,f)}" alt="${VZ.name(i,f)}, ${VZ.line(i)}" loading="lazy">${VZ.isFree(i,f)?VZ.freeBadge:VZ.badge(i)}<span class="cta">${AR}</span></div><h3>${VZ.name(i,f)}</h3><p class="pr"><b${VZ.isFree(i,f)?' class="fr-t"':''}>${VZ.priceHtml(i,f)}</b><span>${i.ask?'See this card':c.cta}</span></p></a>`}
+  return `<a class="kc" href="${h}"><div class="im"><img src="${VZ.pic(i,f)}" alt="${VZ.name(i,f)}, ${VZ.line(i)}" loading="lazy">${VZ.isFree(i,f)?VZ.freeBadge:VZ.badge(i)}</div><h3>${VZ.name(i,f)}</h3><p class="pr"><b${VZ.isFree(i,f)?' class="fr-t"':''}>${VZ.priceHtml(i,f)}</b><span class="go">${AR}</span></p></a>`}
 const askMsg=f=>VZ.wa('Hi Vizha! I need help choosing a design'+(f&&f!=='All'?' for a '+VZ.fn[f].n.toLowerCase():'')+'.');
 const HELP=f=>`<a class="kc custom" href="${askMsg(f)}" target="_blank" rel="noopener"><div class="im"><b>Not sure? Ask us on WhatsApp.</b><i>${AR}</i></div><h3>Help me choose</h3><p>We reply in Tamil and English</p></a>`;
 /* groups inside a category: printed = search, sort and filters; digital, website, extras = Templates / Custom design; album = styles */
@@ -872,9 +889,9 @@ const DOOR={wedding:[['lily-garden',21,-31,-1,-9],['neelam',32,18,-10,5],['vel',
   p.addEventListener('pointerleave',()=>set(-1))});
  /* what comes with a printed order, and cards on offer now */
  const O=VZ.offer,R=VZ.rs,S=P.filter(i=>VZ.off(i));
- $('#perks').innerHTML=`<div class="pk"><h3>With every printed order</h3><ul><li><b class="fr-t">Free</b><span>Mobile invite</span><small>usually ${R(VZ.price.digital)}</small></li><li><b>${R(O.web)}</b><span>Website invite</span><small>usually ${R(VZ.price.web)}</small></li><li><b>${O.extras}%<em> off</em></b><span>Welcome board, gift boxes and thank you cards</span></li><li><b>${O.album}%<em> off</em></b><span>Album design</span></li></ul></div>`+(S.length?`<a class="pk so" href="printed.html?price=offer"><span class="lb">${VZ.offerName}${VZ.offerEnds?', until '+VZ.date(VZ.offerEnds):''}</span><h3>${S.map(i=>i.t.replace(/ /g,'\u00a0')).join(', ')}</h3><p><s>${R(VZ.wasLow(S[0]))}</s> <b>${R(VZ.lowest(S[0]))}</b><span class="fq">a card for ${Math.max(...Object.keys(VZ.was[S[0].p])).toLocaleString('en-IN')} cards</span><span class="ofb in">${VZ.off(S[0])}% off</span></p><span class="im2">${S.slice(0,2).map(i=>`<img src="${VZ.pic(i)}" alt="" loading="lazy">`).join('')}</span></a>`:'')}
-function list(k,f,g){return k==='invites'?items(k,f).slice().sort((x,y)=>(y.on||0)-(x.on||0)):k==='album'?albums(f,g):g==='custom'?[]:items(k,f)}
-const groups=k=>k==='invites'?[['card','Cards']]:k==='album'?[['all','All styles'],...Object.entries(AS).map(([a,b])=>[a,b[0]])]:[['template','Templates'],['custom','Custom design']];
+ $('#perks').innerHTML=`<div class="pk"><h3>With every printed order</h3><ul><li><b class="fr-t">Free</b><span>Image invitation</span><small>usually ${R(VZ.price.digital)}</small></li><li><b>${R(O.web)}</b><span>Website invitation</span><small>usually ${R(VZ.price.web)}</small></li><li><b>${O.extras}%<em> off</em></b><span>Welcome board, gift boxes and thank you cards</span></li><li><b>${O.album}%<em> off</em></b><span>Album design</span></li></ul></div>`+(S.length?`<a class="pk so" href="printed.html?price=offer"><span class="lb">${VZ.offerName}${VZ.offerEnds?', until '+VZ.date(VZ.offerEnds):''}</span><h3>${S.map(i=>i.t.replace(/ /g,'\u00a0')).join(', ')}</h3><p><s>${R(VZ.wasLow(S[0]))}</s> <b>${R(VZ.lowest(S[0]))}</b><span class="fq">a card for ${Math.max(...Object.keys(VZ.was[S[0].p])).toLocaleString('en-IN')} cards</span><span class="ofb in">${VZ.off(S[0])}% off</span></p><span class="im2">${S.slice(0,2).map(i=>`<img src="${VZ.pic(i)}" alt="" loading="lazy">`).join('')}</span></a>`:'')}
+function list(k,f,g){return k==='invites'?items(k,f).slice().sort((x,y)=>(y.on||0)-(x.on||0)):k==='album'?albums(f,g):items(k,f)}
+const groups=k=>k==='invites'?[['card','Cards']]:k==='album'?[['all','All styles'],...Object.entries(AS).map(([a,b])=>[a,b[0]])]:[];
 function spread({o,x},n=0){const P=AF[o][1].map((_,i,A)=>A[(i+n)%A.length]),I=(n,l,t,w,h,e='')=>`<img src="${im(P[n])}" alt="" loading="lazy" style="left:${l}%;top:${t}%;width:${w}%;height:${h}%;${e}">`,T=(t,l,y,e='')=>`<i style="left:${l}%;top:${y}%;${e}">${t}</i>`,U=(l,t,w)=>`<u style="left:${l}%;top:${t}%;width:${w}%"></u>`,who=o==='family'?'Our family':'Kavya & Arjun';
   return {minimal:I(0,8,17,34,60)+I(1,64,22,22,33)+U(64,64,22),
     traditional:I(0,11,14,29,72,'border-radius:50% 50% 0 0/36% 36% 0 0')+I(1,57,13,32,37)+I(2,57,54,15,32)+I(3,74,54,15,32),
@@ -888,13 +905,14 @@ function planAlbum(o,x){pickSvc('album');if(AF[o])$('#atype').value=AF[o][0];$('
 function openAlbum(a){let n=0,d=$('.alv');if(!d){d=document.createElement('dialog');d.className='alv';document.body.append(d);d.addEventListener('click',e=>{if(e.target.closest('[data-like]')){planAlbum(d.o,d.x);d.close()}else if(e.target===d||e.target.closest('.x'))d.close()})}
   d.o=a.o;d.x=a.x;const draw=()=>{d.innerHTML=`<div class="hd"><div><h3>${AF[a.o][0]}, ${AS[a.x][0].toLowerCase()}</h3><p>${AS[a.x][1]}</p></div><button class="x" type="button" aria-label="Close"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 3l10 10M13 3L3 13"/></svg></button></div><div class="kc al"><div class="im"><div class="bk st-${a.x}">${spread(a,n)}</div><span class="tba">Image to be added</span></div></div><div class="ft"><div class="pg"><button type="button" data-n="-1" aria-label="Previous pages">${AR}</button><span role="status">Pages ${n*2+1} and ${n*2+2} of 8</span><button type="button" data-n="1" aria-label="Next pages">${AR}</button></div><a class="btn" href="#start" data-like>Ask for one like this</a></div>`;d.querySelectorAll('[data-n]').forEach(b=>b.onclick=()=>{n=(n+ +b.dataset.n+4)%4;draw();d.querySelector(`[data-n="${b.dataset.n}"]`).focus()})};
   draw();d.showModal()}
-const custom=(k,f)=>{const c=VZ.cat[k].custom,w=k==='extras'?'wedding extras':k==='web'?'a website invite':k==='video'?'a video invite':'a mobile invite';return `<section class="kpan"><div><h3>${c[0]}</h3><p>${c[1]}</p><a class="btn" href="${VZ.wa(`Hi Vizha! I want a custom design for ${w}${f!=='All'?' ('+VZ.fn[f].n+')':''}.\n\nFunction date: \nWhat I have in mind: `)}" target="_blank" rel="noopener">Ask for a custom design</a></div><ol><li><span>Send your idea and function date on WhatsApp.</span></li><li><span>We reply with a price.</span></li><li><span>You check the design before it is final.</span></li></ol></section>`};
-const NOUN={invites:'printed card',digital:'mobile invite',video:'video invite',web:'website design',album:'album example',extras:'extra'};
+const custom=(k,f)=>{const c=VZ.cat[k].custom,w=k==='extras'?'wedding extras':k==='web'?'a website invitation':k==='video'?'a video invitation':'an image invitation',fn=f!=='All'?' ('+VZ.fn[f].n+')':'';
+  return `<article class="kc own"><div class="box"><h3>${c[0]}</h3><p>${c[1]}</p><a class="btn" href="${VZ.wa(`Hi Vizha! I want a custom design for ${w}${fn}.\n\nFunction date: \nWhat I have in mind: `)}" target="_blank" rel="noopener">Ask for a custom design</a><a class="ask" href="${askMsg(f)}" target="_blank" rel="noopener">Not sure? Ask us on WhatsApp</a></div></article>`};
+const NOUN={invites:'printed card',digital:'image invitation',video:'video invitation',web:'website design',album:'album example',extras:'extra'};
 function renderCat(k,f='All',g){
   const G=k==='all'?[]:groups(k);if(!G.some(x=>x[0]===g))g=G.length?G[0][0]:'';
   cur=k;curF=f;curG=g;const fn=k==='album'||f==='All'?null:VZ.fn[f],L=k==='all'?[]:list(k,f,g);
   ktitle.textContent=fn?`${fn.n} ${k==='all'?'designs':'· '+VZ.cat[k].n.toLowerCase()}`:k==='all'?'All designs':VZ.cat[k].n;
-  kdesc.textContent=k==='all'?(fn?`${fn.ta}: printed cards, mobile invites, videos, websites and extras in one place.`:'Printed cards, mobile invites, videos, websites and extras together. Pick your function to see only what suits it.'):VZ.cat[k].d;
+  kdesc.textContent=k==='all'?(fn?`${fn.ta}: printed cards, image invitations, videos, websites and extras in one place.`:'Printed cards, image invitations, videos, websites and extras together. Pick your function to see only what suits it.'):VZ.cat[k].d;
   $$('#ktabs button').forEach(b=>{const o=b.dataset.k===k;b.setAttribute('aria-selected',o);if(o)ktabs.scrollLeft=k==='all'?0:b.offsetLeft-ktabs.offsetLeft-60});
   kgrid.className='kgrid'+(kgrid.classList.contains('swap')?' swap':'')+(k==='all'?' rows':' v-'+view)+(k==='album'?' alb':'');
   const chip=(x,n)=>`<button class="chip ${n.length<=10?'s':n.length<=14?'m':'l'}" data-f="${x}" aria-pressed="${x===f}">${n}</button>`;
@@ -902,15 +920,14 @@ function renderCat(k,f='All',g){
   const c=L.length;
   const vw=c?`<span class="vw" role="group" aria-label="View">${VIEWS.map(([v,n,d])=>`<button type="button" data-v="${v}" aria-label="${n}" title="${n}" aria-pressed="${v===view}"><svg width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="${d}"/></svg></button>`).join('')}</span>`:'';
   const count=`${c} ${fn?fn.n.toLowerCase()+' ':''}${NOUN[k]}${c===1?'':'s'}`;
-  ktool.innerHTML=k==='all'?'':k==='invites'?`<div class="rt"><span role="status">${count}</span>${vw}</div>`:`<div class="grp" role="group" aria-label="${k==='album'?'Album style':'Type'}">${G.map(([a,n])=>`<button type="button" data-g="${a}" aria-pressed="${a===g}">${n}${a==='custom'||k==='album'?'':` (${list(k,f,a).length})`}</button>`).join('')}</div>${c?`<div class="rt"><span role="status">${c} ${fn?fn.n.toLowerCase()+' ':''}${NOUN[k]}${c>1?'s':''}</span><span class="vw" role="group" aria-label="View">${VIEWS.map(([v,n,d])=>`<button type="button" data-v="${v}" aria-label="${n}" title="${n}" aria-pressed="${v===view}"><svg width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="${d}"/></svg></button>`).join('')}</span></div>`:''}`;
+  ktool.innerHTML=k==='all'?'':k!=='album'?`<div class="rt"><span role="status">${count}</span>${vw}</div>`:`<div class="grp" role="group" aria-label="${k==='album'?'Album style':'Type'}">${G.map(([a,n])=>`<button type="button" data-g="${a}" aria-pressed="${a===g}">${n}</button>`).join('')}</div>${c?`<div class="rt"><span role="status">${c} ${fn?fn.n.toLowerCase()+' ':''}${NOUN[k]}${c>1?'s':''}</span><span class="vw" role="group" aria-label="View">${VIEWS.map(([v,n,d])=>`<button type="button" data-v="${v}" aria-label="${n}" title="${n}" aria-pressed="${v===view}"><svg width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="${d}"/></svg></button>`).join('')}</span></div>`:''}`;
   {const u=new URLSearchParams();if(k!=='all')u.set('show',k);if(f!=='All')u.set('for',f);if(g&&G[0][0]!==g)u.set('type',g);const q=u.toString();if(q!==location.search.slice(1))history.replaceState(history.state,'',location.pathname+(q?'?'+q:'')+location.hash)}
   if(k==='all'){
     kgrid.innerHTML=['invites','digital','video','web','extras'].map(c=>{const L=list(c,f);if(!L.length)return '';const show=L.slice(0,4),fill=show.length<4&&c==='web'?HELP(f):'';
       return `<section class="krow${c==='invites'&&f==='All'?' ki':''}"><div class="rh"><h3>${VZ.cat[c].n}<span>${VZ.catFrom(c)}</span></h3>${L.length>4?`<button type="button" data-all="${c}">See all ${L.length}</button>`:''}</div><div class="rg">${show.map(i=>card(i,f)).join('')}${fill}</div></section>`}).join('');return}
   if(k==='album'){kgrid.innerHTML=L.map(albumCard).join('')+`<section class="shr">${sheetBox()}</section>`;return}
-  if(g==='custom'){kgrid.innerHTML=custom(k,f);return}
   if(k==='invites'){const n=view==='large'?6:8;kgrid.innerHTML=L.slice(0,n).map(i=>card(i,f)).join('')+`<div class="kend"><div><h3>${c>n?`${c-n} more ${fn?fn.n.toLowerCase()+' ':''}cards`:'See every printed card'}</h3><p>Search and filter by tradition, style, card type, language, shape, colour and price.</p></div><a class="btn" href="${PP({for:c>n?f:''})}">See all printed cards</a></div>`;return}
-  kgrid.innerHTML=L.map(i=>card(i,f)).join('')+HELP(f);
+  kgrid.innerHTML=L.map(i=>card(i,f)).join('')+custom(k,f);
 }
 function switchCat(k,f='All',g){
   if(k!==cur&&g===undefined)g='';if(g===undefined)g=curG;
@@ -932,9 +949,19 @@ mgb.addEventListener('click',e=>setMega(!H.classList.contains('mega'),e.detail==
 addEventListener('keydown',e=>{if(e.key==='Escape'&&H.classList.contains('mega'))setMega(false,true)});
 $$('.hnav a,header .wm,header .go').forEach(a=>a.addEventListener('click',()=>setMega(false)));
 kgrid.addEventListener('click',e=>{const b=e.target.closest('[data-all]');if(b){if(b.dataset.all==='invites')location.href=PP({for:curF});else openCat(b.dataset.all,curF)}else if(e.target.closest('[data-g]'))switchCat(cur,curF,e.target.closest('[data-g]').dataset.g);else{const a=e.target.closest('.al');const s=e.target.closest('[data-sh]');if(s){SH=+s.dataset.sh;$('.shr').innerHTML=sheetBox();$(`[data-sh="${SH}"]`).focus()}if(a){e.preventDefault();openAlbum(a.dataset)}if(e.target.closest('[data-plan]'))planAlbum(curF,curG)}});
-/* pick up an invite the visitor already started on this device */
-{const k=VZ.store.keys().filter(x=>x.startsWith('draft:'))[0],it=k&&VZ.find('digital',k.slice(6)),w=!it&&VZ.store.get('web'),nm=d=>[d.a,d.b].filter(Boolean).join(' & ');
- if(it||w){const d=it?(VZ.store.get(k)||{}).f||{}:w;$('#resume').innerHTML=`<a class="resume" href="${it?VZ.href(it)+(VZ.store.get('with:'+it.s)?'&with='+VZ.store.get('with:'+it.s):''):'website.html'}"><img src="${it?VZ.mini(it,((VZ.store.get(k)||{}).kind)):im('website')}" alt=""><div><b></b><span>${it?VZ.name(it,(VZ.store.get(k)||{}).kind):'Website invite'}, saved on this device</span></div>${AR}</a>`;$('#resume b').textContent='Continue '+(nm(d)||'your invite')}}
+/* one card to carry on with: the design edited last on this device */
+function resume(){
+ const S=VZ.store,nm=d=>[d.a,d.b].filter(Boolean).join(' & ');let L=S.get('last');
+ if(!L){const k=S.keys().find(x=>x.startsWith('draft:'));L=k?{k:'digital',s:k.split(':')[1]}:S.get('web')?{k:'web'}:null}
+ const box=$('#resume');box.innerHTML='';if(!L)return;
+ let href,pic,who,what;
+ if(L.k==='digital'){const it=VZ.find('digital',L.s),D=it&&S.get('draft:'+L.s);if(!D)return;const w=S.get('with:'+it.s);href=VZ.href(it)+(w?'&with='+w:'');pic=VZ.mini(it,D.kind);who=nm(D.f||{});what=VZ.name(it,D.kind)}
+ else if(L.k==='video'){const it=VZ.find('video',L.s),D=it&&S.get('video:'+L.s);if(!D)return;href=VZ.href(it);pic=VZ.pic(it);who=nm(D)||D.name||D.child_name||'';what=VZ.name(it)}
+ else{const D=S.get('web')||{};href='website.html';pic=im('website');who=nm(D);what='Website invitation'}
+ box.innerHTML=`<a class="resume" href="${href}"><img src="${pic}" alt=""><div><b></b><span></span></div>${AR}</a>`;
+ box.querySelector('b').textContent='Continue '+(who||'your invitation');box.querySelector('span').textContent=what+', saved on this device';
+}
+resume();addEventListener('pageshow',e=>{if(e.persisted)resume()});
 /* customer reviews from VZ.reviews. While any is a sample, the line under the heading says so */
 {const R=VZ.reviews.slice(0,3),S=R.some(r=>r.sample),O='<svg class="orn" viewBox="0 0 44 28" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round" aria-hidden="true"><path d="M22 2c5 6 6 13 0 21-6-8-5-15 0-21z"/><path d="M22 23C14 22 9 16 9 8c6 1 9 4 10.500 8M22 23c8-1 13-7 13-15-6 1-9 4-10.500 8"/><path d="M22 23C13 25 5 22 2 15c4-1 7-.5 9.500 1M22 23c9 2 17-1 20-8-4-1-7-.5-9.500 1"/></svg>';
 $('#lvp').textContent=S?'Customer reviews':'Loved by families';$('#lvs').textContent=S?'These are sample reviews. Real ones are coming soon.':'Kind words from the families we have made vizhas for.';
@@ -946,7 +973,7 @@ $('#faqs').innerHTML=[['Will I see the card before it is printed?','Yes. We send
  ['Can the card be in Tamil and English?','Yes. You can have Tamil, English or both. We finish the wording with you on WhatsApp.'],
  ['How many cards do I need to order?','Our price list starts at 100 cards, and the price of each card comes down as you order more. Need fewer? Ask us on WhatsApp.'],
  ['How long does delivery take, and where do you deliver?',`About ${VZ.delivery.days} after you approve the design. ${VZ.delivery.area}. ${VZ.delivery.cost}`],
- ['Is the mobile invite really free?',`Yes, in three cases: with any printed order, for every engagement, and for ${fr} in any function they suit. Every other mobile invite is ${R(VZ.price.digital)}.`],
+ ['Is the image invitation really free?',`Yes, in three cases: with any printed order, for every engagement, and for ${fr} in any function they suit. Every other image invitation is ${R(VZ.price.digital)}.`],
  ['Can I change the pictures or colours on a card?','Yes. Every word and picture inside can be changed or removed. Tell us what you want when you order.'],
  ['How does a video invitation work?',`Choose a video, type your names, date and venue, and see them in the moving video. Each one is ${R(VZ.price.video)}. After you order on WhatsApp we check the words with you and send the full HD video.`],
  ['How is an album priced?',`By the sheet, from ${q0} sheets. The rate starts at ${R(VZ.sheets[q0])} a sheet and comes down to ${R(VZ.sheetLow())}. Size, cover and box are priced with you.`]].map(([a,b],i)=>`<details${i?'':' open'}><summary>${a}</summary><p>${b}</p></details>`).join('')}

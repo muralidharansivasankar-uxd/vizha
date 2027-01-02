@@ -1,4 +1,4 @@
-/* Digital invite editor: details, words, colours, artwork, photo */
+/* Image invitation editor: details, words, colours, artwork, photo */
 (function () {
   var $ = function (s, r) { return (r || document).querySelector(s); }, $$ = function (s, r) { return [].slice.call((r || document).querySelectorAll(s)); };
   var q = new URLSearchParams(location.search), D = VZD, slug = q.get('t'), item = VZ.find('digital', slug) || (slug ? null : VZ.items.filter(function (i) { return i.k === 'digital'; })[0]);
@@ -59,10 +59,12 @@
   var st; function save() { clearTimeout(st); st = setTimeout(flush, 350); }
   function flush() {
     clearTimeout(st);
+    if (doc) VZ.touch('digital', slug, doc.kind);
     if (!VZ.store.set('draft:' + slug, doc)) { var d = copy(doc); d.pages.forEach(function (p) { p.els = p.els.filter(function (e) { return e.k !== 'photo'; }); }); VZ.store.set('draft:' + slug, d); }
     var f = {}; Object.keys(doc.f).forEach(function (k) { if (!doc.smp[k] && doc.f[k]) f[k] = doc.f[k]; }); if (Object.keys(f).length) VZ.store.set('details', { kind: doc.kind, lang: doc.lang, f: f });
   }
-  addEventListener('pagehide', function () { if (doc) flush(); });
+  addEventListener('pagehide', function () { if (doc) { flush(); VZ.touch('digital', slug, doc.kind); } });
+  addEventListener('pageshow', function () { if (doc) VZ.touch('digital', slug, doc.kind); });
 
   /* ---------- canvas ---------- */
   function layout() {
@@ -158,7 +160,7 @@
   var PANES = {
     details: function () {
       var k = K(), others = VZ.items.filter(function (i) { return i.k === 'digital' && i.s !== slug && i.fn.indexOf(doc.kind) >= 0; });
-      return '<h2>Your details</h2><p class="hint">Type here and the invite changes as you go. The grey words are samples.</p>' +
+      return '<h2>Your details</h2><p class="hint">Type here and the invitation changes as you go. The grey words are samples.</p>' +
         '<div class="seg" role="group" aria-label="Language"><button type="button" data-lang="en" aria-pressed="' + !ta() + '">English</button><button type="button" data-lang="ta" aria-pressed="' + ta() + '">தமிழ்</button></div>' +
         (item.fn.length > 1 ? '<div class="f"><label class="fl" for="kind">Function</label><select id="kind">' + item.fn.map(function (f) { return '<option value="' + f + '"' + (f === doc.kind ? ' selected' : '') + '>' + VZ.fn[f].n + '</option>'; }).join('') + '</select></div>' : '') +
         fld('a', k.a[0]) + fld('ha', k.two ? k.a[0] + '’s family' : 'Hosts', 'area') + (k.two ? fld('b', k.b[0]) + fld('hb', k.b[0] + '’s family', 'area') : '') +
@@ -168,7 +170,7 @@
         '<h3>Made a mess?</h3><div class="acts4" style="margin-top:0"><button class="btn two sm" type="button" data-reset>Reset the design</button></div><p class="hint" style="margin-top:10px">Your details stay. Artwork, places and colours go back to the original.</p>';
     },
     words: function () {
-      var e = cur(); if (!e || e.k !== 'text') return '<h2>Words</h2><p class="hint">Tap any words on the invite to change the text, letter style, size or colour. Drag to move them.</p>' +
+      var e = cur(); if (!e || e.k !== 'text') return '<h2>Words</h2><p class="hint">Tap any words on the invitation to change the text, letter style, size or colour. Drag to move them.</p>' +
         '<h3 style="margin-top:0">Add a line</h3><div class="lines">' + lines().map(function (t, i) { return '<button type="button" data-add="' + i + '">' + esc(t) + '</button>'; }).join('') + '</div>';
       var s = D.text(doc, e), isTa = D.isTa(s), fk = bound(e), F = D.fonts.filter(function (f) { return isTa ? f.ta : !f.ta; }), av = D.font(e.f).id;
       if (isTa && !D.font(e.f).ta) av = e.f === 'sans' ? 'catamaran' : 'arima';
@@ -178,16 +180,16 @@
         '<div class="acts4"><button class="btn two sm" type="button" data-a="back0">Put back</button><button class="btn sm' + (e.b ? '' : ' two') + '" type="button" data-a="bold">Bold</button><button class="btn two sm" type="button" data-a="dup">Copy line</button><button class="btn two sm" type="button" data-a="del">Delete</button></div>';
     },
     colours: function () {
-      return '<h2>Colours</h2><p class="hint">One tap changes the whole invite.</p><div class="pals">' + VZT.list[doc.t].pals.map(function (p, i) { return '<button class="pal" type="button" data-pal="' + i + '" aria-pressed="' + (p.n === doc.pal.n) + '"><span>' + [p.paper, p.accent, p.gold, p.ink].map(function (c) { return '<i style="background:' + c + '"></i>'; }).join('') + '</span><b>' + p.n + '</b></button>'; }).join('') + '</div>' +
+      return '<h2>Colours</h2><p class="hint">One tap changes the whole invitation.</p><div class="pals">' + VZT.list[doc.t].pals.map(function (p, i) { return '<button class="pal" type="button" data-pal="' + i + '" aria-pressed="' + (p.n === doc.pal.n) + '"><span>' + [p.paper, p.accent, p.gold, p.ink].map(function (c) { return '<i style="background:' + c + '"></i>'; }).join('') + '</span><b>' + p.n + '</b></button>'; }).join('') + '</div>' +
         '<h3>Change one colour</h3><div class="tune">' + [['paper', 'Paper'], ['accent', 'Names'], ['ink', 'Other words'], ['gold', 'Lines and borders']].map(function (c) { return '<label>' + c[1] + '<input type="color" data-col="' + c[0] + '" value="' + doc.pal[c[0]] + '"></label>'; }).join('') + '</div>';
     },
     art: function () {
       var e = cur(), on = e && (e.k === 'art' || e.k === 'vec'), qr = e && e.k === 'qr', h;
-      if (on) h = '<h2>' + ((D.art[e.a] || D.vec[e.a] || {}).n || 'Artwork') + '</h2><p class="hint">Drag it on the invite, or change it here.</p><h3 style="margin-top:0"><label for="aw">Size</label></h3><input id="aw" type="range" min="60" max="1300" value="' + Math.round(geo(e).w) + '"><h3><label for="ar">Turn</label></h3><input id="ar" type="range" min="-180" max="180" value="' + (geo(e).r || 0) + '">' + (e.k === 'vec' ? colourRow(e.c) : '') +
+      if (on) h = '<h2>' + ((D.art[e.a] || D.vec[e.a] || {}).n || 'Artwork') + '</h2><p class="hint">Drag it on the invitation, or change it here.</p><h3 style="margin-top:0"><label for="aw">Size</label></h3><input id="aw" type="range" min="60" max="1300" value="' + Math.round(geo(e).w) + '"><h3><label for="ar">Turn</label></h3><input id="ar" type="range" min="-180" max="180" value="' + (geo(e).r || 0) + '">' + (e.k === 'vec' ? colourRow(e.c) : '') +
         '<div class="acts4"><button class="btn two sm" type="button" data-a="back0">Put back</button><button class="btn two sm" type="button" data-a="flip">Flip</button><button class="btn two sm" type="button" data-a="dup">Copy</button><button class="btn two sm" type="button" data-a="front">Bring to front</button><button class="btn two sm" type="button" data-a="back">Send behind</button><button class="btn two sm" type="button" data-a="del">Delete</button></div>' +
         '<div class="seg" role="group" aria-label="Artwork" style="margin:24px 0 0"><button type="button" data-m="swap" aria-pressed="' + (artMode === 'swap') + '">Swap it</button><button type="button" data-m="add" aria-pressed="' + (artMode === 'add') + '">Add another</button></div>';
       else if (qr) h = '<h2>Map QR code</h2><p class="hint">Guests scan this to open the venue in Google Maps. Change the link in Details.</p><input id="aw" aria-label="Size" type="range" min="110" max="420" value="' + Math.round(geo(e).w) + '"><div class="acts4"><button class="btn two sm" type="button" data-a="del">Delete</button></div>';
-      else h = '<h2>Artwork</h2><p class="hint">Tap a lamp, flower or garland on the invite to move, swap or remove it. Or add a new piece from here.</p>';
+      else h = '<h2>Artwork</h2><p class="hint">Tap a lamp, flower or garland on the invitation to move, swap or remove it. Or add a new piece from here.</p>';
       return h + D.artGroups.map(function (g) { return '<h3>' + g[0] + '</h3><div class="lib">' + g[1].map(function (a) { var v = a.slice(0, 2) === 'v:', n = v ? a.slice(2) : a, t = (v ? D.vec : D.art)[n].n; return '<button type="button" data-art="' + a + '" title="' + t + '" aria-label="' + t + '">' + (v ? '<canvas data-v="' + n + '" width="140" height="140"></canvas>' : '<img src="' + D.src(n) + '" alt="" loading="lazy">') + '</button>'; }).join('') + '</div>'; }).join('');
     },
     photo: function () {
@@ -275,13 +277,13 @@
   $('#finish').addEventListener('click', async function () {
     flush(); var N = NAMES(), miss = Object.keys(N).filter(function (k) { return N[k] && doc.smp[k]; }), photo = doc.pages[page].els.some(function (e) { return e.k === 'photo'; });
     var past = doc.f.date && !doc.smp.date && new Date(doc.f.date + 'T23:59') < new Date();
-    fin.innerHTML = '<button class="ic x" type="button" data-x="close" aria-label="Close"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 4l8 8M12 4l-8 8"/></svg></button><div class="fin"><div class="pv"></div><div class="bd"><h2>Your invite is nearly ready</h2><p class="hint">' + item.t + ', version ' + (page + 1) + ', ' + Z().n.toLowerCase() + ' size, ' + PRICE() + '.</p>' +
+    fin.innerHTML = '<button class="ic x" type="button" data-x="close" aria-label="Close"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 4l8 8M12 4l-8 8"/></svg></button><div class="fin"><div class="pv"></div><div class="bd"><h2>Your invitation is nearly ready</h2><p class="hint">' + item.t + ', version ' + (page + 1) + ', ' + Z().n.toLowerCase() + ' size, ' + PRICE() + '.</p>' +
       (miss.length ? '<div class="chk"><b>Still showing sample words:</b> ' + miss.map(function (k) { return N[k].toLowerCase(); }).join(', ') + '. <button type="button" data-x="fix">Fill these in</button></div>' : past ? '<div class="chk"><b>Please check the date.</b> ' + VZ.date(doc.f.date) + ' has already passed. <button type="button" data-x="fix">Change it</button></div>' : '<div class="chk">Read the names, date and time once more before you send it.</div>') +
       '<ol><li>Send us the design on WhatsApp.' + (photo ? ' Attach your photo in the same chat.' : '') + '</li><li>We check it with you and ' + (WITH ? 'send it with your card order' : FREE() ? 'send it back, with nothing to pay' : 'share the payment details') + '.</li><li>You get the clean picture and PDF to share.</li></ol>' +
       VZ.phoneField('o-wa') + '<a class="btn wide" id="ord" target="_blank" rel="noopener" href="#">' + (WITH ? 'Send on WhatsApp' : FREE() ? 'Get it free on WhatsApp' : 'Order on WhatsApp, ' + VZ.rs(VZ.price.digital)) + '</a><p class="hint" style="margin-top:12px;text-align:center">The “VIZHA” marks are only on this preview. Your final files are clean.</p>' +
       (OWNER ? '<div class="own"><p class="fl">Vizha team: final files</p><div class="more" style="margin:0"><button class="btn two sm" type="button" data-x="png">PNG</button><button class="btn two sm" type="button" data-x="pdf">PDF</button></div></div>' : '') + '</div></div>';
     $('#ord').addEventListener('click', function (e) { if (this.getAttribute('href') === '#') e.preventDefault(); }); fin.showModal(); var u = await link(), f = doc.f, who = f.b && K().two ? f.a + ' & ' + f.b : f.a;
-    var msg = function (n) { return VZ.wa('Hi Vizha! I want to order this digital invite.\n\nDesign: ' + VZ.name(item, doc.kind) + '\nVersion: ' + (page + 1) + '\nSize: ' + Z().n + '\nPrice: ' + (WITH ? 'free with my printed cards, ' + WITH.t : FREE() ? 'free' : VZ.rs(VZ.price.digital)) + '\nName: ' + who + '\nWhatsApp: ' + VZ.phoneShow(n) + '\nDate: ' + VZ.date(f.date) + ', ' + VZ.time(f.time) + '\nVenue: ' + [f.venue, f.addr].filter(Boolean).join(', ') + '\n\nFor the Vizha team: ' + u); };
+    var msg = function (n) { return VZ.wa('Hi Vizha! I want to order this image invitation.\n\nDesign: ' + VZ.name(item, doc.kind) + '\nVersion: ' + (page + 1) + '\nSize: ' + Z().n + '\nPrice: ' + (WITH ? 'free with my printed cards, ' + WITH.t : FREE() ? 'free' : VZ.rs(VZ.price.digital)) + '\nName: ' + who + '\nWhatsApp: ' + VZ.phoneShow(n) + '\nDate: ' + VZ.date(f.date) + ', ' + VZ.time(f.time) + '\nVenue: ' + [f.venue, f.addr].filter(Boolean).join(', ') + '\n\nFor the Vizha team: ' + u); };
     $('#ord').addEventListener('click', function (e) { var n = VZ.needPhone('o-wa'); if (n) this.href = msg(n); else e.preventDefault(); });
     var pv = $('.pv', fin); pv.appendChild(await D.export(doc, page, !OWNER, .6)); pv.classList.toggle('stack', Z().W >= Z().H); VZ.guard(pv);
   });

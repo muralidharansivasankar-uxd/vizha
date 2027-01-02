@@ -1,4 +1,4 @@
-/* Website invite, step by step. Live preview on the right, one link at the end. */
+/* Website invitation, step by step. Live preview on the right, one link at the end. */
 (function () {
   var $ = function (s) { return document.querySelector(s); }, q = new URLSearchParams(location.search), item = VZ.find('web', q.get('t')) || VZ.items.filter(function (i) { return i.k === 'web' && !i.live; })[0];
   var WITH = VZ.withCard(q.get('with')), PR = WITH ? VZ.offer.web : VZ.price.web;
@@ -22,7 +22,7 @@
     return w;
   }
   function relang(lang) { var s = fresh(W.kind, lang); Object.keys(W.smp).forEach(function (k) { W[k] = s[k]; }); W.ev.forEach(function (e, i) { if (e.smp && s.ev[i]) W.ev[i] = s.ev[i]; else { [0, 1].forEach(function (j) { if (e.n === evName(W.kind, j)) e.n = evName(W.kind, lang === 'ta' ? 1 : 0); }); } }); W.lang = lang; }
-  var sv; function save() { clearTimeout(sv); sv = setTimeout(function () { VZ.store.set('web', W); var f = {}; ['a', 'b', 'ha', 'hb', 'msg'].forEach(function (k) { if (!W.smp[k] && W[k]) f[k] = W[k]; }); var e = W.ev[0]; if (e && !e.smp) { f.date = e.d; f.time = e.t; f.venue = e.v; f.addr = e.ad; f.map = e.m; } if (Object.keys(f).length) VZ.store.set('details', { kind: W.kind, lang: W.lang, f: Object.assign((VZ.store.get('details') || {}).kind === W.kind ? VZ.store.get('details').f : {}, f) }); }, 300); }
+  var sv; function save() { VZ.touch('web', item.s, W.kind); clearTimeout(sv); sv = setTimeout(function () { VZ.store.set('web', W); var f = {}; ['a', 'b', 'ha', 'hb', 'msg'].forEach(function (k) { if (!W.smp[k] && W[k]) f[k] = W[k]; }); var e = W.ev[0]; if (e && !e.smp) { f.date = e.d; f.time = e.t; f.venue = e.v; f.addr = e.ad; f.map = e.m; } if (Object.keys(f).length) VZ.store.set('details', { kind: W.kind, lang: W.lang, f: Object.assign((VZ.store.get('details') || {}).kind === W.kind ? VZ.store.get('details').f : {}, f) }); }, 300); }
   function push(at, guest) { if (ready) $('#fr').contentWindow.postMessage({ vizha: clean(), open: opened, mark: !OWNER, at: at, guest: guest || '' }, location.origin); }
   function clean() { var w = JSON.parse(JSON.stringify(W)); delete w.smp; w.ev.forEach(function (e) { delete e.smp; }); if (!K().two) { w.b = ''; w.hb = ''; } return w; }
   addEventListener('message', function (e) { if (e.origin === location.origin && e.data && e.data.vizhaReady) { ready = true; if (W) push(); } });
@@ -48,7 +48,7 @@
   async function share() {
     if (OWNER) { var u = await link(); if (step !== 4) return; $('#lnk').value = u; $('#try').href = u; $('#glk').value = u.replace('invite.html', 'guests.html'); return; }
     var ed = await link(1); if (step !== 4) return; var f = W.ev[0] || {};
-    var msg = function (n) { return VZ.wa('Hi Vizha! I want to order this website invite.\n\nDesign: ' + VZ.name(item, W.kind) + '\nPrice: ' + VZ.rs(PR) + (WITH ? ', with my printed cards, ' + WITH.t : '') + '\nName: ' + W.a + (K().two ? ' & ' + W.b : '') + '\nWhatsApp: ' + VZ.phoneShow(n) + '\nMain event: ' + [f.n, VZ.date(f.d), VZ.time(f.t)].filter(Boolean).join(', ') + '\n\nFor the Vizha team: ' + ed); };
+    var msg = function (n) { return VZ.wa('Hi Vizha! I want to order this website invitation.\n\nDesign: ' + VZ.name(item, W.kind) + '\nPrice: ' + VZ.rs(PR) + (WITH ? ', with my printed cards, ' + WITH.t : '') + '\nName: ' + W.a + (K().two ? ' & ' + W.b : '') + '\nWhatsApp: ' + VZ.phoneShow(n) + '\nMain event: ' + [f.n, VZ.date(f.d), VZ.time(f.t)].filter(Boolean).join(', ') + '\n\nFor the Vizha team: ' + ed); };
     $('#ord').addEventListener('click', function (e) { var n = VZ.needPhone('o-wa'); if (n) this.href = msg(n); else e.preventDefault(); });
   }
   function show(focus) {
@@ -85,7 +85,7 @@
   (async function () {
     var h = location.hash.slice(1); if (h) { try { W = await VZ.unpack(h); W.smp = W.smp || {}; delete W.dr; history.replaceState(null, '', location.pathname + location.search); } catch (e) { toast('That link looks incomplete, so this is a fresh start'); } }
     if (!W) { W = VZ.store.get('web'); var fn = q.get('fn'); if (!W || !W.ev || (fn && W.kind !== fn && VZ.fn[fn])) { var my = VZ.store.get('details') || {}; W = start(VZ.fn[fn] ? fn : 'wedding', my.lang || 'en'); } }
-    OWNER = await VZ.isTeam(); VZ.guard($('#ph')); if (OWNER && h) step = 4; else if (!h && VZ.store.get('web') && !q.get('fn')) step = Math.min(4, VZ.store.get('webstep') || 0); history.replaceState({ s: step }, ''); show(step ? 1 : 0); push(); device(dv);
+    OWNER = await VZ.isTeam(); VZ.guard($('#ph')); if (OWNER && h) step = 4; else if (!h && VZ.store.get('web') && !q.get('fn')) step = Math.min(4, VZ.store.get('webstep') || 0); history.replaceState({ s: step }, ''); VZ.touch('web', item.s, W.kind); show(step ? 1 : 0); push(); device(dv);
   })();
   addEventListener('popstate', function (e) { if (W && e.state && 's' in e.state) { step = e.state.s; VZ.store.set('webstep', step); show(1); } });
   addEventListener('hashchange', function () { if (location.hash.length > 1) location.reload(); });

@@ -18,9 +18,9 @@
   /* ---------- 2. prices (SAMPLE FIGURES, replace with real ones) ---------- */
   V.samplePrices = true;        // set to false once the prices below are real; hides the "sample prices" note
   V.price = {
-    digital: 9,                 // one mobile invite, all details on one page. Some are free (see V.free), and all are free with a printed order
-    web: 99,                    // one website invite
-    video: 49,                  // one video invite
+    digital: 9,                 // one image invitation, all details on one page. Some are free (see V.free), and all are free with a printed order
+    web: 99,                    // one website invitation
+    video: 49,                  // one video invitation
     // printed cards: price of ONE card at each quantity
     gate:    { 100: 74, 200: 62, 300: 54, 500: 48, 750: 44, 1000: 40 },
     royal:   { 100: 185, 200: 160, 300: 145, 500: 130, 750: 120, 1000: 112 },
@@ -39,8 +39,8 @@
 
   /* what people get when they order printed cards (SAMPLE OFFERS) */
   V.offer = {
-    digital: 0,                 // mobile invite in the same theme: free
-    web: 49,                    // website invite, in place of V.price.web
+    digital: 0,                 // image invitation in the same theme: free
+    web: 49,                    // website invitation, in place of V.price.web
     album: 10,                  // percent off album design
     extras: 10                  // percent off matching extras added to the same order
   };
@@ -53,11 +53,11 @@
   V.offerName = 'Opening offer';
   V.offerEnds = '';             // e.g. '2027-01-31'. Leave empty until there is a real last day
 
-  /* mobile, video and website invites: the regular price, shown crossed out beside the offer price in V.price.
+  /* mobile, video and website invitations: the regular price, shown crossed out beside the offer price in V.price.
      This is the price you go back to when the offer ends. To end an offer, put the same number in V.price, or delete the line here */
   V.regular = { digital: 90, web: 990, video: 490 };
 
-  /* mobile invites that cost nothing: every design for these functions, and these designs for every function */
+  /* image invitations that cost nothing: every design for these functions, and these designs for every function */
   V.free = { fn: ['engagement'], designs: ['kumkum-garden', 'vinayagar-window'] };
 
   /* albums: price of ONE sheet at each number of sheets. The first number is the smallest order */
@@ -96,8 +96,8 @@
   V.create = [{ k: 'invites', i: 'kumkum-garden', t: ['Tamil and English'] }, { k: 'digital', i: 'digital', t: ['Free with printed cards'] }, { k: 'video', i: 'video-oonjal', t: ['Your names inside'] }, { k: 'web', i: 'website', t: ['One link to share'] }, { k: 'album', i: 'album', t: ['From your photos'] }, { k: 'extras', i: 'extras', t: ['Match your card'] }];
   V.cat = {
     invites: { n: 'Printed invitations', m: 'Choose a card and how many. We print them.', d: 'Choose a card and how many you need. Send us your details on WhatsApp and we print them.', unit: 'card', cta: 'See prices' },
-    digital: { n: 'Digital invitations', m: 'Change the words, colours and artwork yourself.', d: 'All details on one page, in two versions. Change the names, colours and artwork yourself. Free for every engagement, and two designs are free for every function.', cta: 'Edit this design', custom: ['A mobile invite drawn for your family.', 'Tell us the colours, artwork and wording you have in mind, in Tamil or English. We send a price first, and a first design to check before anything is final.'] },
-    web:     { n: 'Website invites', m: 'One link with events, maps, countdown and RSVP.', d: 'Answer a few steps and get one link with your events, maps, countdown and RSVP.', cta: 'Make it yours', custom: ['A website designed around your vizha.', 'Your photographs, your story and your events, laid out for you. Tell us what you want and we send a price before we start.'] },
+    digital: { n: 'Image invitations', m: 'One picture to share on WhatsApp. You edit it.', d: 'All details on one page, in two versions. Change the names, colours and artwork yourself. Free for every engagement, and two designs are free for every function.', cta: 'Edit this design', custom: ['An image invitation drawn for your family.', 'Tell us the colours, artwork and wording you have in mind, in Tamil or English. We send a price first, and a first design to check before anything is final.'] },
+    web:     { n: 'Website invitations', m: 'One link with events, maps, countdown and RSVP.', d: 'Answer a few steps and get one link with your events, maps, countdown and RSVP.', cta: 'Make it yours', custom: ['A website designed around your vizha.', 'Your photographs, your story and your events, laid out for you. Tell us what you want and we send a price before we start.'] },
     video:   { n: 'Video invitations', m: 'See your own names moving inside the video.', d: 'Type your names, date and venue, and watch them move inside the video. Order it and we send the full HD video for WhatsApp and Instagram.', cta: 'Put your names in', custom: ['A video made for your family.', 'Your own photos, your likeness or a story of your own. Tell us what you have in mind. We send a price first, and a first look to check before anything is final.'] },
     album:   { n: 'Album design', m: 'Designed for you, from your photographs.', d: 'Every album is designed for you, from your own photographs. See the styles we work in, then choose how many sheets you need.' },
     extras:  { n: 'Wedding extras', m: 'Boards, thank you cards and gift boxes to match.', d: 'Welcome boards, thank you cards and gift boxes that match your invitation.', cta: 'See prices', custom: ['Extras made just for your function.', 'Need another size, another item, or a theme of your own? Tell us what you need and how many. We send a price before we start.'] }
@@ -105,9 +105,9 @@
 
   /* ---------- 5. designs ----------
      k: category, s: address name, t: title, l: line, fn: functions, im: pictures (assets/cards/…), h: wide picture for the first screen
-     p: price list above (printed + extras), match: the mobile invite in the same theme
+     p: price list above (printed + extras), match: the image invitation in the same theme
      p: the name of its price list above. Every card needs one
-     near: 1 when the mobile invite only goes with the card and is not the same theme. who: names shown on the matching board and gifts
+     near: 1 when the image invitation only goes with the card and is not the same theme. who: names shown on the matching board and gifts
      tags: what people search for (Premium is added by itself), col: colours for the filter, on: date added
      spec: card details shown above the order form. Paper and thickness are SAMPLES until the printer confirms */
   var PAPER = '300 gsm art board, about 0.4 mm thick', MORE = ['Extra card for each function', 'Map as a QR code', 'Tamil, English or both', 'Family and relatives’ names', 'A photo of the couple', 'A verse or blessing', 'Guest names on the envelope'];
@@ -200,7 +200,7 @@
       d: 'A trifold card with a green kolam flap, marigold strings, a peacock and a temple tank on the back.',
       spec: [['Size', 'We confirm the size with you on WhatsApp'], ['Fold', 'Trifold with a side flap'], ['Thickness', PAPER], ['Envelope', 'Plain or printed, your choice'], ['Finish', 'Matt print'], ['In the set', '1 trifold card'], ['Printed sides', 'Front, inside and back']] },
 
-    // mobile invites: one for every printed card, in the same theme. The wording changes with the function
+    // image invitations: one for every printed card, in the same theme. The wording changes with the function
     { k: 'digital', s: 'vinayagar-window', t: 'Vinayagar window', fn: ['wedding', 'engagement', 'housewarming', 'naming', 'kaathani'], tags: ['Vinayagar', 'Lotus damask', 'Hindu'] },
     { k: 'digital', s: 'neelam-garden', t: 'Neelam garden', fn: ['wedding', 'engagement', 'housewarming', 'naming', 'birthday'], tags: ['Floral', 'Modern', 'Any religion'] },
     { k: 'digital', s: 'kumkum-garden', t: 'Kumkum garden', fn: ['wedding', 'engagement', 'valaikappu', 'manjal', 'birthday'], tags: ['Floral', 'Painted', 'Any religion'] },
@@ -292,6 +292,13 @@
   V.freeBadge = '<span class="ofb free">Free</span>';
   V.badge = function (i) { return V.off(i) ? '<span class="ofb">' + V.off(i) + '% off</span>' : ''; };
   V.sheetLow = function () { return Math.min.apply(0, Object.keys(V.sheets).map(function (q) { return V.sheets[q]; })); };
+  /* the one line under each name in the menu */
+  V.starts = function (k) {
+    if (k === 'digital') return 'Starts from free';
+    if (k === 'web' || k === 'video') return 'Starts from ' + V.rs(V.price[k]);
+    if (k === 'album') return 'Starts from ' + V.rs(V.sheetLow()) + ' a sheet';
+    return 'Starts from ' + V.rs(Math.min.apply(0, V.items.filter(function (i) { return i.k === k; }).map(V.lowest)));
+  };
   V.catFrom = function (k) {
     if (k === 'album') return 'From ' + V.rs(V.sheetLow()) + ' a sheet';
     if (k === 'digital') return 'Free, or ' + V.rs(V.price.digital);
@@ -303,7 +310,7 @@
   V.href = function (i) {
     return i.k === 'digital' ? 'studio.html?t=' + i.s : i.k === 'video' ? 'video.html?t=' + i.s : i.k === 'web' ? (i.live ? 'theme.html?t=' : 'website.html?t=') + i.s : 'card.html?c=' + i.s;
   };
-  /* mobile invite pictures: one for each function the design suits, made with that function's own words */
+  /* image invitation pictures: one for each function the design suits, made with that function's own words */
   var infn = function (i, fn) { return i.fn.indexOf(fn) >= 0 ? fn : i.fn[0]; };
   /* the name people see: function first, then the theme, such as Engagement: Oonjal. Printed cards and extras keep the theme name alone */
   V.name = function (i, fn) { return i.k === 'digital' || i.k === 'video' || i.k === 'web' ? V.fn[infn(i, fn)].n + ': ' + i.t : i.t; };
@@ -340,6 +347,9 @@
     del: function (k) { try { localStorage.removeItem('vizha:' + k); } catch (e) {} },
     keys: function () { try { return Object.keys(localStorage).filter(function (k) { return k.indexOf('vizha:') === 0; }).map(function (k) { return k.slice(6); }); } catch (e) { return []; } }
   };
+
+  /* the design being worked on last, for the "Continue" card on the home page */
+  V.touch = function (k, s, fn) { V.store.set('last', { k: k, s: s, fn: fn || '' }); };
 
   /* design <-> short text that fits in a link */
   function b64(u) { var s = ''; for (var i = 0; i < u.length; i += 8192) s += String.fromCharCode.apply(null, u.subarray(i, i + 8192)); return btoa(s).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); }
